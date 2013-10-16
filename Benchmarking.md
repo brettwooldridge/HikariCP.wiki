@@ -44,7 +44,7 @@ Looks simple, but it is wrong.  The problem is, starting threads is not particul
 system starts getting "loaded" by other threads that have already started.  It is likely that by the time
 Thread-73 is just starting, Thread-1 has already completed.  ***If the goal is to stress some component with 200
 threads, this design will not accomplish it.***  What you will wind up with is a "sliding window" effect in
-which, for example, threads 50-100 are running but threads 1-50 have already completed, and threads 100-150 have
+which, for example, threads 50-100 are running but threads 1-50 have already completed, and threads 100-200 have
 yet to start.
 
 #### The Solution ####
