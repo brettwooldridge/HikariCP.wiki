@@ -125,6 +125,7 @@ no available connections.  Actually, not just *any* operation -- 60+ million of 
 The fact is, with JIT inlining and execution path optimizations, a thread invoking against HikariCP can get
 through all 60+ million JDBC operations in the MixedBench benchmark within a single scheduler quanta.
 
+Put *that* in your pipe and smoke it!
 
 #### Can we go faster? ####
 We don't know. Our original goal when moving from delegates to instrumentation was to reach sub-millisecond
