@@ -17,7 +17,7 @@ must be wrapped, and ``SQLException`` caught and inspected to see if the excepti
 that warrants ejecting the ``Connection`` from the pool.
 
 What this means is "delegation".  The ``Connection`` wrapper cares about intercepting ``close()`` or
-``execute(sql)``, but for all of the other methods of ``Connection`` it simply delegates.  Something like:
+``execute(sql)`` for example, but for almost all of the other methods of ``Connection`` it simply delegates.  Something like:
 
     public Clob createClob() {
        return delegate.createClob();
@@ -28,7 +28,8 @@ The first iteration of HikariCP also did this, and it still provides a "fallback
 than creating a wrapper class that has 50+ "delegate" methods like the above, we use *Javassist* to generate
 all of the delegate methods.  While this provides no inherent performance increase, it means that our
 "proxy" (wrapper) class only need contain the overridden methods.  The ``Statement`` proxy class in HikariCP
-is only ~130 lines of code, including comments.  This is in keeping with out *minimalist* ethos.
+is only ~130 lines of code including comments, compared to 1100+ lines of code in other pools.  This 
+approach is in keeping with our *minimalist* ethos.
 
 Our delegates perform quite admirably:
 
@@ -42,12 +43,57 @@ And yet. Looking at bytecode for all of the delegate methods, with their ``getfi
 
 **Can we actually eliminate *delegation* itself?**
 
-#### Dark Side of the Moon (Instrumental) ####
-    "I've always been mad, I know I've been mad, like the 
-    most of us...very hard to explain why you're mad,
+-----------------------------------------------------------------
+
+#### Full-on Insanity ####
+    "I've always been mad, I know I've been mad,
+    like the most of us,
+    very hard to explain why you're mad,
     even if you're not mad..." 
+                           - Pink Floyd
 
-But how?  How could we eliminate delegation and still intercept the methods we need?  Even still, we need to
-wrap every "delegate" (non-intercepted) method with a ``try..catch`` to interrogate SQLExceptions, which is a kind of interception now isn't it?
+But how?  How could we eliminate delegation and still intercept the methods we need?  Even more, we need to
+wrap every "delegate" method with a ``try..catch`` to interrogate SQLExceptions, which is actually interception
+now isn't it?
 
-##### Enter ``java.lang.instrument`` #####
+In order to eliminate delegation the user needs to run against the "bare metal" of their driver classes, yet we
+still need to intercept methods and wrap them with exception handlers. We were already using *Javassist* to
+generate our classes for delegation. **Why not use *Javassist* to inject our code directly into the driver's
+classes?**
+
+However, the classes must be altered before they are loaded ... because convincing the JVM to reload classes is
+no trivial task.  The answer lay in ``java.lang.instrument``. We built an instrumentation "agent" that 
+"instruments" the driver classes on the fly as they are loaded, injecting our code into them.  The instrumentation
+agent is dynamically loaded and unloaded so that it doesn't spend time inspecting classes that have nothing to
+do with JDBC and no need for instrumentation.
+
+##### Pure Gold #####
+As slim as our "delegate" proxies are, there is still a fair amount of code, especially in the ``Connection``
+proxy. The prospect of "inlining" the bytecode, or worse, source code into the instrumentation code had a bad
+smell about it. We've already written the intercept code once in our proxies, can't we just use that somehow?
+But the code is in *our* classes, not in the target driver's classes.
+
+This is where we think code can sometimes become art. We created an annotation ``@HikariInject``, and with it we
+annotate all of the fields and methods in the existing proxy classes. The instrumentation agent inspects our
+proxy classes, and injects fields or methods tagged with ``@HikariInject`` into the target driver class -- with
+some special logic for handling collisions. The pure gold is, the exact same class code that is used in
+"delegation" mode is the same exact class code that is used in "instrumentation" mode.
+
+The instrumenter is extremely robust, but if there is any kind of failure injecting the code, HikariCP drops
+back to delegation mode (and logs a message to that effect). Injection takes place at pool startup time, and
+typically takes only about 200ms.
+
+The result of this is:
+
+| Pool     |  Med (ms) |  Avg (ms) |  Max (ms) |
+| -------- | ---------:| ---------:| ---------:|
+| BoneCP   | 5049      | 3249      | 6929      |
+| HikariCP | 8         | 7         | 13        |
+
+While going from *13ms* (delegates) to *8ms* (instrumentation) may not seem like much, it represents a 40%
+improvement.
+
+#### Can we go faster? ####
+We don't know. Our original goal when moving from delegates to instrumentation was to reach sub-millisecond
+times for 60+ million JDBC API invocations. We continue to poke at the problem, it keeps us up at night, but
+for now we are satisfied with our numbers.
