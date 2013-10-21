@@ -1,11 +1,15 @@
+This is where we give away the recipe to the secret sauce. If we were smart, we'd leave to the those industrious
+enough to read the code, lest others copy what we have done too easily. But honestly, when you come in with
+benchmarks like these there is a certain amount of skepticism that must be addressed.
+
 #### We're in your bytecodez ####
 In order to make HikariCP as fast as it is, we went down to bytecode-level engineering.  We pulled out every
 trick we know to help the JIT help you.  We tried to limit key routines to less then the JIT inline-threshold,
 we chased down and eliminated as many ``invokeinterface`` or ``invokespecial`` bytecode operations as
 possible, flattened inheritance hierarchies, shadowed member variables, eliminated casts. Trusting no one, we
-dissected the JVM classes we used and finding them wanting replaced where necessary. We studied operating
-system thread schedulers and JIT compiler output. We think it shows in our results. But like rust, we never
-sleep; there are still a few unexplored paths we intend to go down in the future.
+dissected the JVM classes and replaced where necessary. We studied operating system thread schedulers and JIT
+compiler output. We think it shows in our results. But like rust, we never sleep; there are still a few
+unexplored paths we intend to go down in the future.
 
 There is not only beauty in simplicity, but if done right, speed.
 
@@ -38,8 +42,8 @@ Our delegates perform quite admirably:
 | BoneCP   | 5049      | 3249      | 6929      |
 | HikariCP | 13        | 11        | 58        |
 
-And yet. Looking at bytecode for all of the delegate methods, with their ``getfield``, ``checkcast``, and
-``invokeinterface`` op codes really touched our nerve.  Is it possible to ***go faster***?
+And yet, looking at the bytecode for all of the delegate methods, with their ``getfield``, ``checkcast``, and
+``invokeinterface`` op codes, it really touched our nerve.  Is it possible to ***go faster***?
 
 **Can we actually eliminate *delegation* itself?**
 
@@ -77,11 +81,13 @@ This is where we think code can sometimes become art. We created an annotation `
 annotate all of the fields and methods in the existing proxy classes. The instrumentation agent inspects our
 proxy classes, and injects fields or methods tagged with ``@HikariInject`` into the target driver class -- with
 some special logic for handling collisions. The pure gold is, the exact same class code that is used in
-"delegation" mode is the same exact class code that is used in "instrumentation" mode.
+"delegation" mode is the same exact class code that is injected in "instrumentation" mode.  There is only one
+canonical source for both.
 
 The instrumenter is extremely robust, but if there is any kind of failure injecting the code, HikariCP drops
-back to delegation mode (and logs a message to that effect). Injection takes place at pool startup time, and
-typically takes only about 200ms.
+back to delegation mode (and logs a message to that effect). The JVM is smart enough to know that if an
+instrumentation agent throws an exception, the class is loaded cleanly without it -- nothing can be corrupted.
+Injection takes place at pool startup time, and typically takes only about 200ms.
 
 The result of this is:
 
@@ -92,6 +98,33 @@ The result of this is:
 
 While going from *13ms* (delegates) to *8ms* (instrumentation) may not seem like much, it represents a 40%
 improvement.
+
+#### Yeah, but still ####
+Still, even without instrumentation, how do we get anywhere near 13ms for 60+ million JDBC API invocations?
+Well, we're obviously running against a stub implementation, so the JIT is doing a lot of inlining.  However,
+the same inlining at the stub-level is occurring for BoneCP in the benchmark.  So, no inherent advantage to us.
+
+Inlining is part of the equation, and I will say that BoneCP has at least 10 methods that are flagged as
+"hot" by the JVM that the JIT considers too large to inline.  And at least two of these are critical path.
+HikariCP has none.  Which brings us to another topic...
+
+##### Scheduler quanta #####
+Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
+**TL;DR** Obviously, when you're running 400 threads "at once", you aren't really running them "at once" unless
+you have 400 cores. The operating system, using N cores, switches between your threads giving each a small
+"slice" of time to run called a *quanta* or *quantum*.
+
+But with 400 threads, when your time runs out (as a thread) it may be a "long time" before the scheduler gives
+you a chance to run again. With this many threads, if a thread cannot complete what it needs to get done during
+its time-slice, well, there is a performance penalty to be paid. And not a small one.
+
+We have combed through HikariCP, crushing and optimizing the critical code paths to ensure they can fully
+execute *any* operation within a "quanta".  With of course the exception of a truly blocked condition, such as
+no available connections.  Actually, not just *any* operation -- 60+ million of them.
+
+The fact is, with JIT inlining and execution path optimizations, a thread invoking against HikariCP can get
+through all 60+ million JDBC operations in the MixedBench benchmark within a single scheduler quanta.
+
 
 #### Can we go faster? ####
 We don't know. Our original goal when moving from delegates to instrumentation was to reach sub-millisecond
