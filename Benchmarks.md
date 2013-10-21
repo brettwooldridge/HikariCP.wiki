@@ -73,4 +73,4 @@ The benchmark is available in the ``src/test/java`` folder in the package ``com.
 in a main class called ``Benchmark1``, and can be run from the base project directory with the 'benchmark'
 shell script (MacOS X and Linux).
 
-Curious about how we do it?  See [here](https://github.com/brettwooldridge/HikariCP/wiki/How-we-do-it).
+Curious about how we do it?  See [here](https://github.com/brettwooldridge/HikariCP/wiki/Down-the-Rabbit-Hole).
