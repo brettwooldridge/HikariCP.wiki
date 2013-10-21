@@ -86,7 +86,9 @@ is equal to the number of threads we're starting, and pass that barrier into eac
 Basically what happens is that the loop starts spawning threads, and as each one enters into its own
 ``run()`` method it enters the ``await()`` call.  The ``await()`` call decrements the barrier by 1, and then
 blocks until the barrier reaches 0.  So, when the 200th thread has finally entered the barrier, the count goes
-to 0 and... *POW!*, all threads start running at the "same time" and truly punishes your component under test.
+to 0 and... *POW!* ...all threads start running at the "same time" and truly punishes your component under test.
+Of course, we all know that with only 4-8 cores the threads are never all actually running, but at least the
+benchmarking is not clouded by simultaneous thread launches occuring.
 
 Any "multi-threaded" test short of this is not really testing concurrency in any meaningful way.
 
