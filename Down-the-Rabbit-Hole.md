@@ -99,6 +99,8 @@ The result of this is:
 While going from *13ms* (delegates) to *8ms* (instrumentation) may not seem like much, it represents a 40%
 improvement.
 
+-----------------------------------------------------------------
+
 #### Yeah, but still ####
 Still, even without instrumentation, how do we get anywhere near 13ms for 60+ million JDBC API invocations?
 Well, we're obviously running against a stub implementation, so the JIT is doing a lot of inlining.  However,
@@ -126,6 +128,8 @@ The fact is, with JIT inlining and execution path optimizations, a thread invoki
 through all 60+ million JDBC operations in the MixedBench benchmark within a single scheduler quanta.
 
 Put *that* in your pipe and smoke it!
+
+-----------------------------------------------------------------
 
 #### Can we go faster? ####
 We don't know. Our original goal when moving from delegates to instrumentation was to reach sub-millisecond
