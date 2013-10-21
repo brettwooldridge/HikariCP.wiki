@@ -133,5 +133,6 @@ Put *that* in your pipe and smoke it!
 
 #### Can we go faster? ####
 We don't know. Our original goal when moving from delegates to instrumentation was to reach sub-millisecond
-times for 60+ million JDBC API invocations. We continue to poke at the problem, it keeps us up at night, but
-for now we are satisfied with our numbers.
+times for 60+ million JDBC API invocations. We continue to poke at the problem, and we're not sure where the
+theoretical maximum actually is, but we feel we're getting close. Maybe we're at "good enough" and it time to
+take on another task.
