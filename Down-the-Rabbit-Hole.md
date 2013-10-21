@@ -1,5 +1,5 @@
-This is where we give away the recipe to the secret sauce. If we were smart, we'd leave to the those industrious
-enough to read the code, lest others copy what we have done too easily. But honestly, when you come in with
+This is where we give away the recipe to the secret sauce. If we were smart, we'd leave it to the those
+industrious enough to read the code, lest others copy what we have done too easily. But when you come in with
 benchmarks like these there is a certain amount of skepticism that must be addressed.
 
 #### We're in your bytecodez ####
