@@ -5,11 +5,11 @@ benchmarks like these there is a certain amount of skepticism that must be addre
 #### We're in your bytecodez ####
 In order to make HikariCP as fast as it is, we went down to bytecode-level engineering.  We pulled out every
 trick we know to help the JIT help you.  We tried to limit key routines to less then the JIT inline-threshold,
-we chased down and eliminated as many ``invokeinterface`` or ``invokespecial`` bytecode operations as
-possible, flattened inheritance hierarchies, shadowed member variables, eliminated casts. Trusting no one, we
-dissected the JVM classes and replaced where necessary. We studied operating system thread schedulers and JIT
-compiler output. We think it shows in our results. But like rust, we never sleep; there are still a few
-unexplored paths we intend to go down in the future.
+we chased down and eliminated as many ``invokeinterface`` bytecode operations as possible, flattened inheritance
+hierarchies, shadowed member variables, eliminated casts. Trusting no one, we dissected the JVM classes and
+replaced where necessary. We studied operating system thread schedulers and JIT compiler output. We think it
+shows in our results. But like rust, we never sleep; there are still a few unexplored paths we intend to go down
+in the future.
 
 There is not only beauty in simplicity, but if done right, speed.
 
