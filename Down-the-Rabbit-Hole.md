@@ -121,13 +121,11 @@ you a chance to run again. With this many threads, if a thread cannot complete w
 its time-slice, well, there is a performance penalty to be paid. And not a small one.
 
 We have combed through HikariCP, crushing and optimizing the critical code paths to ensure they can fully
-execute *any* operation within a "quanta".  With of course the exception of a truly blocked condition, such as
-no available connections.  Actually, not just *any* operation -- 60+ million of them.
+execute 60+ million operations within a single "quanta".  With of course the exception of a truly blocked condition, such as no available connections.
 
-The fact is, with JIT inlining and execution path optimizations, a thread invoking against HikariCP can get
-through all 60+ million JDBC operations in the MixedBench benchmark within a single scheduler quanta.
+Which brings us to...
 
-Put *that* in your pipe and smoke it!
+##### CPU Cache-line Invalidation #####
 
 -----------------------------------------------------------------
 
