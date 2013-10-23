@@ -154,11 +154,12 @@ still need to intercept methods and wrap them with exception handlers. We were a
 generate our classes for delegation. **Why not use *Javassist* to inject our code directly into the driver's
 classes?**
 
+##### Play an Instrument #####
 However, the classes must be altered before they are loaded ... because convincing the JVM to reload classes is
 no trivial task.  The answer lay in ``java.lang.instrument``. We built an instrumentation "agent" that 
-"instruments" the driver classes on the fly as they are loaded, injecting our code into them.  The instrumentation
-agent is dynamically loaded and unloaded so that it doesn't spend time inspecting classes that have nothing to
-do with JDBC and no need for instrumentation.
+"instruments" the driver classes on the fly as they are loaded, injecting our code into them, including
+``try..catch`` blocks where necessary.  The instrumentation agent is dynamically loaded and unloaded so that it
+doesn't spend time inspecting classes that have nothing to do with JDBC and no need for instrumentation.
 
 ##### Pure Gold #####
 As slim as our "delegate" proxies are, there is still a fair amount of code, especially in the ``Connection``
