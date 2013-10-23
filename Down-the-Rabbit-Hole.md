@@ -1,17 +1,102 @@
-This is where we give away the recipe to the secret sauce. If we were smart, we'd leave it to the those
-industrious enough to read the code, lest others copy what we have done too easily. But when you come in with
-benchmarks like these there is a certain amount of skepticism that must be addressed.
+This is where we give away the recipe to the secret sauce. But when you come in with benchmarks like these there
+is a certain amount of skepticism that must be addressed.
 
 #### We're in your bytecodez ####
-In order to make HikariCP as fast as it is, we went down to bytecode-level engineering.  We pulled out every
-trick we know to help the JIT help you.  We tried to limit key routines to less then the JIT inline-threshold,
-we chased down and eliminated as many ``invokeinterface`` bytecode operations as possible, flattened inheritance
-hierarchies, shadowed member variables, eliminated casts. Trusting no one, we dissected the JVM classes and
-replaced where necessary. We studied operating system thread schedulers and JIT compiler output. We think it
-shows in our results. But like rust, we never sleep; there are still a few unexplored paths we intend to go down
-in the future.
+In order to make HikariCP as fast as it is, we went down to bytecode-level engineering, and beyond.  We pulled
+out every trick we know to help the JIT help you.  We studied the bytecode output of the compiler, and even
+the assembly output of the JIT to limit key routines to less then the JIT inline-threshold.  We flattened
+inheritance hierarchies, shadowed member variables, eliminated casts.
 
-There is not only beauty in simplicity, but if done right, speed.
+Sometimes seeing that a routine was surprisingly over the inline-threshold, we would figure out how to squeeze a
+few extra bytecodes out.  Take this simple example:
+
+    public SQLException checkException(SQLException sqle) {
+        String sqlState = sqle.getSQLState();
+        if (sqlState == null)
+            return sqle;
+
+        sqlState = sqlState.toUpperCase();
+        if (sqlState.startsWith("08"))
+            _forceClose = true;
+        else if (SQL_ERRORS.contains(sqlState))
+            _forceClose = true;
+        return sqle;
+    }
+
+Simple enough method, checking if the SQLSTATE of an exception indicates a disconnection error.  Here is the
+bytecode:
+
+         0: aload_1
+         1: invokevirtual #148                // Method java/sql/SQLException.getSQLState:()Ljava/lang/String;
+         4: astore_2
+         5: aload_2
+         6: ifnonnull     11
+         9: aload_1
+        10: areturn
+        11: aload_2
+        12: ldc           #154                // String 08
+        14: invokevirtual #156                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        17: ifeq          28
+        20: aload_0
+        21: iconst_1
+        22: putfield      #144                // Field _forceClose:Z
+        25: goto          45
+        28: getstatic     #41                 // Field SQL_ERRORS:Ljava/util/Set;
+        31: aload_2
+        32: invokeinterface #162,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        37: ifeq          45
+        40: aload_0
+        41: iconst_1
+        42: putfield      #144                // Field _forceClose:Z
+        45: aload_1
+        46: areturn
+
+**Smart rabbits know that the default threshold for a JVM running the *server* hotspot compiler is 35
+bytecodes**.  So we gave this routine some love.  We even fixed a bug; cookie for you if you spot it.  That
+early return is costing us, and maybe that conditionals could be combined.  Second attempt was this:
+
+    String sqlState = sqle.getSQLState();
+    if (sqlState != null && (sqlState.startsWith("08") || SQL_ERRORS.contains(sqlState)))
+        _forceClose = true;
+    return sqle;
+
+Close but no cigar, 36 bytecodes.  How about:
+
+    String sqlState = sqle.getSQLState();
+    _forceClose |= (sqlState != null && (sqlState.startsWith("08") || SQL_ERRORS.contains(sqlState)));
+    return sale;
+
+Looks simpler right?  It's worse, 45 bytecodes.  Final solution:
+
+    String sqlState = sqle.getSQLState();
+    if (sqlState != null)
+        _forceClose |= sqlState.startsWith("08") | SQL_ERRORS.contains(sqlState);
+    return sqle;
+
+And the resulting bytecode:
+
+         0: aload_1
+         1: invokevirtual #146                // Method java/sql/SQLException.getSQLState:()Ljava/lang/String;
+         4: astore_2
+         5: aload_2
+         6: ifnull        34
+         9: aload_0
+        10: dup
+        11: getfield      #142                // Field _forceClose:Z
+        14: aload_2
+        15: ldc           #152                // String 08
+        17: invokevirtual #154                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        20: getstatic     #40                 // Field SQL_ERRORS:Ljava/util/Set;
+        23: aload_2
+        24: invokeinterface #160,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        29: ior
+        30: ior
+        31: putfield      #142                // Field _forceClose:Z
+        34: aload_1
+        35: areturn
+
+Right under the wire at 35 bytecodes.  Small routine, and actually not particularly high-traffic, but you get
+the idea.  Multiply that level of effort across the HikariCP library and you get an inkling of why it is fast.
 
 #### Javassist-generated Delegates ####
 Pretty much every connection pool, dare we say every pool available, has to "wrap" your real ``Connection``,
@@ -32,8 +117,8 @@ The first iteration of HikariCP also did this, and it still provides a "fallback
 than creating a wrapper class that has 50+ "delegate" methods like the above, we use *Javassist* to generate
 all of the delegate methods.  While this provides no inherent performance increase, it means that our
 "proxy" (wrapper) class only need contain the overridden methods.  The ``Statement`` proxy class in HikariCP
-is only ~130 lines of code including comments, compared to 1100+ lines of code in [other pools](https://github.com/wwadge/bonecp/blob/master/bonecp/src/main/java/com/jolbox/bonecp/StatementHandle.java).  This 
-approach is in keeping with our *minimalist* ethos.
+is only ~130 lines of code including comments, compared to 1100+ lines of code in [other pools](https://github.com/wwadge/bonecp/blob/master/bonecp/src/main/java/com/jolbox/bonecp/StatementHandle.java).
+This approach is in keeping with our *minimalist* ethos.
 
 Our delegates perform quite admirably:
 
@@ -41,6 +126,9 @@ Our delegates perform quite admirably:
 | -------- | ---------:| ---------:| ---------:|
 | BoneCP   | 5049      | 3249      | 6929      |
 | HikariCP | 13        | 11        | 58        |
+
+The fact that even using delegates like everyone else HikariCP achieves *13ms* times on this benchmark is more
+attributable to Hikari's efficient core than anything else.
 
 And yet, looking at the bytecode for all of the delegate methods, with their ``getfield``, ``checkcast``, and
 ``invokeinterface`` op codes, it really touched our nerve.  Is it possible to ***go faster***?
