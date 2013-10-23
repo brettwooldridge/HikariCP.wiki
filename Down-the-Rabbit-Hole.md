@@ -51,9 +51,9 @@ bytecode:
         45: aload_1
         46: areturn
 
-**Smart rabbits know that the default threshold for a JVM running the *server* hotspot compiler is 35
+**Smart rabbits know that the default inline threshold for a JVM running the *server* Hotspot compiler is 35
 bytecodes**.  So we gave this routine some love.  We even fixed a bug; cookie for you if you spot it.  That
-early return is costing us, and maybe that conditionals could be combined.  Second attempt was this:
+early return is costing us, and maybe those conditionals could be combined.  Second attempt was this:
 
     String sqlState = sqle.getSQLState();
     if (sqlState != null && (sqlState.startsWith("08") || SQL_ERRORS.contains(sqlState)))
@@ -73,7 +73,7 @@ Looks simpler right?  It's worse, 45 bytecodes.  Final solution:
         _forceClose |= sqlState.startsWith("08") | SQL_ERRORS.contains(sqlState);
     return sqle;
 
-And the resulting bytecode:
+Note the *binary* OR (|) operator usage.  And the resulting bytecode:
 
          0: aload_1
          1: invokevirtual #146                // Method java/sql/SQLException.getSQLState:()Ljava/lang/String;
@@ -96,7 +96,8 @@ And the resulting bytecode:
         35: areturn
 
 Right under the wire at 35 bytecodes.  Small routine, and actually not particularly high-traffic, but you get
-the idea.  Multiply that level of effort across the HikariCP library and you get an inkling of why it is fast.
+the idea.  Multiply that level of effort across the HikariCP library and you start to get an inkling of why it
+is fast.
 
 #### Javassist-generated Delegates ####
 Pretty much every connection pool, dare we say every pool available, has to "wrap" your real ``Connection``,
