@@ -162,10 +162,10 @@ no trivial task.  The answer lay in ``java.lang.instrument``. We built an instru
 doesn't spend time inspecting classes that have nothing to do with JDBC and no need for instrumentation.
 
 ##### Pure Gold #####
-As slim as our "delegate" proxies are, there is still a fair amount of code, especially in the ``Connection``
-proxy. The prospect of "inlining" the bytecode, or worse, source code into the instrumentation code had a bad
-smell about it. We've already written the intercept code once in our proxies, can't we just use that somehow?
-But the code is in *our* classes, not in the target driver's classes.
+As slim as our "delegate" proxies are, there is still a fair amount of code, especially in the
+``ConnectionProxy`` class. The prospect of "inlining" the bytecode, or worse, source code into the 
+instrumentation code had a bad smell about it. We've already written the intercept code once in our proxies,
+can't we just use that somehow? But the code is in *our* classes, not in the target driver's classes.
 
 This is where we think code can sometimes become art. We created an annotation ``@HikariInject``, and with it we
 annotate all of the fields and methods in the existing proxy classes. The instrumentation agent inspects our
