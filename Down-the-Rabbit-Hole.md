@@ -197,7 +197,8 @@ the same inlining at the stub-level is occurring for BoneCP in the benchmark.  S
 
 But inlining is part of the equation, and I will say that BoneCP has at least 10 methods that are flagged as
 "hot" by the JVM that the JIT considers too large to inline.  And at least two of these are critical path.
-HikariCP has none.  Which brings us to another topic...
+HikariCP has none.  Additionally, some of the features in BoneCP require it to do much more work (I thought
+"bone" stood for bare-bones, maybe I'm mistaken).  Which brings us to another topic...
 
 ##### Scheduler quanta #####
 Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
@@ -215,11 +216,14 @@ execute 60+ million operations within a single "quanta".  With of course the exc
 Which brings us to...
 
 ##### CPU Cache-line Invalidation #####
+Another big hit incurred when you can't get your work done in a quanta is CPU cache-line invalidation.  If your
+thread is preempted by the scheduler, when it does get a chance to run again all of the data it *was*
+frequently accessing is likely no longer in the core's L1 or core-pair L2 cache.  Even more likely because you
+have no control over which core you will be scheduled on next.
 
 -----------------------------------------------------------------
 
 #### Can we go faster? ####
-We don't know. Our original goal when moving from delegates to instrumentation was to reach sub-millisecond
-times for 60+ million JDBC API invocations. We continue to poke at the problem, and we're not sure where the
-theoretical maximum actually is, but we feel we're getting close. Maybe we're at "good enough" and it's time to
-take on another task.
+Almost certainly. Our original goal when moving from delegates to instrumentation was to reach sub-millisecond
+times for 60+ million JDBC API invocations, and that goal still remains. We have some ideas that really get into
+the esoterica of modern CPU architectures, such as ["false sharing"](http://mechanical-sympathy.blogspot.jp/2011/07/false-sharing.html).
