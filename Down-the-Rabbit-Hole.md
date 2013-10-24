@@ -117,7 +117,7 @@ The first iteration of HikariCP also did this, and it still provides a "fallback
 than creating a wrapper class that has 50+ "delegate" methods like the above, we use *Javassist* to generate
 all of the delegate methods.  While this provides no inherent performance increase, it means that our
 "proxy" (wrapper) class only need contain the overridden methods.  The ``Statement`` proxy class in HikariCP
-is only [~130 lines](https://github.com/brettwooldridge/HikariCP/blob/master/src/main/java/com/zaxxer/hikari/proxy/StatementProxy.java) of code including comments, compared to 1100+ lines of code in [other pools](https://github.com/wwadge/bonecp/blob/master/bonecp/src/main/java/com/jolbox/bonecp/StatementHandle.java).
+is only [~160 lines](https://github.com/brettwooldridge/HikariCP/blob/master/src/main/java/com/zaxxer/hikari/proxy/StatementProxy.java) of code including comments, compared to 1100+ lines of code in [other pools](https://github.com/wwadge/bonecp/blob/master/bonecp/src/main/java/com/jolbox/bonecp/StatementHandle.java).
 This approach is in keeping with our *minimalist* ethos.
 
 Our delegates perform quite admirably:
@@ -162,7 +162,7 @@ doesn't spend time inspecting classes that have nothing to do with JDBC and no n
 
 ##### Pure Gold #####
 As slim as our "delegate" proxies are, there is still a fair amount of code, especially in the
-``ConnectionProxy`` class. The prospect of "inlining" the bytecode, or worse, source code into the 
+``ConnectionProxy`` class. The prospect of "inlining" the bytecode, [or worse source code](https://github.com/swaldman/c3p0/blob/master/src/java/com/mchange/v2/c3p0/codegen/JdbcProxyGenerator.java), into the 
 instrumentation code had a bad smell about it. We've already written the intercept code once in our proxies,
 can't we just use that somehow? But the code is in *our* classes, not in the target driver's classes.
 
