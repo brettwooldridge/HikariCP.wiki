@@ -15,7 +15,6 @@ few extra bytecodes out.  Take this simple example:
         if (sqlState == null)
             return sqle;
 
-        sqlState = sqlState.toUpperCase();
         if (sqlState.startsWith("08"))
             _forceClose = true;
         else if (SQL_ERRORS.contains(sqlState))
