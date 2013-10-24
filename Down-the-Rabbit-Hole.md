@@ -167,11 +167,11 @@ instrumentation code had a bad smell about it. We've already written the interce
 can't we just use that somehow? But the code is in *our* classes, not in the target driver's classes.
 
 This is where we think code can sometimes become art. We created an annotation ``@HikariInject``, and with it we
-annotate all of the fields and methods in the existing proxy classes. The instrumentation agent inspects our
-proxy classes, and injects fields or methods tagged with ``@HikariInject`` into the target driver class -- with
-some special logic for handling collisions. The pure gold is, the exact same class code that is used in
-"delegation" mode is the same exact class code that is injected in "instrumentation" mode.  There is only one
-canonical source for both.
+annotate all of the fields and methods that we want injected from the existing proxy classes. The
+instrumentation agent inspects our proxy classes, and injects fields or methods tagged with ``@HikariInject``
+into the target driver class -- with some special logic for handling collisions. The pure gold is, the exact
+same class code that is used in "delegation" mode is the same exact class code that is injected in
+"instrumentation" mode.  There is only one canonical source for both.
 
 The instrumenter is extremely robust, but if there is any kind of failure injecting the code, HikariCP drops
 back to delegation mode (and logs a message to that effect). The JVM is smart enough to know that if an
