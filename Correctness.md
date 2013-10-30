@@ -45,7 +45,7 @@ If a connection pool "wraps" a ``java.sql.Statement`` with its own class and del
        public boolean isWrapperFor(Class<?> iface) throws SQLException {
            return this.statementDelegate.isWrapperFor(iface);
        }
-   }
+    }
 
 This is going to delegate the wrapper check to the underlying Statement, which is surely to answer ``false`` -- indicating that *it* is not a *Wrapper*.  And it is true, of course, but not the intent.  The user is invoking this on the ``BadStatementWrapper``, which *is* a freakin' *Wrapper*, and this method should return ``true``.
 
