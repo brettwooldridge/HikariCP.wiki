@@ -49,9 +49,9 @@ If a connection pool "wraps" a ``java.sql.Statement`` with its own class and del
 
 It a *little* understandable how implementers get it wrong, because the JavaDoc on the ``isWrapperFor()`` method is extremely confusing.  The JavaDoc for the ``unwrap(Class&lt;T> iface) is a little clearer:
 
-     If the receiver implements the interface then the result is the receiver or a proxy for the receiver. *If
+     If the receiver implements the interface then the result is the receiver or a proxy for the receiver. **If
      the receiver is a wrapper and the wrapped object implements the interface then the result is the wrapped
-     object or a proxy for the wrapped object.*
+     object or a proxy for the wrapped object.**
 
 And the class-level JavaDoc is even clearer:
 
