@@ -34,3 +34,15 @@ However, not doing so negatively impacts reliability.  Addtionatlly, HikariCP su
 Regardless, it will always test a connection just microseconds before handing it to you.  Add to that
 the fact that the ratio of getConnection() calls to other JDBC calls is extremely small you you'll find
 that at an application level there is no measurable cost.
+
+#### Connection.isValid()
+We could probably pick out half a dozen issues poking though other project pool code, but we'll just raise
+this example here of where some pools get it wrong.
+
+Some other connection pools perform a "closed" check inside of this method before delegating to the underlying
+connection and throw a ``SQLException`` if the connection is closed.  That is not the contract of this method.
+If the connection is closed, this method should return ``false`` and should __not__ throw an exception.
+
+According to the JavaDoc, "Returns true if the connection has not been closed and is still valid...false otherwise".
+
+One of many places HikariCP gets it right.
