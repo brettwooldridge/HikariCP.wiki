@@ -1,4 +1,4 @@
-#### ResultSet ####
+#### ResultSet
 Sometimes "correctness" is objective, and sometimes it is subjective.  One example of
 objective *incorrectness* in BoneCP is ``ResultSet`` handling.  Connection pools need to
 wrap the underlying ``Connection``, ``Statement``, ``CallableStatement``, and
@@ -20,7 +20,7 @@ If BoneCP were to wrap ResultSet, which comprises 20,100,000 of the 60,702,000 o
 MixedBench benchmark, its performance numbers would be poorer.  Take note that HikariCP *does* properly wrap
 ResultSet and still puts up insane benchmark numbers.
 
-#### Connection Testing ####
+#### Connection Testing
 One example of *subjective* incorrectness is that BoneCP does not test a ``Connection`` immediately
 before dispatching it from the pool.  In our opinion, this one "flaw" (or "feature") alone renders BoneCP
 unsuitable for Production use.  The number one responsibility of a connection pool is to **not** give 
@@ -34,3 +34,21 @@ However, not doing so negatively impacts reliability.  Addtionatlly, HikariCP su
 Regardless, it will always test a connection just microseconds before handing it to you.  Add to that
 the fact that the ratio of getConnection() calls to other JDBC calls is extremely small you you'll find
 that at an application level there is no measurable cost.
+
+#### Wrapping
+Java 6 introduced the ``java.sql.Wrapper`` interface, and it seems many connection pools get it wrong.  By "get it wrong" we mean that implementations, as often as not, simply pass the call through to their delegate.  This is a violation of the very thing the *Wrapper* interface was meant to enforce.
+
+If a connection pool "wraps" a ``java.sql.Statement`` with its own class and delegates most of the methods, it is by definition a "Wrapper".  This is what a bad implementation looks like:
+
+    public class BadStatementWrapper implements java.sql.Statement {
+       ...
+       public boolean isWrapperFor(Class<?> iface) throws SQLException {
+           return this.statementDelegate.isWrapperFor(iface);
+       }
+   }
+
+This is going to delegate the wrapper check to the underlying Statement, which is surely to answer ``false`` -- indicating that *it* is not a *Wrapper*.  And it is true, of course, but not the intent.  The user is invoking this on the ``BadStatementWrapper``, which *is* a freakin' *Wrapper*, and this method should return ``true``.
+
+Similarly, ``unwrap(Class<T> iface)`` should return the *delegate* in the case above, but in many (most?) connection pools will not, because in the same brain dead way as ``isWrapperFor()`` they mistakenly delegate the call.
+
+HikariCP does it correctly.
