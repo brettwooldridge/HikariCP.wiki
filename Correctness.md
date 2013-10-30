@@ -36,7 +36,7 @@ the fact that the ratio of getConnection() calls to other JDBC calls is extremel
 that at an application level there is no measurable cost.
 
 #### Connection.isValid()
-We could probably pick out half a dozen issues poking though other project pool code, but we'll just raise
+We could probably pick out half a dozen issues poking though other connection pool code, but we'll just raise
 this example here of where some pools get it wrong.
 
 Some other connection pools perform a "closed" check inside of this method before delegating to the underlying
