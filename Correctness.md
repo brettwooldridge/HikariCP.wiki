@@ -43,12 +43,39 @@ If a connection pool "wraps" a ``java.sql.Statement`` with its own class and del
     public class BadStatementWrapper implements java.sql.Statement {
        ...
        public boolean isWrapperFor(Class<?> iface) throws SQLException {
-           return this.statementDelegate.isWrapperFor(iface);
+           return this.statementDelegate. isWrapperFor(iface);
        }
     }
 
-This is going to delegate the wrapper check to the underlying Statement, which is surely to answer ``false`` -- indicating that *it* is not a *Wrapper*.  And it is true, of course, but not the intent.  The user is invoking this on the ``BadStatementWrapper``, which *is* a freakin' *Wrapper*, and this method should return ``true``.
+It a *little* understandable how implementers get it wrong, because the JavaDoc on the ``isWrapperFor()`` method is extremely confusing.  The JavaDoc for the ``unwrap(Class&lt;T> iface) is a little clearer:
 
-Similarly, ``unwrap(Class<T> iface)`` should return the *delegate* in the case above, but in many (most?) connection pools will not, because in the same brain dead way as ``isWrapperFor()`` they mistakenly delegate the call.
+     If the receiver implements the interface then the result is the receiver or a proxy for the receiver. *If
+     the receiver is a wrapper and the wrapped object implements the interface then the result is the wrapped
+     object or a proxy for the wrapped object.*
 
-HikariCP does it correctly.
+And the class-level JavaDoc is even clearer:
+
+    The wrapper pattern is employed by many JDBC driver implementations to provide extensions beyond the
+    traditional JDBC API... Developers may wish to gain access to these resources that are wrapped (the
+    delegates) as proxy class instances representing the the actual resources. This interface describes a
+    standard mechanism to access these wrapped resources represented by their proxy, to permit direct access to
+    the resource delegates.
+
+So, if you do this:
+
+     Statement statement = connection.createStatement(); // which returns a BadStatementWrapper
+     if (statement.isWrapperFor(Statement.class)) {
+        ActualStatement actualStatement = (ActualStatement) statement.unwrap(Statement.class);
+     }
+
+The ``isWrapperFor(Statement.class)`` invocation should *not* delegate to the ``statementDelegate`` because the
+receiver (BadStatementWrapper) itself implements the ``Statement`` interface.  It should instead return ``true``
+always.
+
+Subsequently, the ``unwrap(Statement.class)`` invocation should *not* delegate to the ``statementDelegate`` but
+should instead *return* the ``statementDelegate``.  It is only through this mechanism that the user can gain
+access to the underlying resource (the ``ActualStatement`` in the example above).
+
+Maybe some pools don't like the idea of users digging the delegate out of their wrapper, because "bad things"
+can happen, but that is the contract. HikariCP does it correctly.
+
