@@ -1,4 +1,4 @@
-This is where we give away the recipe to the secret sauce. But when you come in with benchmarks like these there
+This is where we give away the recipe to the secret sauce. When you come in with benchmarks like ours there
 is a certain amount of skepticism that must be addressed.
 
 #### We're in your bytecodez ####
@@ -51,28 +51,28 @@ bytecode:
         46: areturn
 
 **Smart rabbits know that the default inline threshold for a JVM running the *server* Hotspot compiler is 35
-bytecodes**.  So we gave this routine some love.  We even fixed a bug; cookie for you if you spot it.  That
-early return is costing us, and maybe those conditionals could be combined.  Second attempt was this:
+bytecodes**.  So we gave this routine some love.  That early return is costing us, and maybe those conditionals
+could be combined.  Second attempt was this:
 
     String sqlState = sqle.getSQLState();
     if (sqlState != null && (sqlState.startsWith("08") || SQL_ERRORS.contains(sqlState)))
         _forceClose = true;
     return sqle;
 
-Close but no cigar, 36 bytecodes.  How about:
+Close but no cigar, one bytecode over the threshold at 36 bytecodes.  How about:
 
     String sqlState = sqle.getSQLState();
     _forceClose |= (sqlState != null && (sqlState.startsWith("08") || SQL_ERRORS.contains(sqlState)));
     return sale;
 
-Looks simpler right?  It's worse, 45 bytecodes.  Final solution:
+Looks simpler right?  It's actually worse, 45 bytecodes.  Final solution:
 
     String sqlState = sqle.getSQLState();
     if (sqlState != null)
         _forceClose |= sqlState.startsWith("08") | SQL_ERRORS.contains(sqlState);
     return sqle;
 
-Note the *binary* OR (|) operator usage.  And the resulting bytecode:
+Note the *binary* OR (|) operator usage.  A nice hack sacrificing theoretical performance (binary OR is slower in theory) for concrete performance (the code is inlined, making up for it).  And the resulting bytecode:
 
          0: aload_1
          1: invokevirtual #146                // Method java/sql/SQLException.getSQLState:()Ljava/lang/String;
