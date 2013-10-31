@@ -212,7 +212,7 @@ you a chance to run again. With this many threads, if a thread cannot complete w
 its time-slice, well, there is a performance penalty to be paid. And not a small one.
 
 We have combed through HikariCP, crushing and optimizing the critical code paths to ensure they can fully
-execute 60+ million operations within a single "quanta".  With of course the exception of a truly blocked condition, such as no available connections.
+execute 60+ million JDBC invocations within a single "quanta".  With of course the exception of a truly blocked condition, such as no available connections.
 
 Which brings us to...
 
