@@ -197,10 +197,10 @@ Still, even without instrumentation, how do we get anywhere near 13ms for 60+ mi
 Well, we're obviously running against a stub implementation, so the JIT is doing a lot of inlining.  However,
 the same inlining at the stub-level is occurring for BoneCP in the benchmark.  So, no inherent advantage to us.
 
-But inlining is part of the equation, and I will say that BoneCP has at least 10 methods that are flagged as
+But inlining is part of the equation, and we will say that BoneCP has at least 10 methods that are flagged as
 "hot" by the JVM that the JIT considers too large to inline.  And at least two of these are critical path.
-HikariCP has none.  Additionally, some of the features in BoneCP require it to do much more work (I thought
-"bone" stood for bare-bones, maybe I'm mistaken).  Which brings us to another topic...
+HikariCP has none.  Additionally, some of the features in BoneCP require it to do much more work (we thought
+"bone" stood for bare-bones, maybe we're mistaken).  Which brings us to another topic...
 
 ##### Scheduler quanta #####
 Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
