@@ -211,8 +211,7 @@ But with 400 threads, when your time runs out (as a thread) it may be a "long ti
 you a chance to run again. With this many threads, if a thread cannot complete what it needs to get done during
 its time-slice, well, there is a performance penalty to be paid. And not a small one.
 
-We have combed through HikariCP, crushing and optimizing the critical code paths to ensure they can fully
-execute 60+ million JDBC invocations within a single "quanta".  With of course the exception of a truly blocked condition, such as no available connections.
+In the MixedBench benchmark, because we have combed through HikariCP, crushing and optimizing the critical code paths, HikariCP can fully execute 60+ million JDBC invocations against the stub-JDBC classes within a single "quanta".
 
 Which brings us to...
 
