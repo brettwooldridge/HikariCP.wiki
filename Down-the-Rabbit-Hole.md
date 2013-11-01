@@ -107,7 +107,7 @@ must be wrapped, and ``SQLException`` caught and inspected to see if the excepti
 that warrants ejecting the ``Connection`` from the pool.
 
 What this means is "delegation".  The ``Connection`` wrapper cares about intercepting ``close()`` or
-``execute(sql)`` for example, but for almost all of the other methods of ``Connection`` it simply delegates (exception handling omitted).  Something like:
+``execute(sql)`` for example, but for almost all of the other methods of ``Connection`` it simply delegates.  Something like (exception handling omitted):
 
     public Clob createClob() {
        return delegate.createClob();
