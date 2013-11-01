@@ -4,7 +4,7 @@ is a certain amount of skepticism that must be addressed.
 #### We're in your bytecodez ####
 In order to make HikariCP as fast as it is, we went down to bytecode-level engineering, and beyond.  We pulled
 out every trick we know to help the JIT help you.  We studied the bytecode output of the compiler, and even
-the assembly output of the JIT to limit key routines to less then the JIT inline-threshold.  We flattened
+the assembly output of the JIT to limit key routines to less than the JIT inline-threshold.  We flattened
 inheritance hierarchies, shadowed member variables, eliminated casts.
 
 Sometimes seeing that a routine was surprisingly over the inline-threshold, we would figure out how to squeeze a
@@ -72,7 +72,8 @@ Looks simpler right?  It's actually worse, 45 bytecodes.  Final solution:
         _forceClose |= sqlState.startsWith("08") | SQL_ERRORS.contains(sqlState);
     return sqle;
 
-Note the *binary* OR (|) operator usage.  A nice hack sacrificing theoretical performance (binary OR is slower in theory) for concrete performance (the code is inlined, making up for it).  And the resulting bytecode:
+Note the *binary* OR (|) operator usage.  A nice hack sacrificing theoretical performance (binary OR is slower in theory, because it does not short-circuit) for concrete performance (the code is inlined, making up for it).
+And the resulting bytecode:
 
          0: aload_1
          1: invokevirtual #146                // Method java/sql/SQLException.getSQLState:()Ljava/lang/String;
