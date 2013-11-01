@@ -184,7 +184,7 @@ The result of this is:
 
 | Pool     |  Med (ms) |  Avg (ms) |  Max (ms) |
 | -------- | ---------:| ---------:| ---------:|
-| BoneCP   | 5049      | 3249      | 6929      |
+| BoneCP   | 5298      | 3249      | 6929      |
 | HikariCP | 8         | 7         | 13        |
 
 While going from *13ms* (delegates) to *8ms* (instrumentation) may not seem like much, it represents a 40%
