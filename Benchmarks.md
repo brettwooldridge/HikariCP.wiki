@@ -53,7 +53,7 @@ meaning 50% of the iterations were slower, 50% were faster.  400 threads were st
 
 | Pool     |  Med (ms) |  Avg (ms) |  Max (ms) |
 | -------- | ---------:| ---------:| ---------:|
-| BoneCP   | 5049      | 3249      | 6929      |
+| BoneCP   | 5298      | 3249      | 6929      |
 | HikariCP | 8         | 7         | 13        |
 
 The JVM JIT was "warmed up" with two runs, then 4 runs were made from which the run with the lowest median
