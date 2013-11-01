@@ -70,7 +70,7 @@ JVM benchmark was run with:
     ``-server -XX:+UseParallelGC -Xms128m -Xmx256m -Xss256k -Dthreads=400 -DpoolMax=50``
 
 The benchmark is available in the ``src/test/java`` folder in the package ``com.zaxxer.hikari.performance``
-in a main class called ``Benchmark1``, and can be run from the base project directory with the 'benchmark'
+in a main class called [Benchmark1](https://github.com/brettwooldridge/HikariCP/blob/master/src/test/java/com/zaxxer/hikari/performance/Benchmark1.java), and can be run from the base project directory with the 'benchmark'
 shell script (MacOS X and Linux).
 
 Curious about how we do it?  See [here](https://github.com/brettwooldridge/HikariCP/wiki/Down-the-Rabbit-Hole).
