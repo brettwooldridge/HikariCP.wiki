@@ -125,7 +125,7 @@ Our delegates perform quite admirably:
 
 | Pool     |  Med (ms) |  Avg (ms) |  Max (ms) |
 | -------- | ---------:| ---------:| ---------:|
-| BoneCP   | 5049      | 3249      | 6929      |
+| BoneCP   | 5298      | 3249      | 6929      |
 | HikariCP | 13        | 11        | 58        |
 
 The fact that even using delegates like everyone else HikariCP achieves *13ms* times on this benchmark is more
