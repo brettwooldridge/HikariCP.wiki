@@ -8,8 +8,7 @@ wrap the underlying ``Connection``, ``Statement``, ``CallableStatement``, and
 same ``Statement`` that generated it (the **wrapped** one), not the **underlying** ``Statement``.
 
 HikariCP, like BoneCP, traps SQLException when it is thrown to inspect for specific SQLSTATE codes that
-indicate that a connection was severed or dropped.  In these cases, the connection associated with the
-Statement is ejected from the pool.  However, because BoneCP does not wrap ``ResultSet`` it cannot detect
+indicate that a connection was severed or dropped.  In these cases, the connection should be ejected from the pool.  However, because BoneCP does not wrap ``ResultSet`` it cannot detect
 connection errors occurring on these objects.  This is particularly critical for BoneCP, because BoneCP
 does not check connection validity upon ``getConnection()`` but instead relies on both this exception check
 and a background thread.  The inability to detect a connection failure in ResultSet interaction can result
