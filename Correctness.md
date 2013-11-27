@@ -6,7 +6,6 @@ wrap the underlying ``Connection``, ``Statement``, ``CallableStatement``, and
 
 ``ResultSet`` *must* be wrapped, because ``ResultSet.getStatement()`` *must* return the
 same ``Statement`` that generated it (the **wrapped** one), not the **underlying** ``Statement``.
-Hibernate 4.3 for one [relies on this semantic](http://jira.codehaus.org/browse/BTM-126).
 
 HikariCP, like BoneCP, traps SQLException when it is thrown to inspect for specific SQLSTATE codes that
 indicate that a connection was severed or dropped.  In these cases, the connection associated with the
