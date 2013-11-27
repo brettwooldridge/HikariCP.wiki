@@ -1,7 +1,6 @@
 Benchmarking is so fundamental to high-performance software engineering it is surprising how many people get it
 wrong.
 
-### [Spot the looney](http://youtu.be/z_Nq3xuHkgE) ###
 One of the most common mistakes in multi-threaded benchmarking is "jumping the gun" -- i.e. collecting benchmark
 data before before all of the threads in the test have started.  The benchmarks for the BoneCP connection pool
 suffer from this mistake.
