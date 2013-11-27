@@ -21,10 +21,10 @@ ResultSet and still puts up insane benchmark numbers.
 #### Connection Testing
 One example of *subjective* incorrectness is that BoneCP does not test a ``Connection`` immediately
 before dispatching it from the pool.  In our opinion, this one "flaw" (or "feature") alone renders BoneCP
-unsuitable for Production use.  The number one responsibility of a connection pool is to **not** give 
-out possibly bad connections.  Of course there are no guarantees, and the connection could drop in the
-few tens of microseconds between the test and its use in your code, but it is much more reliable than
-testing once a minute or only when a SQLException has already occurred.
+unsuitable for Production use.  It was actually the motivating factor to create HikariCP.  The number one
+responsibility of a connection pool is to **not** give out possibly bad connections.  Of course there are no
+guarantees, and the connection could drop in the few tens of microseconds between the test and its use in your
+code, but it is much more reliable than testing once a minute or only when a SQLException has already occurred.
 
 BoneCP may claim that testing a connection on dispatch from the pool negatively impacts performance.
 However, not doing so negatively impacts reliability.  Addtionatlly, HikariCP supports the JDBC4 
