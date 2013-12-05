@@ -205,13 +205,13 @@ HikariCP has none.  Additionally, some of the features in BoneCP require it to d
 Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
 **TL;DR** Obviously, when you're running 400 threads "at once", you aren't really running them "at once" unless
 you have 400 cores. The operating system, using N cores, switches between your threads giving each a small
-"slice" of time to run called a *quanta* or *quantum*.
+"slice" of time to run called a *quantum*.
 
 But with 400 threads, when your time runs out (as a thread) it may be a "long time" before the scheduler gives
 you a chance to run again. With this many threads, if a thread cannot complete what it needs to get done during
 its time-slice, well, there is a performance penalty to be paid. And not a small one.
 
-In the MixedBench benchmark, because we have combed through HikariCP, crushing and optimizing the critical code paths, HikariCP can fully execute 60+ million JDBC invocations against the stub-JDBC classes within a single "quanta".
+In the MixedBench benchmark, because we have combed through HikariCP, crushing and optimizing the critical code paths, HikariCP can fully execute 60+ million JDBC invocations against the stub-JDBC classes within a single "quantum".
 
 Which brings us to...
 
