@@ -199,8 +199,7 @@ the same inlining at the stub-level is occurring for BoneCP in the benchmark.  S
 
 But inlining is part of the equation, and we will say that BoneCP has at least 10 methods that are flagged as
 "hot" by the JVM that the JIT considers too large to inline.  And at least two of these are critical path.
-HikariCP has none.  Additionally, some of the features in BoneCP require it to do much more work (we thought
-"bone" stood for bare-bones, maybe we're mistaken).  Which brings us to another topic...
+HikariCP has none.  Additionally, some of the features in BoneCP require it to do much more work.  Which brings us to another topic...
 
 ##### Scheduler quanta #####
 Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
