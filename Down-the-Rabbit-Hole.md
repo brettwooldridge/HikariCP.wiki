@@ -1,5 +1,5 @@
 This is where we give away the recipe to the secret sauce. When you come in with benchmarks like ours there
-is a certain amount of skepticism that must be addressed.
+is a certain amount of skepticism that must be addressed.  If you think of performance, and of connection pools, you might be tempted into thinking that the *pool* is the most important part of the performance equation.  Not so clearly so.  The number of ``getConnection()`` operations in comparison to other JDBC operations is small.  A large amount of performance gains come in the optimization of the "delegates" that wrap ``Connection``, ``Statement``, ``ResultSet``, etc.
 
 #### We're in your bytecodez ####
 In order to make HikariCP as fast as it is, we went down to bytecode-level engineering, and beyond.  We pulled
