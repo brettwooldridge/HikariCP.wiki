@@ -80,20 +80,20 @@ And the resulting bytecode:
          4: astore_2
          5: aload_2
          6: ifnull        34
-         9: aload_0
-        10: dup
-        11: getfield      #142                // Field _forceClose:Z
-        14: aload_2
-        15: ldc           #152                // String 08
-        17: invokevirtual #154                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
-        20: getstatic     #40                 // Field SQL_ERRORS:Ljava/util/Set;
-        23: aload_2
-        24: invokeinterface #160,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+         8: aload_0
+         9: dup
+        10: getfield      #142                // Field _forceClose:Z
+        13: aload_2
+        14: ldc           #152                // String 08
+        16: invokevirtual #154                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
+        19: getstatic     #40                 // Field SQL_ERRORS:Ljava/util/Set;
+        22: aload_2
+        23: invokeinterface #160,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
+        28: ior
         29: ior
-        30: ior
-        31: putfield      #142                // Field _forceClose:Z
-        34: aload_1
-        35: areturn
+        30: putfield      #142                // Field _forceClose:Z
+        33: aload_1
+        34: areturn
 
 Right under the wire at 35 bytecodes.  Small routine, and actually not particularly high-traffic, but you get
 the idea.  Multiply that level of effort across the HikariCP library and you start to get an inkling of why it
