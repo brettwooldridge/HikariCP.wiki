@@ -29,8 +29,7 @@ The contents of this page are largely lifted from [this post](http://www.luckyry
         <jpa:repositories
           base-package="com.your.package.dao" />
     
-        <bean class="org.springframework.orm.jpa.JpaTransactionManager"
-          id="transactionManager">
+        <bean id="transactionManager" class="org.springframework.orm.jpa.JpaTransactionManager">
             <property name="entityManagerFactory"
               ref="entityManagerFactory" />
             <property name="jpaDialect">
@@ -38,8 +37,7 @@ The contents of this page are largely lifted from [this post](http://www.luckyry
             </property>
         </bean>
     
-        <bean id="entityManagerFactory"
-          class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
+        <bean id="entityManagerFactory" class="org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean">
             <property name="dataSource" ref="mainDataSource" />
             <property name="packagesToScan" value="com.your.package.dao.model"/>
             <property name="jpaVendorAdapter">
