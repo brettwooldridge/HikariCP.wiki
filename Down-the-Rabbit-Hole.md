@@ -153,7 +153,7 @@ at the tail will perform better.  Therefore, ``ArrayList<Statement>`` was replac
 In order to generate proxies for *Connection*, *Statement*, and *ResultSet* instances HikariCP was initially
 using a singleton factory, held in the case of ``ConnectionProxy`` in a *static* field (*PROXY_FACTORY*).
 
-There was a method resembling the following:
+There was a dozen or so methods resembling the following:
 ```java
 private final PreparedStatement __prepareStatement(String sql, String[] columnNames) throws SQLException
 {
