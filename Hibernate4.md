@@ -22,3 +22,5 @@ hibernate.hikari.datasource.user=bart
 hibernate.hikari.datasource.password=51mp50n
 ...
 ```
+
+Thanks again to Luca Burgazzoli for this contribution.
