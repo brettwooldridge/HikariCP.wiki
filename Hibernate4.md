@@ -2,7 +2,7 @@ This page is a quick guide to configuring HikariCP in Hibernate 4.x.  If you are
 
 Thanks to a contribution by Luca Burgazzoli, HikariCP now has a *ConnectionProvider* for Hibernate 4.x called ``HikariConnectionProvider``.  Users of Hibernate 3.x wishing to use the *ConnectionProvider*, I suggest either following the methods listed above, or copying the ``HikariConnectionProvider`` [class](https://github.com/brettwooldridge/HikariCP/blob/master/src/main/java/com/zaxxer/hikari/hibernate/HikariConnectionProvider.java) from the repository into your package.  The only thing that changed was some Hibernate package names, so simply fix the imports and you will have a functioning Hibernate 3.x *ConnectionProvider*.
 
-In order to use the ``HikariConnectionProvider`` in Hibernate 4.x add the following property to your hibernate.properties configuration file:
+In order to use the ``HikariConnectionProvider`` in Hibernate 4.x add the following property to your ``hibernate.properties`` configuration file:
 ```ini
 hibernate.connection.provider_class=com.zaxxer.hikari.hibernate.HikariConnectionProvider
 ```
