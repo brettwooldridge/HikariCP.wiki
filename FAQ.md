@@ -4,8 +4,7 @@ A: HikariCP achieves its performance by taking advantage of technologies only av
 deployments where every millisecond counts, and under those conditions it is hard to imagine anyone trying to
 achieve that on JVM technology that is over 7 years old.
 
-##### Q: I am getting a ``com.mysql.jdbc.exceptions.jdbc4.CommunicationsException: Communications link failure``
-exception logged in the ``isConnectionAlive()`` method of ``HikariPool`` in my logs, what is happening?
+##### Q: I am getting a *"com.mysql.jdbc.exceptions.jdbc4.CommunicationsException: Communications link failure"* exception logged in the ``isConnectionAlive()`` method of ``HikariPool`` in my logs, what is happening?
 
 A: Configure your HikariCP ``idleTimeout`` and ``maxLifeTime`` settings to be one minute less than the
 ``wait_timeout`` of MySQL.  See [this article](http://www.rackspace.com/knowledge_center/article/how-to-change-the-mysql-timeout-on-a-server) about setting MySQL timeout values.
