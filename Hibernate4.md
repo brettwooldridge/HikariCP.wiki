@@ -17,9 +17,9 @@ hibernate.hikari.minimumPoolSize=20
 hibernate.hikari.maximumPoolSize=100
 hibernate.hikari.idleTimeout=30000
 hibernate.hikari.dataSourceClassName=com.mysql.jdbc.jdbc2.optional.MysqlDataSource
-hibernate.hikari.datasource.url=jdbc:mysql://localhost/database
-hibernate.hikari.datasource.user=bart
-hibernate.hikari.datasource.password=51mp50n
+hibernate.hikari.dataSource.url=jdbc:mysql://localhost/database
+hibernate.hikari.dataSource.user=bart
+hibernate.hikari.dataSource.password=51mp50n
 ...
 ```
 
