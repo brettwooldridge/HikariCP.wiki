@@ -16,4 +16,11 @@ cause the isolation level set by one consumer to "bleed" over to another consume
 
 ##### Q: How to I properly enable PreparedStatement caching for PostgreSQL?
 
-A: Because HikariCP does not implement statement caching, consider this tip a freebie.  See [this thread](https://groups.google.com/forum/#!topic/hikari-cp/PnSo1Nf0cVw) in the Google group.
+A: Because HikariCP does not implement statement caching, consider this tip a freebie.  Set the "prepare threshold" for PostgreSQL like this:
+
+```ini
+...
+hikari.dataSourceClassName=org.postgresql.ds.PGSimpleDataSource
+hikari.dataSource.prepareThreshold=1
+...
+```
