@@ -1,7 +1,7 @@
 #### Performance ####
-Let's look at some performance numbers.  HikariCP was only compared to BoneCP because, really, DBCP and C3P0 
-are old and slow.  We would have run the BoneCP benchmarks but their [methodolgy is flawed]
-(https://github.com/brettwooldridge/HikariCP/wiki/Measurement-Error) so we wrote our own.
+Let's look at some performance numbers.  HikariCP was only compared to Tomcat and BoneCP because, really,
+DBCP and C3P0 blew up starting the benchmark.  We would have run the BoneCP benchmarks but their 
+[methodolgy is flawed](https://github.com/brettwooldridge/HikariCP/wiki/Measurement-Error) so we wrote our own.
 
 ##### MixedBench #####
 This is the so called "Mixed" benchmark, and it executes a representative array of JDBC
