@@ -22,5 +22,6 @@ hibernate.hikari.dataSource.user=bart
 hibernate.hikari.dataSource.password=51mp50n
 ...
 ```
+If you are using MySQL, be sure to read the [MySQL Configuration Tips](https://github.com/brettwooldridge/HikariCP/wiki/MySQL-Configuration).
 
 Thanks again to Luca Burgazzoli for this contribution.
