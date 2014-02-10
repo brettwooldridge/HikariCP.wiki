@@ -1,5 +1,5 @@
 This is where we give away the recipe to the secret sauce. When you come in with benchmarks like ours there
-is a certain amount of skepticism that must be addressed.  If you think of performance, and of connection pools, you might be tempted into thinking that the *pool* is the most important part of the performance equation.  Not so clearly so.  The number of ``getConnection()`` operations in comparison to other JDBC operations is small.  A large amount of performance gains come in the optimization of the "delegates" that wrap ``Connection``, ``Statement``, ``ResultSet``, etc.
+is a certain amount of skepticism that must be addressed.  If you think of performance, and of connection pools, you might be tempted into thinking that the *pool* is the most important part of the performance equation.  Not so clearly so.  The number of ``getConnection()`` operations in comparison to other JDBC operations is small.  A large amount of performance gains come in the optimization of the "delegates" that wrap ``Connection``, ``Statement``, etc.
 
 #### We're in your bytecodez ####
 In order to make HikariCP as fast as it is, we went down to bytecode-level engineering, and beyond.  We pulled
@@ -122,16 +122,6 @@ means that our "proxy" (wrapper) class only need contain the overridden methods.
 in HikariCP is only [~100 lines](https://github.com/brettwooldridge/HikariCP/blob/master/src/main/java/com/zaxxer/hikari/proxy/StatementProxy.java) of code excluding comments, compared to 1100+ lines of code in [other pools](https://github.com/wwadge/bonecp/blob/master/bonecp/src/main/java/com/jolbox/bonecp/StatementHandle.java).
 This approach is in keeping with our *minimalist* ethos.
 
-Our delegates perform quite admirably:
-
-| Pool     |  Med (ms) |  Avg (ms) |  Max (ms) |
-| -------- | ---------:| ---------:| ---------:|
-| BoneCP   | 4635      | 3060      | 6747      |
-| HikariCP | 11        | 9         | 28        |
-
-The fact that even using delegates like everyone else HikariCP achieves *11ms* times on this benchmark is more
-attributable to Hikari's efficient core than anything else.
-
 #### Micro-optimizations
 HikariCP contains many micro-optimizations that individually are barely measurable, but together combine as a
 boost to overall performance.  Some of these optimizations are measured in fractions of a millisecond amortized
@@ -216,12 +206,12 @@ for the JIT to optimize because the *callsite* is guaranteed not to change.
 -----------------------------------------------------------------
 
 #### Yeah, but still ####
-Still, how do we get anywhere near 13ms for 60+ million JDBC API invocations?  Well, we're obviously running
-against a stub implementation, so the JIT is doing a lot of inlining.  However, the same inlining at the stub-level is occurring for BoneCP in the benchmark.  So, no inherent advantage to us.
+We're obviously running against a stub implementation, so the JIT is doing a lot of inlining.  However, the same
+inlining at the stub-level is occurring for BoneCP in the benchmark.  So, no inherent advantage to us.
 
 But inlining is part of the equation, and we will say that BoneCP has at least 10 methods that are flagged as
 "hot" by the JVM that the JIT considers too large to inline.  And at least two of these are critical path.
-HikariCP has none.  Additionally, some of the features in BoneCP require it to do much more work.  Which brings us to another topic...
+Additionally, some of the features in BoneCP require it to do much more work.  Which brings us to another topic...
 
 ##### Scheduler quanta #####
 Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
@@ -230,10 +220,8 @@ you have 400 cores. The operating system, using N cores, switches between your t
 "slice" of time to run called a *quantum*.
 
 But with 400 threads, when your time runs out (as a thread) it may be a "long time" before the scheduler gives
-you a chance to run again. With this many threads, if a thread cannot complete what it needs to get done during
-its time-slice, well, there is a performance penalty to be paid. And not a small one.
-
-In the MixedBench benchmark, because we have combed through HikariCP, crushing and optimizing the critical code paths, HikariCP can fully execute 60+ million JDBC invocations against the stub-JDBC classes within a single "quantum".
+you a chance to run again. With this many threads, it is crucial that a thread get as much as possible done
+during its time-slice or, well, there is a performance penalty to be paid. And not a small one.
 
 Which brings us to...
 
@@ -242,9 +230,3 @@ Another big hit incurred when you can't get your work done in a quanta is CPU ca
 thread is preempted by the scheduler, when it does get a chance to run again all of the data it *was*
 frequently accessing is likely no longer in the core's L1 or core-pair L2 cache.  Even more likely because you
 have no control over which core you will be scheduled on next.
-
------------------------------------------------------------------
-
-#### Can we go faster? ####
-Probably. Our original goal was to reach low single digit millisecond times or even sub-millisecond times for
-60+ million JDBC API invocations, and that goal still remains.
