@@ -96,8 +96,10 @@ And the resulting bytecode:
         34: return
 ```
 Right under the wire at 35 byte codes (zero-based). Small routine, and actually not particularly high-traffic,
-but you get the idea.  Multiply that level of effort across the HikariCP library and you start to get an inkling
-of why it is fast.
+but you get the idea.  Smaller methods not only help the JIT to inline code, but smaller bytecode generally
+predicates smaller machine code, which enables more code to fit into the Level 1 CPU caches and execution
+pipelines.  Multiply that level of effort across the HikariCP library and you start to get an inkling of why it
+is fast.
 
 #### Javassist-generated Delegates ####
 Pretty much every connection pool, dare we say every pool available, has to "wrap" your real ``Connection``,
