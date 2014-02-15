@@ -9,6 +9,9 @@ This is the maximum length of a prepared SQL statement that the driver will cach
 ``cachePrepStmts``<br/>
 Neither of the above parameters have any effect if the cache is in fact disabled, as it is by default. You must set this parameter to ``true``.
 
+``userServerPrepStmts``<br/>
+Newer version of MySQL support server-side prepared statements, this can provide a substantial performance boost.  Set this parameter to ``true``.
+
 A typical MySQL configuration for HikariCP might look something like this:
 ```ini
 dataSourceClassName=com.mysql.jdbc.jdbc2.optional.MysqlDataSource
@@ -18,6 +21,7 @@ dataSource.password=test
 dataSource.cachePrepStmts=true
 dataSource.prepStmtCacheSize=250
 dataSource.prepStmtCacheSqlLimit=2048
+dataSource.userServerPrepStmts=true
 ```
 or in Hibernate:
 ```xml
@@ -29,4 +33,5 @@ or in Hibernate:
 <prop key="hibernate.hikari.dataSource.cachePrepStmts">true</prop>
 <prop key="hibernate.hikari.dataSource.prepStmtCacheSize">250</prop>
 <prop key="hibernate.hikari.dataSource.prepStmtCacheSqlLimit">2048</prop>
+<prop key="hibernate.hikari.dataSource.userServerPrepStmts">true</prop>
 ```
