@@ -35,3 +35,6 @@ or in Hibernate:
 <prop key="hibernate.hikari.dataSource.prepStmtCacheSqlLimit">2048</prop>
 <prop key="hibernate.hikari.dataSource.useServerPrepStmts">true</prop>
 ```
+
+#### See Also
+If you are using MySQL, you really need to read [this slide-stack](http://assets.en.oreilly.com/1/event/21/Connector_J%20Performance%20Gems%20Presentation.pdf)
