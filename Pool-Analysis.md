@@ -18,7 +18,7 @@ While the number of lines of code is not a direct indication of complexity, ther
 | Tomcat   | 31        | 3568      | 6345      |
 | BoneCP   | 49        | 4716      | 7293      |
 | C3P0     | 120       | 7403      | 17646     |
-<sup>1<sup>Vibur code counts include the Vibur Object Pool which comprises roughly 30% of the pool.
+<sup><sup>1</sup>Vibur code counts include the Vibur Object Pool which comprises roughly 30% of the pool.</sup>
 
 -----------------------------------------------------------------------------------
 
