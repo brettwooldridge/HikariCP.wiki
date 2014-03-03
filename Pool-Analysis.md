@@ -23,6 +23,7 @@ While the number of lines of code is not a direct indication of complexity, ther
 -----------------------------------------------------------------------------------
 
 #### <u>HikariCP</u>
+This is where we sing our own praises:
  * Tests connections at the point of ``getConnection()``
  * Encapsulates internal pool queries (test query and initSQL query) in their own transaction
  * Tracks and closes abandoned *Statements* at ``Connection.close()`` time
