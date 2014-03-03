@@ -7,7 +7,7 @@ offer an alternative idea of our own.
 - Marco Rubio
 ```
 -----------------------------------------------------------------------------------
-#### HikariCP
+#### <u>HikariCP</u>
  * Tests connections at the point of ``getConnection()``
  * Encapsulates internal pool queries (test query and initSQL query) in their own transaction
  * Tracks and closes abandoned *Statements* at ``Connection.close()`` time
@@ -17,7 +17,7 @@ offer an alternative idea of our own.
  * Traps and examines ``SQLException`` objects for disconnection error
 
 -----------------------------------------------------------------------------------
-#### BoneCP
+#### <u>BoneCP</u>
 
 ##### Connection Testing
 The biggest single issue with BoneCP is the inability to configure the pool to test connections at the time of  ``getConnection()``.  Every other pool here can be configured in that way.  This is a sacrifice of reliability for speed.
@@ -34,7 +34,7 @@ By default does not:
 
 -----------------------------------------------------------------------------------
 
-#### Tomcat-JDBC
+#### <u>Tomcat-JDBC</u>
 
 ##### Connection State Reset
 Tomcat does not provide the option to reset connection auto-commit and transaction isolation levels for *Connections* in the pool.
@@ -56,14 +56,14 @@ By default does not:
 
 -----------------------------------------------------------------------------------
 
-#### C3P0
+#### <u>C3P0</u>
 
 ##### Unsafe Defaults
 By default does not reset connection auto-commit and transaction isolation levels.
 
 -----------------------------------------------------------------------------------
 
-#### Vibur-DBCP
+#### <u>Vibur-DBCP</u>
 While not well known currently, Vibur is an interesting attempt at a high-performance pool.  But here is where we think Vibur gets it wrong:
 
 ##### Abandoned Statement Handling
