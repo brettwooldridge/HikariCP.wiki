@@ -1,4 +1,4 @@
-This page contains a critical analysis of popular JDBC connection pools.
+Performance is great, but it cannot come at the cost of reliability.  This page contains a critical analysis of popular JDBC connection pools.
 
 ```
 Let us agree here today to adopt among ourselves a simple and unwritten rule.
