@@ -6,6 +6,8 @@ We will not rise to criticize someone else's idea unless we are prepared to
 offer an alternative idea of our own.
 - Marco Rubio
 ```
+
+If you are a connection pool maintainer and correct any of these issues, please open an issue in the issue tracker to update this page.
 -----------------------------------------------------------------------------------
 ### Complexity
 
