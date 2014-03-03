@@ -7,6 +7,16 @@ offer an alternative idea of our own.
 - Marco Rubio
 ```
 -----------------------------------------------------------------------------------
+#### HikariCP
+ * Tests connections at the point of ``getConnection()``
+ * Encapsulates internal pool queries (test query and initSQL query) in their own transaction
+ * Tracks and closes abandoned *Statements* at ``Connection.close()`` time
+ * Executes a ``rollback()`` on *Connections* returned to the pool when ``autocommit=false``
+ * Clears SQL warnings before returning a *Connection* to a client
+ * Resets default auto-commit and transaction isolation levels
+ * Traps and examines ``SQLException`` objects for disconnection error
+
+-----------------------------------------------------------------------------------
 #### BoneCP
 
 ##### Connection Testing
