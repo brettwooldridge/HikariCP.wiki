@@ -59,7 +59,9 @@ By default does not:
 #### <u>C3P0</u>
 
 ##### Unsafe Defaults
-By default does not reset connection auto-commit and transaction isolation levels.
+By default does not:
+ * test connections at ``getConnection()`` time
+ * reset connection auto-commit and transaction isolation levels
 
 -----------------------------------------------------------------------------------
 
