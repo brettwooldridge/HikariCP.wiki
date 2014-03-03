@@ -29,7 +29,7 @@ When the connection is configured for ``autocommit=false`` a connection pool sho
 -----------------------------------------------------------------------------------
 
 #### Vibur-DBCP
-While not well known currently, Vibur is actually one of the better pools out there.  But here is where we think Vibur gets it wrong:
+While not well known currently, Vibur is an interesting attempt at a high-performance pool.  But here is where we think Vibur gets it wrong:
 
 ##### Abandoned Statement Handling
 The JDBC contract specifies that when a *Connection* is closed, any open *Statements* that have not been closed yet should automatically be closed, otherwise a resource leak on the database server-side could occur.  Only in the case of cached *PreparedStatements* or *CallableStatement* does Vibur perform such resource cleanup.  Even when caching is enabled ordinary *Statement* objects are not tracked for cleanup.  When caching is disabled no *Statements* are tracked at all.
