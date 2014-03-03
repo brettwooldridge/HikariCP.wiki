@@ -72,7 +72,7 @@ The JDBC contract specifies that when a *Connection* is closed, any open *Statem
 By default does not:
  * test connections at ``getConnection()`` time
  * execute ``rollback()`` on connections returned to the pool
- * close abandoned open statements
+ * close abandoned open statements (and cannot due to a design flaw)
 
 -----------------------------------------------------------------------------------
 
