@@ -28,7 +28,7 @@ A connection pool should clear SQL warnings via ``Connection.clearWarnings()`` e
 ##### Auto-commit Handling
 When the connection is configured for ``autocommit=false`` a connection pool should perform the test query or ``isValid()`` test within its own transaction, otherwise the query becomes part of the user's transaction.  The same is true for the "initSQL" that can be run on a *Connection* when it is created.  BoneCP does not encapsulate the *Connection* test or the initSQL in its own transaction.
 
-#### Unsafe Defaults
+##### Unsafe Defaults
 By default does not:
  * close abandoned open statements
 
@@ -36,7 +36,7 @@ By default does not:
 
 #### Tomcat-JDBC
 
-#### Connection State Reset
+##### Connection State Reset
 Tomcat does not provide the option to reset connection auto-commit and transaction isolation levels for *Connections* in the pool.
 
 ##### SQL Warnings
@@ -48,7 +48,7 @@ When the connection is configured for ``autocommit=false`` a connection pool sho
 ##### Abandoned Statement Handling
 The JDBC contract specifies that when a *Connection* is closed, any open *Statements* that have not been closed yet should automatically be closed, otherwise a resource leak on the database server-side could occur. Tomcat does not track *Statements* by default, but can be configured with a ``StatementFinalizer`` interceptor that purports to serve this function. Unfortunately, the ``StatementFinalizer`` tracks *Statements* using a list of ``WeakReference`` objects, and therefore when the JVM comes under GC-pressure (garbage collection) abandoned *Statements* maybe garbage collected before Tomcat has a chance to close them. This can result in a subtle memory leak that only occurs under GC-pressure and therefore may be very difficult to track down.
 
-#### Unsafe Defaults
+##### Unsafe Defaults
 By default does not:
  * test connections at ``getConnection()`` time
  * execute ``rollback()`` on connections returned to the pool
@@ -58,7 +58,7 @@ By default does not:
 
 #### C3P0
 
-#### Unsafe Defaults
+##### Unsafe Defaults
 By default does not reset connection auto-commit and transaction isolation levels.
 
 -----------------------------------------------------------------------------------
@@ -80,5 +80,5 @@ A connection pool should clear SQL warnings via ``Connection.clearWarnings()`` e
 ##### Exception Detection
 Vibur, like HikariCP and BoneCP, can detect when a *SQLException* indicates that a *Connection* has been severed.  This is a good thing, but there are two issues.  Vibur's list of detected SQL error codes is more limited than either HikariCP or BoneCP.  Surprisingly, when Vibur detects that an exception has occurred on one connection, it ejects all connections from the pool, not just the connection that encountered the exception.  Maybe this is "pro-active" but it is also likely to create a stampede of new connections to the database.  The jury is still out on whether this is a good idea or not, we tend to lean toward not.
 
-#### Unsafe Defaults
+##### Unsafe Defaults
 By default does not reset connection auto-commit and transaction isolation levels.
