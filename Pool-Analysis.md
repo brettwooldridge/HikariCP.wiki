@@ -9,6 +9,8 @@ offer an alternative idea of our own.
 -----------------------------------------------------------------------------------
 ### Complexity
 
+While the number of lines of code is not a direct indication of complexity, there is an indisputable correlation between verbosity and understandability.  Besides test suites, visual inspection is one of the surest ways to detect logical errors and race conditions in code.
+
 | Pool     |     Files |  Comments |      Code |
 | -------- | ---------:| ---------:| ---------:|
 | Vibur    | 34        | 1289      | 1927      |
