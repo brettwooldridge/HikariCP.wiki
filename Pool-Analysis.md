@@ -8,6 +8,7 @@ offer an alternative idea of our own.
 ```
 
 If you are a connection pool maintainer and correct any of these issues, please open an issue in the issue tracker to update this page.
+
 -----------------------------------------------------------------------------------
 ### Complexity
 
