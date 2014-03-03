@@ -1,7 +1,4 @@
-```
-Any fool can criticize, condemn and complain - and most fools do.
-- Benjamin Franklin
-```
+This page contains a critical analysis of popular JDBC connection pools.
 
 ```
 Let us agree here today to adopt among ourselves a simple and unwritten rule.
@@ -9,7 +6,7 @@ We will not rise to criticize someone else's idea unless we are prepared to
 offer an alternative idea of our own.
 - Marco Rubio
 ```
-
+-----------------------------------------------------------------------------------
 #### BoneCP
 
 ##### Connection Testing
@@ -21,11 +18,15 @@ A connection pool should clear SQL warnings via ``Connection.clearWarnings()`` e
 ##### Auto-commit Handling
 When the connection is configured for ``autocommit=false`` a connection pool should perform the test query or ``isValid()`` test within its own transaction, otherwise the query becomes part of the user's transaction.  The same is true for the "initSQL" that can be run on a *Connection* when it is created.  BoneCP does not encapsulate the *Connection* test or the initSQL in its own transaction.
 
+-----------------------------------------------------------------------------------
+
 #### Tomcat
 
+-----------------------------------------------------------------------------------
 
 #### C3P0
 
+-----------------------------------------------------------------------------------
 
 #### Vibur-DBCP
 While not well known currently, Vibur is actually one of the better pools out there.  But here is where we think Vibur gets it wrong:
