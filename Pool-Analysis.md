@@ -7,6 +7,18 @@ offer an alternative idea of our own.
 - Marco Rubio
 ```
 -----------------------------------------------------------------------------------
+### Complexity
+
+| Pool     |     Files |  Comments |      Code |
+| -------- | ---------:| ---------:| ---------:|
+| Vibur    | 34        | 1289      | 1927      |
+| HikariCP | 21        | 903       | 2228      |
+| Tomcat   | 31        | 3568      | 6345      |
+| BoneCP   | 49        | 4716      | 7293      |
+| C3P0     | 120       | 7403      | 17646     |
+
+-----------------------------------------------------------------------------------
+
 #### <u>HikariCP</u>
  * Tests connections at the point of ``getConnection()``
  * Encapsulates internal pool queries (test query and initSQL query) in their own transaction
