@@ -77,7 +77,7 @@ By default does not:
 -----------------------------------------------------------------------------------
 
 #### <u>C3P0</u>
-C3P0 is the oldest codebase among the pools here.  If properly configured it "checks all of the boxes" in terms of correctness, as far we can tell.  "As far as we can tell" it itself telling, as the C3P0 codebase is huge compared to its competitors, and correspondingly complex in its structure.  Checking the "correctness" of C3P0 is extremely difficult because of this -- analyzing 120 classes vs. 34 for Vibur and 21 for HikariCP.
+C3P0 is the oldest codebase among the pools here.  If properly configured it "checks all of the boxes" in terms of correctness, as far we can tell.  *"As far as we can tell"* is it itself telling, as the C3P0 codebase is huge compared to its competitors, and correspondingly complex in its structure.  Checking the "correctness" of C3P0 is extremely difficult because of this -- analyzing 120 classes vs. 34 for Vibur and 21 for HikariCP.
 
 We count over 230 uses of ``synchronized`` blocks and methods, and ``wait()`` and ``notifyAll()`` across various classes.  Compare to 0 for HikariCP and Vibur-DBCP which employ lock-free designs.  Extensive and wide spread use of locks leads to deadlock-prone code, and evidence of this can be found by Googling "c3p0 deadlock". 
 
