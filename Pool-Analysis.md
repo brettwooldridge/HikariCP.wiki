@@ -20,7 +20,7 @@ While the number of lines of code is not a direct indication of complexity, ther
 | HikariCP | 21        | 2228      |
 | Tomcat   | 31        | 6345      |
 | BoneCP   | 49        | 7293      |
-| C3P0     | 120       | 17646     |
+| C3P0     | 120       | 15550     |
 <sup><sup>1</sup>Excluding comments.</sup><br/>
 <sup><sup>2</sup>Vibur code counts include the Vibur Object Pool which comprises roughly 50% of the pool.</sup>
 
@@ -77,6 +77,11 @@ By default does not:
 -----------------------------------------------------------------------------------
 
 #### <u>C3P0</u>
+C3P0 is the oldest codebase among the pools here.  If properly configured it "checks all of the boxes" in terms of correctness, as far we can tell.  "As far as we can tell" it itself telling, as the C3P0 codebase is huge compared to its competitors, and correspondingly complex in its structure.  Checking the "correctness" of C3P0 is extremely difficult because of this -- analyzing 120 classes vs. 34 for Vibur and 21 for HikariCP.
+
+We count over 230 uses of ``synchronized`` blocks and methods, and ``wait()`` and ``notifyAll()`` across various classes.  Compare to 0 for HikariCP and Vibur-DBCP which employ lock-free designs.  Extensive and wide spread use of locks leads to deadlock-prone code, and evidence of this can be found by Googling "c3p0 deadlock". 
+
+Unfortunately, C3P0 also consistently comes in last in all of the microbenchmarks. But we do give C3P0 credit for seemingly covering all of the basics.
 
 ##### Unsafe Defaults
 By default does not:
