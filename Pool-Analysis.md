@@ -12,7 +12,7 @@ If you are a connection pool maintainer and correct any of these issues, please 
 -----------------------------------------------------------------------------------
 ### Complexity
 
-While the number of lines of code is not a direct indication of complexity, there is an indisputable correlation between verbosity and understandability.  Besides test suites, visual inspection is one of the surest ways to detect logical errors and race conditions in code.  It is [well accepted in the industry](http://mayerdan.com/ruby/2012/11/11/bugs-per-line-of-code-ratio/) that the number of bugs per 1000 lines of code is fairly consistent across projects and languages.
+While the number of lines of code is not a direct indication of complexity, there is an indisputable correlation between verbosity and understandability. It is [well accepted in the industry](http://mayerdan.com/ruby/2012/11/11/bugs-per-line-of-code-ratio/) that the number of bugs per 1000 lines of code is fairly consistent across projects and languages. Besides test suites, visual inspection is one of the surest ways to detect logical errors and race conditions in code.  
 
 | Pool     |     Files |  Code<sup>1</sup> |
 | -------- | ---------:| ---------:|
