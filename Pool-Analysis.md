@@ -81,7 +81,7 @@ C3P0 is the oldest codebase among the pools here.  If properly configured it "ch
 
 We count over 230 uses of ``synchronized`` blocks and methods, and ``wait()`` and ``notifyAll()`` across various classes.  Compare to 0 for HikariCP and Vibur-DBCP which employ lock-free designs.  Extensive and wide spread use of locks leads to deadlock-prone code, and evidence of this can be found by Googling "c3p0 deadlock". 
 
-Unfortunately, C3P0 also consistently comes in last in all of the microbenchmarks. But we do give C3P0 credit for seemingly covering all of the basics.
+We do give C3P0 credit for seemingly covering all of the basics. Unfortunately, C3P0 also consistently comes in last in every one of the microbenchmarks. 
 
 ##### Unsafe Defaults
 By default does not:
