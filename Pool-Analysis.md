@@ -91,7 +91,7 @@ By default does not:
 -----------------------------------------------------------------------------------
 
 #### <u>Vibur-DBCP</u>
-While not well known currently, Vibur is an interesting attempt at a high-performance pool.  But here is where we think Vibur gets it wrong:
+While not well known currently, Vibur is an interesting attempt at a high-performance pool.  With a little work, Vibur-DBCP could be a contender.  Here is where we think Vibur gets it wrong:
 
 ##### Abandoned Statement Handling
 The JDBC contract specifies that when a *Connection* is closed, any open *Statements* that have not been closed yet should automatically be closed, otherwise a resource leak on the database server-side could occur.  Only in the case of cached *PreparedStatements* or *CallableStatement* does Vibur perform such resource cleanup.  Even when caching is enabled ordinary *Statement* objects are not tracked for cleanup.  When caching is disabled no *Statements* are tracked at all.
