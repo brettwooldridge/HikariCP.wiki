@@ -57,7 +57,7 @@ By default does not:
 #### <u>Tomcat-JDBC</u>
 
 ##### Connection State Reset
-Tomcat does not provide the option to reset connection auto-commit and transaction isolation levels for *Connections* in the pool.
+Tomcat does not by default reset connection auto-commit and transaction isolation levels for *Connections* in the pool.  The user must configure a JDBCInterceptor called ``ConnectionState`` to do so.
 
 ##### SQL Warnings
 A connection pool should clear SQL warnings via ``Connection.clearWarnings()`` either when the *Connection* is returned to the pool or before it is taken from the pool.  Tomcat does not do this.
@@ -73,6 +73,7 @@ By default does not:
  * test connections at ``getConnection()`` time
  * execute ``rollback()`` on connections returned to the pool
  * close abandoned open statements (and cannot due to a design flaw)
+ * reset connection state (auto-commit, transaction isolation, etc.)
 
 -----------------------------------------------------------------------------------
 
