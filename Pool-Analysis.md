@@ -13,15 +13,16 @@ If you are a connection pool maintainer and correct any of these issues, please 
 
 While the number of lines of code is not a direct indication of complexity, there is an indisputable correlation between verbosity and understandability. It is [well accepted in the industry](http://mayerdan.com/ruby/2012/11/11/bugs-per-line-of-code-ratio/) that the number of bugs per 1000 lines of code is fairly consistent across projects and languages. Besides test suites, visual inspection is one of the surest ways to detect logical errors and race conditions in code.  
 
-| Pool     |     Files |  Code<sup>1</sup> |
+| Pool     |     Files<sup>1</sup> |  Code<sup>2</sup> |
 | -------- | ---------:| ---------:|
-| Vibur<sup>2</sup>    | 34        | 1927      |
+| Vibur<sup>3</sup>    | 34        | 1927      |
 | HikariCP | 21        | 2228      |
 | Tomcat   | 31        | 6345      |
 | BoneCP   | 49        | 7293      |
 | C3P0     | 120       | 15550     |
-<sup><sup>1</sup>Excluding comments.</sup><br/>
-<sup><sup>2</sup>Vibur code counts include the Vibur Object Pool which comprises roughly 50% of the pool.</sup>
+<sup><sup>1</sup>Excluding tests.</sup><br/>
+<sup><sup>2</sup>Excluding comments.</sup><br/>
+<sup><sup>3</sup>Vibur code counts include the Vibur Object Pool which comprises roughly 50% of the pool.</sup>
 
 -----------------------------------------------------------------------------------
 
