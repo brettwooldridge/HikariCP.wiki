@@ -141,6 +141,9 @@ implementation performs a scan from head to tail, however a common pattern in JD
 at the tail will perform better.  Therefore, ``ArrayList<Statement>`` was replaced with a custom class
 ``FastStatementList`` which eliminates range checking and performs removal scans from tail to head.
 
+##### ConcurrentBag
+HikariCP contains a custom lock-free collection called a *ConcurrentBag*. The idea was borrowed from the C# .NET ConcurrentBag class. The *ConcurrentBag* provides ThreadLocal caching as well as queue-stealing in a lock-free design providing a high degree of concurrency and minimized occurrences of [false-sharing](http://en.wikipedia.org/wiki/False_sharing).
+
 ##### Invocation: ``invokevirtual`` vs ``invokestatic``
 In order to generate proxies for *Connection*, *Statement*, and *ResultSet* instances HikariCP was initially
 using a singleton factory, held in the case of ``ConnectionProxy`` in a *static* field (*PROXY_FACTORY*).
