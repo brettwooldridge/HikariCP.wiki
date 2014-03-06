@@ -1,10 +1,9 @@
 Performance is great, but it cannot come at the cost of reliability.  This page contains a critical analysis of popular JDBC connection pools.
 
 ```
-Let us agree here today to adopt among ourselves a simple and unwritten rule.
-We will not rise to criticize someone else's idea unless we are prepared to
-offer an alternative idea of our own.
-- Marco Rubio
+“Criticism may not be agreeable, but it is necessary. It fulfills the same function as
+pain in the human body. It calls attention to an unhealthy state of things.” 
+- Winston Churchill
 ```
 
 If you are a connection pool maintainer and correct any of these issues, please open an issue in the issue tracker to update this page.
