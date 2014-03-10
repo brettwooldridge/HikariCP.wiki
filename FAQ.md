@@ -20,11 +20,4 @@ Not to pick on any one pool, but this topic came up in the forums Re: C3P0 vs. H
 
 ##### Q: How to I properly enable PreparedStatement caching for PostgreSQL?
 
-A: Because HikariCP does not implement statement caching, consider this tip a freebie.  Set the "prepare threshold" for PostgreSQL like this:
-
-```ini
-...
-hikari.dataSourceClassName=org.postgresql.ds.PGSimpleDataSource
-hikari.dataSource.prepareThreshold=1
-...
-```
+A: The PostgreSQL JDBC driver from the PostgreSQL project does not support PreparedStatement caching.  We recommend the new (but stable) [pgjdbc-ng driver](https://github.com/impossibl/pgjdbc-ng) for using PostgreSQL.
