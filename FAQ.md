@@ -1,9 +1,3 @@
-##### Q: Why doesn't HikariCP support Java 6 (or Java 5)?
-
-A: HikariCP achieves its performance by taking advantage of technologies only available in Java 7.  While we did experiment with a Java 6 version, the performance was an order of magnitude slower. HikariCP is designed for
-deployments where every millisecond counts, and under those conditions it is hard to imagine anyone trying to
-achieve that on JVM technology that is over 7 years old.
-
 ##### Q: I am getting a *"com.mysql.jdbc.exceptions.jdbc4.CommunicationsException: Communications link failure"* exception logged in the ``isConnectionAlive()`` method of ``HikariPool`` in my logs, what is happening?
 
 A: Configure your HikariCP ``idleTimeout`` and ``maxLifeTime`` settings to be one minute less than the
