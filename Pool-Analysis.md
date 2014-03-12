@@ -17,7 +17,7 @@ This is where we sing our own praises:
  * Executes a ``rollback()`` on *Connections* returned to the pool
  * Clears SQL warnings before returning a *Connection* to a client
  * Resets default auto-commit, transaction isolation levels, catalog, and read-only status
- * Traps and examines ``SQLException`` objects for disconnection error
+ * Traps and examines ``SQLException`` objects for disconnection errors
 
 -----------------------------------------------------------------------------------
 #### <u>BoneCP</u>
@@ -59,11 +59,11 @@ By default does not:
 
 -----------------------------------------------------------------------------------
 #### <u>C3P0</u>
-C3P0 is the oldest codebase among the pools here.  If properly configured it "checks all of the boxes" in terms of correctness, as far we can tell.  *"As far as we can tell"* is it itself telling, as the C3P0 codebase is huge compared to its competitors, and correspondingly complex in its structure.  Checking the "correctness" of C3P0 is extremely difficult because of this -- analyzing 120 classes vs. 34 for Vibur and 21 for HikariCP.
+C3P0 is the oldest codebase among the pools here.  If properly configured it "checks all of the boxes" in terms of correctness, as far we can tell.  *"As far as we can tell"* is it itself telling, as the C3P0 codebase is [huge compared to its competitors](#wiki-complexity), and correspondingly complex in its structure.  Checking the "correctness" of C3P0 is extremely difficult because of this -- analyzing 120 classes vs. 34 for Vibur and 21 for HikariCP.
 
 We count over 230 uses of ``synchronized`` blocks and methods, and ``wait()`` and ``notifyAll()`` across various classes.  Compare to 0 for HikariCP and Vibur-DBCP which employ lock-free designs.  Extensive and wide spread use of locks leads to deadlock-prone code, and evidence of this can be found by Googling "c3p0 deadlock". 
 
-We do give C3P0 credit for seemingly covering all of the basics. Unfortunately, C3P0 also consistently comes in last in every one of the microbenchmarks. 
+We do give C3P0 credit for seemingly covering all of the fundamentals. Unfortunately, C3P0 also consistently comes in last in every one of the microbenchmarks. 
 
 ##### Unsafe Defaults
 By default does not:
