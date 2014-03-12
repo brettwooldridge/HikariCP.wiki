@@ -16,7 +16,7 @@ This is where we sing our own praises:
  * Tracks and closes abandoned *Statements* at ``Connection.close()`` time
  * Executes a ``rollback()`` on *Connections* returned to the pool
  * Clears SQL warnings before returning a *Connection* to a client
- * Resets default auto-commit, transaction isolation levels, and read-only status
+ * Resets default auto-commit, transaction isolation levels, catalog, and read-only status
  * Traps and examines ``SQLException`` objects for disconnection error
 
 -----------------------------------------------------------------------------------
