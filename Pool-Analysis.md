@@ -11,7 +11,7 @@ If you are a connection pool maintainer and correct any of these issues, please 
 -----------------------------------------------------------------------------------
 ### Complexity
 
-While the number of lines of code is not a direct indication of complexity, there is an indisputable correlation between verbosity and understandability. It is [well accepted in the industry](http://mayerdan.com/ruby/2012/11/11/bugs-per-line-of-code-ratio/) that the number of bugs per 1000 lines of code is fairly consistent across projects and languages. Besides test suites, visual inspection is one of the surest ways to detect logical errors and race conditions in code.  HikariCP has never experience a documented deadlock or livelock.
+While the number of lines of code is not a direct indication of complexity, there is an indisputable correlation between verbosity and understandability. It is [well accepted in the industry](http://mayerdan.com/ruby/2012/11/11/bugs-per-line-of-code-ratio/) that the number of bugs per 1000 lines of code is fairly consistent across projects and languages. Besides test suites, visual inspection is one of the surest ways to detect logical errors and race conditions in code.  HikariCP has never experienced a documented deadlock or livelock.
 
 | Pool     |     Files<sup>1</sup> |  Code<sup>2</sup> |
 | -------- | ---------:| ---------:|
@@ -33,7 +33,7 @@ This is where we sing our own praises:
  * Tracks and closes abandoned *Statements* at ``Connection.close()`` time
  * Executes a ``rollback()`` on *Connections* returned to the pool
  * Clears SQL warnings before returning a *Connection* to a client
- * Resets default auto-commit and transaction isolation levels
+ * Resets default auto-commit, transaction isolation levels, and read-only status
  * Traps and examines ``SQLException`` objects for disconnection error
 
 -----------------------------------------------------------------------------------
@@ -46,7 +46,7 @@ The biggest single issue with BoneCP is the inability to configure the pool to t
 A connection pool should clear SQL warnings via ``Connection.clearWarnings()`` either when the *Connection* is returned to the pool or before it is taken from the pool.  BoneCP does not do this.
 
 ##### Auto-commit Handling
-When the connection is configured for ``autocommit=false`` a connection pool should perform the test query or ``isValid()`` test within its own transaction, otherwise the query becomes part of the user's transaction.  The same is true for the "initSQL" that can be run on a *Connection* when it is created.  BoneCP does not encapsulate the *Connection* test or the initSQL in its own transaction.
+When the connection is configured for ``autocommit=false`` a connection pool should perform the test query or ``isValid()`` test within its own transaction, otherwise there is a transaction *in progress* when the connection is handed to the consumer.  Calling a method like ``setReadOnly()`` on a "fresh" connection from BoneCP will throw an exception.  The same is true for the "initSQL" that can be run on a *Connection* when it is created.  BoneCP does not encapsulate the *Connection* test or the initSQL in its own transaction.
 
 ##### Unsafe Defaults
 By default does not:
@@ -63,7 +63,7 @@ Tomcat does not by default reset connection auto-commit and transaction isolatio
 A connection pool should clear SQL warnings via ``Connection.clearWarnings()`` either when the *Connection* is returned to the pool or before it is taken from the pool.  Tomcat does not do this.
 
 ##### Auto-commit Handling
-When the connection is configured for ``autocommit=false`` a connection pool should perform the test query or ``isValid()`` test within its own transaction, otherwise the query becomes part of the user's transaction.  The same is true for the "initSQL" that can be run on a *Connection* when it is created.  Tomcat does not encapsulate the *Connection* test or the initSQL in its own transaction.
+When the connection is configured for ``autocommit=false`` a connection pool should perform the test query or ``isValid()`` test within its own transaction, otherwise there is a transaction *in progress* when the connection is handed to the consumer.  Calling a method like ``setReadOnly()`` on a "fresh" connection from Tomcat will throw an exception.  The same is true for the "initSQL" that can be run on a *Connection* when it is created.  Tomcat does not encapsulate the *Connection* test or the initSQL in its own transaction.
 
 ##### Abandoned Statement Handling
 The JDBC contract specifies that when a *Connection* is closed, any open *Statements* that have not been closed yet should automatically be closed, otherwise a resource leak on the database server-side could occur. Tomcat does not track *Statements* by default, but can be configured with a ``StatementFinalizer`` interceptor that purports to serve this function. Unfortunately, the ``StatementFinalizer`` tracks *Statements* using a list of ``WeakReference`` objects, and therefore when the JVM comes under GC-pressure, abandoned *Statements* may be garbage collected before Tomcat has a chance to close them. This can result in subtle resource leaks that only occur under GC-pressure and therefore may be very difficult to track down.  Further, with the ``StatementFinalizer`` enabled, Tomcat is unable to complete the Statement Cycle benchmark and deadlocks.
@@ -98,7 +98,7 @@ While not well known currently, Vibur is an interesting attempt at a high-perfor
 The JDBC contract specifies that when a *Connection* is closed, any open *Statements* that have not been closed yet should automatically be closed, otherwise a resource leak on the database server-side could occur.  Only in the case of cached *PreparedStatements* or *CallableStatement* does Vibur perform such resource cleanup.  Even when caching is enabled ordinary *Statement* objects are not tracked for cleanup.  When caching is disabled no *Statements* are tracked at all.
 
 ##### Auto-commit Handling
-When the connection is configured for ``autocommit=false`` a connection pool should perform a ``rollback()`` operation either when the *Connection* is returned to the pool or before it is taken from the pool.  Unless this is performed, transactions can "bleed" over from one use of the *Connection* to the next.  Vibur does not do this.
+When the connection is configured for ``autocommit=false`` a connection pool should perform the test query or ``isValid()`` test within its own transaction, otherwise there is a transaction *in progress* when the connection is handed to the consumer.  Calling a method like ``setReadOnly()`` on a "fresh" connection from Vibur will throw an exception.  Vibur does not encapsulate connection tests.
 
 When the connection is configured for ``autocommit=false`` a connection pool should perform the test query or ``isValid()`` test within its own transaction, otherwise the query becomes part of the user's transaction.  Vibur does not encapsulate the *Connection* test in its own transaction.
 
