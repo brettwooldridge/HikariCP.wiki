@@ -11,7 +11,7 @@ If you are a connection pool maintainer and correct any of these issues, please 
 -----------------------------------------------------------------------------------
 #### <u>HikariCP</u>
 This is where we sing our own praises:
- * Tests connections at the point of ``getConnection()``
+ * Tests connections at the point of ``getConnection()``, with an optimization or two
  * Encapsulates internal pool queries (test query and initSQL query) in their own transaction
  * Tracks and closes abandoned *Statements* at ``Connection.close()`` time
  * Executes a ``rollback()`` on *Connections* returned to the pool
