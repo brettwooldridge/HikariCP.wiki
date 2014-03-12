@@ -9,23 +9,6 @@ pain in the human body. It calls attention to an unhealthy state of things.”
 If you are a connection pool maintainer and correct any of these issues, please open an issue in the issue tracker to update this page.
 
 -----------------------------------------------------------------------------------
-### Complexity
-
-While the number of lines of code is not a direct indication of complexity, there is an indisputable correlation between verbosity and understandability. It is [well accepted in the industry](http://mayerdan.com/ruby/2012/11/11/bugs-per-line-of-code-ratio/) that the number of bugs per 1000 lines of code is fairly consistent across projects and languages. Besides test suites, visual inspection is one of the surest ways to detect logical errors and race conditions in code.  HikariCP has never experienced a documented deadlock or livelock.
-
-| Pool     |     Files<sup>1</sup> |  Code<sup>2</sup> |
-| -------- | ---------:| ---------:|
-| Vibur<sup>3</sup>    | 34        | 1927      |
-| HikariCP | 21        | 2228      |
-| Tomcat   | 31        | 6345      |
-| BoneCP   | 49        | 7293      |
-| C3P0     | 120       | 15550     |
-<sup><sup>1</sup>Excluding tests.</sup><br/>
-<sup><sup>2</sup>Excluding comments.</sup><br/>
-<sup><sup>3</sup>Vibur code counts include the Vibur Object Pool which comprises roughly 50% of the pool.</sup>
-
------------------------------------------------------------------------------------
-
 #### <u>HikariCP</u>
 This is where we sing our own praises:
  * Tests connections at the point of ``getConnection()``
@@ -53,7 +36,6 @@ By default does not:
  * close abandoned open statements
 
 -----------------------------------------------------------------------------------
-
 #### <u>Tomcat-JDBC</u>
 
 ##### Connection State Reset
@@ -76,7 +58,6 @@ By default does not:
  * reset connection state (auto-commit, transaction isolation, etc.)
 
 -----------------------------------------------------------------------------------
-
 #### <u>C3P0</u>
 C3P0 is the oldest codebase among the pools here.  If properly configured it "checks all of the boxes" in terms of correctness, as far we can tell.  *"As far as we can tell"* is it itself telling, as the C3P0 codebase is huge compared to its competitors, and correspondingly complex in its structure.  Checking the "correctness" of C3P0 is extremely difficult because of this -- analyzing 120 classes vs. 34 for Vibur and 21 for HikariCP.
 
@@ -90,7 +71,6 @@ By default does not:
  * reset connection auto-commit and transaction isolation levels
 
 -----------------------------------------------------------------------------------
-
 #### <u>Vibur-DBCP</u>
 While not well known currently, Vibur is an interesting attempt at a high-performance pool.  With a little work, Vibur-DBCP could be a contender.  Here is where we think Vibur gets it wrong:
 
@@ -110,3 +90,19 @@ Vibur, like HikariCP and BoneCP, can detect when a *SQLException* indicates that
 
 ##### Unsafe Defaults
 By default does not reset connection auto-commit and transaction isolation levels.
+
+-----------------------------------------------------------------------------------
+### Complexity
+
+While the number of lines of code is not a direct indication of complexity, there is an indisputable correlation between verbosity and understandability. It is [well accepted in the industry](http://mayerdan.com/ruby/2012/11/11/bugs-per-line-of-code-ratio/) that the number of bugs per 1000 lines of code is fairly consistent across projects and languages. Besides test suites, visual inspection is one of the surest ways to detect logical errors and race conditions in code.  HikariCP has never experienced a documented deadlock or livelock.
+
+| Pool     |     Files<sup>1</sup> |  Code<sup>2</sup> |
+| -------- | ---------:| ---------:|
+| Vibur<sup>3</sup>    | 34        | 1927      |
+| HikariCP | 21        | 2228      |
+| Tomcat   | 31        | 6345      |
+| BoneCP   | 49        | 7293      |
+| C3P0     | 120       | 15550     |
+<sup><sup>1</sup>Excluding tests.</sup><br/>
+<sup><sup>2</sup>Excluding comments.</sup><br/>
+<sup><sup>3</sup>Vibur code counts include the Vibur Object Pool which comprises roughly 50% of the pool.</sup>
