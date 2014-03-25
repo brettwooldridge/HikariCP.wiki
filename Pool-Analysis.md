@@ -68,7 +68,6 @@ We do give C3P0 credit for seemingly covering all of the fundamentals. Unfortuna
 ##### Unsafe Defaults
 By default does not:
  * test connections at ``getConnection()`` time
- * reset connection auto-commit and transaction isolation levels
 
 -----------------------------------------------------------------------------------
 #### <u>Vibur-DBCP</u>
