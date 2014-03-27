@@ -47,4 +47,4 @@ hasn't been any analysis so far regarding how well the formula works with SSDs.
 ```
 
 Guess what that means?  Your little 4-Core i7 server with one hard disk should be running a connection pool of:
-``9 = ((4 * 2) + 1)``.  Call it ``10`` as a nice round number.  Seem low?  Give it a try, we'd wager you could run easily handle 3000 front-end users running simple queries and 6000 TPS on such a setup. If you run load tests, you would probably see TPS rates starting to fall, and front-end response times starting to climb, as you push the connection pool much past ``10``.
+``9 = ((4 * 2) + 1)``.  Call it ``10`` as a nice round number.  Seem low?  Give it a try, we'd wager that you could easily handle 3000 front-end users running simple queries at 6000 TPS on such a setup. If you run load tests, you would probably see TPS rates starting to fall, and front-end response times starting to climb, as you push the connection pool much past ``10``.
