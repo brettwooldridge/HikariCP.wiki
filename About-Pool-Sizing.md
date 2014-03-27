@@ -48,3 +48,10 @@ hasn't been any analysis so far regarding how well the formula works with SSDs.
 
 Guess what that means?  Your little 4-Core i7 server with one hard disk should be running a connection pool of:
 ``9 = ((4 * 2) + 1)``.  Call it ``10`` as a nice round number.  Seem low?  Give it a try, we'd wager that you could easily handle 3000 front-end users running simple queries at 6000 TPS on such a setup. If you run load tests, you would probably see TPS rates starting to fall, and front-end response times starting to climb, as you push the connection pool much past ``10``.
+
+#### Axiom: You want a small pool, saturated with threads waiting for connections.
+If you have 10,000 front-end users, having a connection pool of 10,000 would be shear insanity.  1000 still horrible.  Even 100 connections, overkill.  You want a small pool of a few dozen connections at most, and you want the rest of the application threads blocked on the pool awaiting connections.  If the pool is properly tuned it is set right at the limit of the number of queries the database is capable of processing simultaneously -- which is rarely much more than (CPU cores * 2) as noted above.
+
+We never cease to amaze at the in-house web applications we've encountered, with a few dozen front-end users performing periodic activity, and a connection pool of 100 connections.
+
+In the coming months, you can expect some groundbreaking tools in the connection pool space that help you profile, monitor, and tune your HikariCP pool to great effect.
