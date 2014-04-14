@@ -12,7 +12,7 @@ These values are visible in a JMX management console such as jconsole.
 #### Programmatic access
 The MBean is registered with the name:
 
-com.zaxxer.hikari:type=Pool (&lt;poolName>)
+com.zaxxer.hikari:type=Pool (``poolName``)
 
 where ``poolName`` is a name you can set on the HikariConfig using ``setPoolName("foo")``, for example.
 
