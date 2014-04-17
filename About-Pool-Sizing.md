@@ -1,7 +1,7 @@
 Configuring a connection pool is something that developers often get wrong. There are several, possibly counter-intuitive for some, principles that need to be understood when configuring the pool.
 
 #### 10,000 Simultaneous Front-End Users
-Imagine that you have a website that while maybe not Facebook-scale still often has 10,000 users making database requests simultaneously -- accounting for some 20,000 transactions per second.  How big should your connection pool be?  You might be surprised that the question is not *how big* but rather *how small!*  Watch this short video from the Oracle Real-World Performance group for an eye-opening demonstration:
+Imagine that you have a website that while maybe not Facebook-scale still often has 10,000 users making database requests simultaneously -- accounting for some 20,000 transactions per second.  How big should your connection pool be?  You might be surprised that the question is not *how big* but rather *how small!* &nbsp;Watch this short video from the Oracle Real-World Performance group for an eye-opening demonstration:
 
 <a href="https://www.youtube.com/watch?v=xNDnVOCdvQ0&feature=youtube_gdata_player"><img width="640" src="http://github.com/brettwooldridge/HikariCP/wiki/Oracle_Youtube.png"></a>
 
