@@ -27,12 +27,9 @@ The accessible attributes are: ``IdleConnections, ActiveConnections, TotalConnec
 The following properties are also configurable in real-time as the pool is running via a JMX
 management console or the MBean.
 
- * ``acquireIncrement``
- * ``acquireRetries``
- * ``acquireRetryDelay``
  * ``connectionTimeout``
  * ``idleTimeout``
  * ``maxLifetime``
- * ``minimumPoolSize``
+ * ``minimumIdle``
  * ``maximumPoolSize``
 
