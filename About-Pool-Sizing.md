@@ -7,7 +7,7 @@ Imagine that you have a website that while maybe not Facebook-scale still often 
 
 {Spoiler Alert} if you didn't watch the video.  Oh come on!  Watch it then come back here.
 
-You can see from the video that reducing the connection pool size alone, in the absence of any other change, increased the performance by over 10x.  While not shown in the video, we'd wagger a beer that the pool could be reduced further still, maybe by more than half, while retaining the same level of performance.
+You can see from the video that reducing the connection pool size alone, in the absence of any other change, decreased the response times of the application from ~100ms to ~2ms -- over 50x improvement.
 
 #### But why?
 We seem to have understood in other parts of computing recently that less is more.  Why is it that with only 4-threads an *nginx* web-server can substantially out-perform an *Apache* web-server with 100 processes?  Isn't it obvious if you think back to Computer Science 101?
