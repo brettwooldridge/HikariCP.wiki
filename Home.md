@@ -5,4 +5,5 @@ Welcome to the HikariCP wiki!
 [Spring+Hibernate with Annotations (3.x or 4.x)](https://github.com/brettwooldridge/HikariCP/wiki/Spring-Hibernate-with-Annotations)<br/>
 [Spring+Hibernate with XML](https://github.com/brettwooldridge/HikariCP/wiki/Spring-Hibernate)<br/>
 [Hibernate 4.x](https://github.com/brettwooldridge/HikariCP/wiki/Hibernate4)<br/>
+[JNDI-based Configuration (Tomcat, etc.)](https://github.com/brettwooldridge/HikariCP/wiki/JNDI-DataSource-Factory-(Tomcat,-etc.))
 [JMX Monitoring](https://github.com/brettwooldridge/HikariCP/wiki/JMX-Monitoring)<br/>
