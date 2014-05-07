@@ -19,7 +19,7 @@ where ``poolName`` is a name you can set on the HikariConfig using ``setPoolName
 Programatic access goes something like this:
 
        MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
-       ObjectName poolName = new ObjectName("com.zaxxer.hikari:type=Pool (foo)");
+       ObjectName poolName = new ObjectName("com.zaxxer.hikari.pool:type=Pool (foo)");
        Integer idleConnections = (Integer) mBeanServer.getAttribute(poolName, "IdleConnections");
 
 The accessible attributes are: ``IdleConnections, ActiveConnections, TotalConnections, ThreadsAwaitingConnection``.
