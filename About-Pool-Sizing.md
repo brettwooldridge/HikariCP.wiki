@@ -29,7 +29,7 @@ How many more?  We shall see.  The question of how many more also depends on the
 
 Here's another chart to break up the wall of text.
 
-<img width="640" src="http://github.com/brettwooldridge/HikariCP/wiki/Postgres_Chart.png">
+<img width="640" src="https://github.com/brettwooldridge/HikariCP/wiki/Postgres_Chart.png">
 
 You can see in the above PostgreSQL benchmark that TPS rates start to flatten out at around 50 connections.  And in Oracle's video above they showed dropping the connections from 2048 down to just 96.  We would say that even 96 is probably too high, unless you're looking at a 16 or 32-core box.
 
