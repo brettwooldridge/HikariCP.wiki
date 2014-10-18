@@ -15,8 +15,6 @@ Newer versions of MySQL support server-side prepared statements, this can provid
 A typical MySQL configuration for HikariCP might look something like this:
 ```ini
 dataSourceClassName=com.mysql.jdbc.jdbc2.optional.MysqlDataSource
-jdbc4ConnectionTest=false
-connectionTestQuery=/* ping */
 dataSource.url=jdbc:mysql://localhost/database
 dataSource.user=test
 dataSource.password=test
@@ -29,8 +27,6 @@ or in Hibernate:
 ```xml
 <prop key="hibernate.connection.provider_class">com.zaxxer.hikari.hibernate.HikariConnectionProvider</prop>
 <prop key="hibernate.hikari.dataSourceClassName">com.mysql.jdbc.jdbc2.optional.MysqlDataSource</prop>
-<prop key="hibernate.hikari.jdbc4ConnectionTest">false</prop>
-<prop key="hibernate.hikari.connectionTestQuery">/* ping */</prop>
 <prop key="hibernate.hikari.dataSource.url">${database.connection}</prop>
 <prop key="hibernate.hikari.dataSource.user">${database.username}</prop>
 <prop key="hibernate.hikari.dataSource.password">${database.password}</prop>
@@ -39,9 +35,6 @@ or in Hibernate:
 <prop key="hibernate.hikari.dataSource.prepStmtCacheSqlLimit">2048</prop>
 <prop key="hibernate.hikari.dataSource.useServerPrepStmts">true</prop>
 ```
-
-#### Special Ping
-The MySQL driver supports a special validation query called "/* ping */".  If you use this in place of a "SELECT 1" type validation query it is lighter weight and in replication and load-balanced configurations will also send the ping across all active hosts.
 
 #### See Also
 If you are using MySQL, you really need to read [this slide-stack](http://assets.en.oreilly.com/1/event/21/Connector_J%20Performance%20Gems%20Presentation.pdf)
