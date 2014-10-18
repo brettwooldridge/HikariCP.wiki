@@ -10,7 +10,6 @@ Example (Tomcat) configurations:
       minimumIdle="5" 
       maximumPoolSize="10"
       connectionTimeout="300000"
-      driverClassName="oracle.jdbc.driver.OracleDriver"
       jdbcUrl="jdbc:oracle:thin:@orcl_server:1521:orcl"
       dataSource.implicitCachingEnabled="true" 
       dataSource.user="user"
