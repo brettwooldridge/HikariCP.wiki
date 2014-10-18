@@ -41,7 +41,7 @@ or in Hibernate:
 ```
 
 #### Special Ping
-The MySQL driver supports a special validation query called "/* ping */".  If you use this in place of a "SELECT 1" type validation query it it lighter weight and in replication and load-balanced configurations will send the ping across all active hosts.
+The MySQL driver supports a special validation query called "/* ping */".  If you use this in place of a "SELECT 1" type validation query it is lighter weight and in replication and load-balanced configurations will also send the ping across all active hosts.
 
 #### See Also
 If you are using MySQL, you really need to read [this slide-stack](http://assets.en.oreilly.com/1/event/21/Connector_J%20Performance%20Gems%20Presentation.pdf)
