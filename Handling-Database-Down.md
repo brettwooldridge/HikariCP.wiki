@@ -105,15 +105,14 @@ Continuing...
 06:43:058 [Timer-1] ERROR DbDownTest - ComboPooledDataSource Exception getting connection: An SQLException was provoked by the following failure: com.mchange.v2.resourcepool.ResourcePoolException: Attempted to use a closed or broken resource pool
 06:43:058 [Timer-1] ERROR DbDownTest - ComboPooledDataSource Exception getting connection: An SQLException was provoked by the following failure: com.mchange.v2.resourcepool.ResourcePoolException: Attempted to use a closed or broken resource pool
 06:44:228 [Timer-3] ERROR DbDownTest - BoneCPDataSource Exception getting connection: Timed out waiting for a free available connection.
+[...]
 ```
 **HikariCP** continues to throw timeout exceptions every 5 seconds.
 
-**C3P0** didn't respond at first with a connection, because it was stuck in the validation query.  After approximately 2 minutes C3P0 finally wakes up with an error. (See the 2nd and 3rd log from the bottom)
+**C3P0** didn't respond at first with a connection, because it was stuck in the validation query, but after approximately 2 minutes C3P0 finally wakes up with an error.  Unfortunately, it does not seem to honor the 5 second timeout, and continues to fail immediately when the harness calls ``getConnection()`` every 2 seconds.
 
-**Tomcat** finally wakes up after ~55 seconds when the harness query against the bad connection finally fails. Unfortunately, it does not seem to honor the 5 second timeout, and continues to fail every 2 seconds when the harness calls it.
+**Tomcat** finally wakes up after ~55 seconds when the harness query against the bad connection finally fails. Unfortunately, it does not seem to honor the 5 second timeout, and continues to fail immediately when the harness calls ``getConnection()`` every 2 seconds.
 
-**BoneCP** like Tomcat wakes up after ~55 seconds when the harness query against the bad connection finally fails. However, unlike Tomcat it then resumes a proper cadence of 5 second timeouts.
+**BoneCP** like Tomcat wakes up after ~55 seconds when the harness query against the bad connection finally fails. However unlike Tomcat, BoneCP then resumes a proper cadence of 5 second timeouts.
 
 **Vibur** like Tomcat wakes up after ~55 seconds when the harness query against the bad connection finally fails. After that, it resumes a somewhat strange cadence of 3 second timeouts.
-
-#### What about the MySQL *socketTimeout* property?
