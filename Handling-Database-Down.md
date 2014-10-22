@@ -22,7 +22,7 @@ Pool timeouts configured as follows:
 | BoneCP   | setConnectionTimeoutInMs(5000) |
 | Vibur    | setConnectionTimeoutInMs(5000) |
 
-Test run:
+Start of test run:
 ```
 04:49:337 [Timer-0] INFO DbDownTest - HikariDataSource got a connection.
 04:49:404 [Timer-4] INFO DbDownTest - DataSource got a connection.
@@ -65,7 +65,7 @@ We expect every pool to fail within their configured timeout (5 seconds).  Here 
 ##### What is going on?
 **HikariCP** starts throwing SQLExceptions reflecting a timeout exceeding 5 seconds (5000ms) on the mark, and continues to do so every time the harness makes an attempt.
 
-**C3P0** did not return a connection, and also did not timeout.  The execution of the validation query is stuck due to unacknowledged TCP traffic.  The ``setCheckoutTimeout(5000)`` call is useless for handling network outages.  This method is only useful if the pool is "alive" but oversubscribed.
+**C3P0** did not return a connection, and also did not timeout.  The execution of the validation query is stuck due to unacknowledged TCP traffic.  The ``setCheckoutTimeout(5000)`` call is useless for handling network outages.  This method is only useful if the pool is "alive" but oversubscribed.  There are no other meaningful timeout settings that apply to a network failure.
 
 **Tomcat** returns a connection seemingly ignoring ``setTestOnBorrow(true)`` as the validation query could not possibly succeed.  Subsequently, the SQL Statement run on the (bad) connection by the test harness hangs (due to unacknowledged TCP).  A *query timeout* could mitigate the latter, but query timeouts are typically much longer than *connection acquisition* timeouts and the application thread will be blocked until it occurs.
 
