@@ -67,11 +67,11 @@ We expect every pool to fail within their configured timeout (5 seconds).  Here 
 
 **C3P0** did not return a connection, and also did not timeout.  The execution of the validation query is stuck due to unacknowledged TCP traffic.  The ``setCheckoutTimeout(5000)`` call is useless for handling network outages.  This method is only useful if the pool is "alive" but oversubscribed.  There are no other meaningful timeout settings that apply to a network failure.
 
-**Tomcat** returns a connection seemingly ignoring ``setTestOnBorrow(true)`` as the validation query could not possibly succeed.  Subsequently, the SQL Statement run on the (bad) connection by the test harness hangs (due to unacknowledged TCP).  A *query timeout* could mitigate the latter, but query timeouts are typically much longer than *connection acquisition* timeouts and the application thread will be blocked until it occurs.
+**Tomcat** returns a connection seemingly ignoring ``setTestOnBorrow(true)`` as the validation query could not possibly succeed.  Subsequently, the SQL Statement run on the (bad) connection by the test harness hangs (due to unacknowledged TCP).  ``setMaxWait(5000)`` and ``setValidationQueryTimeout(5)`` are seemingly useless for handling network outages. There are no other meaningful timeout settings that apply to a network failure.
 
-**BoneCP** returns a connection, but because it does not support validation on checkout this is expected.  It also makes the ``setConnectionTimeoutInMs(5000)`` call useless for handling network outages.  This method is only useful if the pool is "alive" but oversubscribed.  Like Tomcat the SQL Statement run on the (bad) connection by the test harness never returns (due to unacknowledged TCP).
+**BoneCP** returns a connection, but because it does not support validation on checkout this is expected.  It also makes the ``setConnectionTimeoutInMs(5000)`` call useless for handling network outages.  This method is only useful if the pool is "alive" but oversubscribed.  Like Tomcat the SQL Statement run on the (bad) connection by the test harness never returns (due to unacknowledged TCP).  There are no other meaningful timeout settings that apply to a network failure.
 
-**Vibur** returns a connection, but like BoneCP as it does not appear to support validation on checkout this is expected.  And like BoneCP and Tomcat, the SQL Statement run on the (bad) connection by the test harness hangs (due to unacknowledged TCP).
+**Vibur** returns a connection, but like BoneCP as it does not appear to support validation on checkout this is expected.  And like BoneCP and Tomcat, the SQL Statement run on the (bad) connection by the test harness hangs (due to unacknowledged TCP).  The ``setConnectionTimeoutInMs(5000)`` call is seemingly useless for handling network outages.  There are no other meaningful timeout settings that apply to a network failure.
 
 Continuing...
 ```
