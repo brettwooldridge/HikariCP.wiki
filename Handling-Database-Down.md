@@ -62,15 +62,58 @@ We expect every pool to fail within their configured timeout (5 seconds).  Here 
 05:40:393 [Timer-0] ERROR DbDownTest - HikariDataSource Exception getting connection: Timeout after 5001ms of waiting for a connection.
 05:45:396 [Timer-0] ERROR DbDownTest - HikariDataSource Exception getting connection: Timeout after 5003ms of waiting for a connection.
 ```
-#### What is going on?
+##### What is going on?
 **HikariCP** starts throwing SQLExceptions reflecting a timeout exceeding 5 seconds (5000ms) on the mark, and continues to do so every time the harness makes an attempt.
 
-**C3P0** is never heard from again.  The execution of the validation query is stuck due to unacknowledged TCP traffic.  It also makes the ``setCheckoutTimeout(5000)`` call useless for handling network outages.  This method is only useful if the pool is "alive" but oversubscribed.
+**C3P0** did not return a connection, and also did not timeout.  The execution of the validation query is stuck due to unacknowledged TCP traffic.  The ``setCheckoutTimeout(5000)`` call is useless for handling network outages.  This method is only useful if the pool is "alive" but oversubscribed.
 
-**Tomcat** returns a connection seemingly ignoring ``setTestOnBorrow(true)`` as the validation query could not possibly succeed.  Subsequently, the SQL Statement run on the (bad) connection by the test harness never returns (due to unacknowledged TCP).  A *query timeout* could mitigate the latter, but query timeouts are typically much longer than *connection acquisition* timeouts and the application thread will be blocked until it occurs.
+**Tomcat** returns a connection seemingly ignoring ``setTestOnBorrow(true)`` as the validation query could not possibly succeed.  Subsequently, the SQL Statement run on the (bad) connection by the test harness hangs (due to unacknowledged TCP).  A *query timeout* could mitigate the latter, but query timeouts are typically much longer than *connection acquisition* timeouts and the application thread will be blocked until it occurs.
 
 **BoneCP** returns a connection, but because it does not support validation on checkout this is expected.  It also makes the ``setConnectionTimeoutInMs(5000)`` call useless for handling network outages.  This method is only useful if the pool is "alive" but oversubscribed.  Like Tomcat the SQL Statement run on the (bad) connection by the test harness never returns (due to unacknowledged TCP).
 
-**Vibur** returns a connection, but like BoneCP as it does not appear to support validation on checkout this is expected.  And like BoneCP and Tomcat, the SQL Statement run on the (bad) connection by the test harness never returns (due to unacknowledged TCP).
+**Vibur** returns a connection, but like BoneCP as it does not appear to support validation on checkout this is expected.  And like BoneCP and Tomcat, the SQL Statement run on the (bad) connection by the test harness hangs (due to unacknowledged TCP).
+
+Continuing...
+```
+[snip]
+06:00:211 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:00:222 [Timer-2] ERROR DbDownTest - ViburDBCPDataSource Exception getting connection: Communications link failure
+06:00:408 [Timer-0] ERROR DbDownTest - HikariDataSource Exception getting connection: Timeout after 5003ms of waiting for a connection.
+06:02:211 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:03:236 [Timer-2] ERROR DbDownTest - ViburDBCPDataSource Exception getting connection: Communications link failure
+06:04:200 [Timer-3] ERROR DbDownTest - BoneCPDataSource Exception getting connection: Timed out waiting for a free available connection.
+06:04:215 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:05:411 [Timer-0] ERROR DbDownTest - HikariDataSource Exception getting connection: Timeout after 5003ms of waiting for a connection.
+06:06:219 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:06:248 [Timer-2] ERROR DbDownTest - ViburDBCPDataSource Exception getting connection: Communications link failure
+06:08:224 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:09:203 [Timer-3] ERROR DbDownTest - BoneCPDataSource Exception getting connection: Timed out waiting for a free available connection.
+06:09:257 [Timer-2] ERROR DbDownTest - ViburDBCPDataSource Exception getting connection: Communications link failure
+06:10:228 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:10:415 [Timer-0] ERROR DbDownTest - HikariDataSource Exception getting connection: Timeout after 5004ms of waiting for a connection.
+06:14:207 [Timer-3] ERROR DbDownTest - BoneCPDataSource Exception getting connection: Timed out waiting for a free available connection.
+06:15:420 [Timer-0] ERROR DbDownTest - HikariDataSource Exception getting connection: Timeout after 5005ms of waiting for a connection.
+[snip]
+06:35:431 [Timer-0] ERROR DbDownTest - HikariDataSource Exception getting connection: Timeout after 5001ms of waiting for a connection.
+06:36:262 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:37:332 [Timer-2] ERROR DbDownTest - ViburDBCPDataSource Exception getting connection: Communications link failure
+06:38:267 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:39:223 [Timer-3] ERROR DbDownTest - BoneCPDataSource Exception getting connection: Timed out waiting for a free available connection.
+06:40:271 [Timer-4] ERROR DbDownTest - DataSource Exception getting connection: Communications link failure
+06:40:344 [Timer-2] ERROR DbDownTest - ViburDBCPDataSource Exception getting connection: Communications link failure
+06:40:435 [Timer-0] ERROR DbDownTest - HikariDataSource Exception getting connection: Timeout after 5004ms of waiting for a connection.
+06:43:058 [Timer-1] ERROR DbDownTest - ComboPooledDataSource Exception getting connection: An SQLException was provoked by the following failure: com.mchange.v2.resourcepool.ResourcePoolException: Attempted to use a closed or broken resource pool
+06:43:058 [Timer-1] ERROR DbDownTest - ComboPooledDataSource Exception getting connection: An SQLException was provoked by the following failure: com.mchange.v2.resourcepool.ResourcePoolException: Attempted to use a closed or broken resource pool
+06:44:228 [Timer-3] ERROR DbDownTest - BoneCPDataSource Exception getting connection: Timed out waiting for a free available connection.
+```
+**HikariCP** continues to throw timeout exceptions every 5 seconds.
+
+**C3P0** didn't respond at first with a connection, because it was stuck in the validation query.  After approximately 2 minutes C3P0 finally wakes up with an error. (See the 2nd and 3rd log from the bottom)
+
+**Tomcat** finally wakes up after ~55 seconds when the harness query against the bad connection finally fails. Unfortunately, it does not seem to honor the 5 second timeout, and continues to fail every 2 seconds when the harness calls it.
+
+**BoneCP** like Tomcat wakes up after ~55 seconds when the harness query against the bad connection finally fails. However, unlike Tomcat it then resumes a proper cadence of 5 second timeouts.
+
+**Vibur** like Tomcat wakes up after ~55 seconds when the harness query against the bad connection finally fails. After that, it resumes a somewhat strange cadence of 3 second timeouts.
 
 #### What about the MySQL *socketTimeout* property?
