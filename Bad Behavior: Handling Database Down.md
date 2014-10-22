@@ -1,6 +1,6 @@
 Here's the scenario.  You've configured your pool (HikariCP or *other*) to timeout on calls to ``DataSource.getConnection()`` after 5 seconds.  A *connection timeout* is a *contract* between you and the pool; your application should get a connection within the specified time, or get an exception.  Various different pools provide such timeout mechanisms, but getting timeouts right under adverse network conditions is [more difficult than it seems](http://www.cubrid.org/blog/dev-platform/understanding-jdbc-internals-and-timeout-configuration).
 
-We setup a test that configures 5 pools (HikariCP, BoneCP, C3P0, Tomcat, Vibur) against a remote MySQL server.  Every 2 seconds ``getConnection()`` is called, a query is executed, and then the connection is closed (returned to the pool).
+We [setup a test](https://github.com/brettwooldridge/HikariCP-benchmark/blob/master/src/main/java/com/zaxxer/hikari/benchmark/DbDownTest.java) that configures 5 pools (HikariCP, BoneCP, C3P0, Tomcat, Vibur) against a remote MySQL server.  Every 2 seconds ``getConnection()`` is called, a query is executed, and then the connection is closed (returned to the pool).
 
 Each pool is configured (where possible) to validate connections on check-out with a validation query:
 
