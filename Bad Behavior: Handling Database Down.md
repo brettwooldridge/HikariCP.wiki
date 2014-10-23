@@ -123,4 +123,4 @@ Continuing...
 | Tomcat   | F | Long fail-over (55 sec). Returns bad connections. Ignores timeout. Immediate connect failures thereafter. Ignores ``setTestOnBorrow(true)``. |
 | C3P0     | C- | Excessively long fail-over (2 minutes).  Ignores timeout. Immediate connect failures thereafter. |
 | BoneCP   | C | Long fail-over (55 sec). Returns bad connections.  Ignores timeout.  Normal cadence (5 sec) thereafter. |
-| Vibur    | D | Long fail-over (55 sec). Returns bad connections.  Ignored timeout.  Strange cadence (3 sec) thereafter. |
+| Vibur    | D | Long fail-over (55 sec). Returns bad connections.  Ignores timeout.  Strange cadence (3 sec) thereafter. |
