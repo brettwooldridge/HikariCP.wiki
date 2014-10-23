@@ -116,3 +116,11 @@ Continuing...
 **BoneCP** like Tomcat wakes up after ~55 seconds when the harness query against the bad connection finally fails. However unlike Tomcat, BoneCP then resumes a proper cadence of 5 second timeouts.
 
 **Vibur** like Tomcat wakes up after ~55 seconds when the harness query against the bad connection finally fails. After that, it resumes a somewhat strange cadence of 3 second timeouts.
+
+| Pool     | Grade  |  Reason  |
+| -------- | ------ | -------- |
+| HikariCP | A | Property handles connection timeouts.  |
+| Tomcat   | F | Long fail-over. Returns a bad connection. Ignores timeout. Immediate connect failures thereafter. Ignores setTestOnBorrow(true). |
+| C3P0     | C- | Excessively long fail-over (2 minutes).  Ignores timeout. Immediate connect failures thereafter. |
+| BoneCP   | C | Long fail-over. Returns a bad connection.  Ignores timeout.  Normal cadence (5sec) thereafter. |
+| Vibur    | D | Long fail-over. Returns a bad connection.  Ignored timeout.  Strange cadence (3sec) thereafter. |
