@@ -1,4 +1,4 @@
-We woudld like to thank [James Pickering](http://blog.trustiv.co.uk/users/james-pickering) for his analysis of HikariCP's ``ConcurrentBag``, which came in our response to his [Battle of the Connection Pools](http://blog.trustiv.co.uk/2014/06/battle-connection-pools) blog post.
+We would like to thank [James Pickering](http://blog.trustiv.co.uk/users/james-pickering) for his technical analysis of HikariCP's ``ConcurrentBag``, which came in our response to his [Battle of the Connection Pools](http://blog.trustiv.co.uk/2014/06/battle-connection-pools) blog post.
 
 We asserted a claim of queueing 'fairness', to which James had reasonable questions about susceptibility to 'barging' behavior by threads.
 
