@@ -128,4 +128,8 @@ Now the other pools are finally coming back to life.
 | BoneCP   | C | Long fail-over (55 sec). Returns bad connections.  Ignores timeout.  Normal cadence (5 sec) thereafter. |
 | Vibur    | D | Long fail-over (55 sec). Returns bad connections.  Ignores timeout.  Strange cadence (3 sec) thereafter. |
 
+Why did we score C3P0 higher than Tomcat?  Well, it never returned a bad connection, and we consider Tomcat seemingly ignoring a configuration directive more troubling.
+
+***
+
 If you find inaccuracies running the test yourself, or with our pool configurations, please open an issue and we will make corrections.
