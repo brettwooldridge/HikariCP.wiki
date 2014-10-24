@@ -17,4 +17,4 @@ I ran two worker threads, each trying to acquire resources from a bag or queue w
 
 For a completely fair queue, you'd expect the two lines to overlap. However, they don't quite overlap for the fair queue, probably due to quirks of OS scheduling. ConcurrentBag shows slightly more deviation, but seems to fit the bill of being "mostly fair". It's certainly more fair than my made-up, really unfair queue, which is all over the place.
 
-Obviously, this test is massively unrealistic. There's no work done between acquire and release, which massively increases the chances of a barge attempt succeeding. In real life, I can't imagine you'd be able to distinguish between HikariCP and a fair pool - other than the fair pool being slower.
+Obviously, this test is massively unrealistic. There's no work done between acquire and release, which massively increases the chances of a barge attempt succeeding. **In real life, I can't imagine you'd be able to distinguish between HikariCP and a fair pool - other than the fair pool being slower.** (*emphasis ours*)
