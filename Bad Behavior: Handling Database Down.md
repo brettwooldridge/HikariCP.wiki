@@ -119,6 +119,7 @@ Now the other pools are finally coming back to life.
 
 **Vibur** like Tomcat wakes up after ~55 seconds when the harness query against the bad connection finally fails. After that, it resumes a somewhat strange cadence of 3 second timeouts.
 
+#### Our Subjective Grading
 | Pool     | Grade  |  Reason  |
 | -------- | ------ | -------- |
 | HikariCP | A | Property handles connection timeouts.  |
