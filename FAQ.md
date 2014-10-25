@@ -1,3 +1,7 @@
+##### Q: PostgreSQL throws an exception stating ``setQueryTimeout(int) is not yet implemented``, how do I fix it?
+
+A: Don't use the ``connectionTestQuery``, instead allow HikariCP to use the ``Connection.isValid()`` method (the default).
+
 ##### Q: I am getting a *"com.mysql.jdbc.exceptions.jdbc4.CommunicationsException: Communications link failure"* exception logged in the ``isConnectionAlive()`` method of ``HikariPool`` in my logs, what is happening?
 
 A: Configure your HikariCP ``idleTimeout`` and ``maxLifeTime`` settings to be one minute less than the
