@@ -130,6 +130,8 @@ Now the other pools are finally coming back to life.
 
 Why did we score C3P0 higher than Tomcat?  Well, it never returned a bad connection, and we consider Tomcat seemingly ignoring a configuration directive more troubling.
 
+<sup>2</sup> Results obtained with a JDBC 4.1 compliant driver, results may vary with older drivers.
+
 ***
 
 If you find inaccuracies running the test yourself, or with our pool configurations, please open an issue and we will make corrections.
