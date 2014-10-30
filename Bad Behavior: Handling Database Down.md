@@ -122,7 +122,7 @@ Now the other pools are finally coming back to life.
 #### Our Subjective Grading
 | Pool     | Grade  |  Reason  |
 | -------- | ------ | -------- |
-| HikariCP | A | Property handles connection timeouts.  |
+| HikariCP | A | Properly handles connection timeouts.  |
 | Tomcat   | F | Long fail-over (55 sec). Returns bad connections. Ignores timeout. Immediate connect failures thereafter. Seemingly ignores ``setTestOnBorrow(true)``. |
 | C3P0     | C- | Excessively long fail-over (2 minutes).  Ignores timeout. Immediate connect failures thereafter. |
 | BoneCP   | C | Long fail-over (55 sec). Returns bad connections.  Ignores timeout.  Normal cadence (5 sec) thereafter. |
