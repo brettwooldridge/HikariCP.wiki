@@ -1,1 +1,3 @@
 HikariCP supports Codahale/Dropwizard metrics.
+
+Coming later today...
