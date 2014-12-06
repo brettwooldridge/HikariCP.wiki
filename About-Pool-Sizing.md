@@ -39,13 +39,14 @@ The formula below is provided by the PostgreSQL project as a starting point, but
 ##### connections = ((core_count * 2) + effective_spindle_count)
 
 ```
-A formula which has held up pretty well across a lot of benchmarks for years is that for optimal throughput the
-number of active connections should be somewhere near ((core_count * 2) + effective_spindle_count). Core count
-should not include HT threads, even if hyperthreading is enabled. Effective spindle count is zero if the active
-data set is fully cached, and approaches the actual number of spindles as the cache hit rate falls. ... There
-hasn't been any analysis so far regarding how well the formula works with SSDs.
+A formula which has held up pretty well across a lot of benchmarks for years is
+that for optimal throughput the number of active connections should be somewhere
+near ((core_count * 2) + effective_spindle_count). Core count should not include
+HT threads, even if hyperthreading is enabled. Effective spindle count is zero if
+the active data set is fully cached, and approaches the actual number of spindles
+as the cache hit rate falls. ... There hasn't been any analysis so far regarding
+how well the formula works with SSDs.
 ```
-
 Guess what that means?  Your little 4-Core i7 server with one hard disk should be running a connection pool of:
 ``9 = ((4 * 2) + 1)``.  Call it ``10`` as a nice round number.  Seem low?  Give it a try, we'd wager that you could easily handle 3000 front-end users running simple queries at 6000 TPS on such a setup. If you run load tests, you would probably see TPS rates starting to fall, and front-end response times starting to climb, as you push the connection pool much past ``10``.
 
