@@ -4,6 +4,7 @@ You can enable health checks by configuring a ``HealthCheckRegistry`` instance i
 
 HikariCP also supports additional health check specific configuration through the ``addHealthCheckProperty(key, value)`` and/or ``setHealthCheckProperties(Properties)`` methods.  The properties specific to each health check is documented below.
 
+---------------------------
 The following health checks are currently supported:
 
 ##### &lt;pool name>.pool.ConnectivityCheck
@@ -16,4 +17,5 @@ A specific timeout can also be set through a health check property called ``conn
 config.addHealthCheckProperty("connectivityCheckTimeoutMs", "1000");
 ```
 
+---------------------------
 ##### &lt;pool name>.pool.Connection99Percent (optional)
