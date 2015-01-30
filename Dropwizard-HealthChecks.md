@@ -4,6 +4,8 @@ You can enable health checks by configuring a ``HealthCheckRegistry`` instance i
 
 HikariCP also supports additional health check specific configuration through the ``addHealthCheckProperty(key, value)`` and/or ``setHealthCheckProperties(Properties)`` methods.  The properties specific to each health check is documented below.
 
+The following health checks are currently supported:
+
 ##### &lt;pool name>.pool.ConnectivityCheck
 This health check will obtain a ``Connection`` from the pool and immediately return it.  The standard HikariCP internal "aliveness" check will be run.
 
