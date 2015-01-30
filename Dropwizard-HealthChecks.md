@@ -24,7 +24,7 @@ This health check is only available if a Dropwizard ``MetricRegistry`` has been 
 ```java
 config.addHealthCheckProperty("expected99thPercentileMs", "10");
 ```
-This health check will return a ``HealthCheck.Result`` that is *healthy* if the 99th percentile of ``getConnection()`` calls complete within 10ms.  If the 99th percentile of ``getConnnection()`` completion times exceeds 10ms, an *unhealthy* result is returned and a message similar to the one below is available through the ``Result.getMessage()`` method.
+In this example, the health check will return a ``HealthCheck.Result`` that is *healthy* if the 99th percentile of ``getConnection()`` calls complete within 10ms.  If the 99th percentile of ``getConnnection()`` completion times exceeds 10ms, an *unhealthy* result is returned and a message similar to the one below is available through the ``Result.getMessage()`` method.
 ```
 99th percentile connection wait time of 54ms exceeds the threshold 10ms
 ```
