@@ -1,4 +1,4 @@
-HikariCP 2.2.0+ supports Codahale/Dropwizard metrics.
+HikariCP 2.2.0+ supports Dropwizard (formerly Codahale) Metrics.
 
 You can enable metrics recording by configuring a ``MetricRegistry`` instance in ``HikariConfig`` or ``HikariDataSource`` (depending on which you use for configuration).  There is a method, ``setMetricRegistry(MetricRegistry)``, for this purpose.
 
