@@ -14,6 +14,17 @@ A specific timeout can also be set through a health check property called ``conn
 ```java
 config.addHealthCheckProperty("connectivityCheckTimeoutMs", "1000");
 ```
+If an "alive" ``Connection`` can be obtained, a ``HealthCheck.Result`` that is *healthy* will be returned.  If the connection fails or times out the SQLException of the failure is available through the ``Result.getError()`` method.
 
 ---------------------------
 ##### &lt;pool name>.pool.Connection99Percent (optional)
+This health check checks that, on average, 99% of all calls to ``getConnection()`` obtain a ``Connection`` is less than a specified number of milliseconds.
+
+This health check is only available if a Dropwizard ``MetricRegistry`` has been configured.  Additionally, a ``expected99thPercentileMs`` health check property must be specified to enable this health check.  For example:
+```java
+config.addHealthCheckProperty("expected99thPercentileMs", "10");
+```
+This health check will return a ``HealthCheck.Result`` that is *healthy* if the 99th percentile of ``getConnection()`` calls complete within 10ms.  If the 99th percentile of ``getConnnection()`` completion times exceeds 10ms, an *unhealthy* result is returned and a message similar to the one below is available through the ``Result.getMessage()`` method.
+```
+99th percentile connection wait time of 54ms exceeds the threshold 10ms
+```
