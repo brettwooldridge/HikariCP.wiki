@@ -18,7 +18,7 @@ If an "alive" ``Connection`` can be obtained, a ``HealthCheck.Result`` that is *
 
 ---------------------------
 ##### &lt;pool name>.pool.Connection99Percent (optional)
-This health check checks that, on average, 99% of all calls to ``getConnection()`` obtain a ``Connection`` is less than a specified number of milliseconds.  The 99th percentile calculation provided Dropwizard Metrics and is heavily biased to the past 5 minutes of measurement.
+This health check checks that, on average, 99% of all calls to ``getConnection()`` obtain a ``Connection`` within a specified number of milliseconds.  The 99th percentile calculation provided Dropwizard Metrics and is heavily biased to the past 5 minutes of measurement.
 
 This health check is only available if a Dropwizard ``MetricRegistry`` has been configured.  Additionally, a ``expected99thPercentileMs`` health check property must be specified to enable this health check.  For example:
 ```java
