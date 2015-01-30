@@ -1,4 +1,4 @@
-HikariCP 2.3.2+ supports Dropwizard (formerly Codahale) HealthChecks.
+HikariCP 2.3.2+ supports Dropwizard HealthChecks.
 
 You can enable health checks by configuring a ``HealthCheckRegistry`` instance in ``HikariConfig`` or ``HikariDataSource`` (depending on which you use for configuration). There is a method, ``setHealthCheckRegistry(HealthCheckRegistry)``, for this purpose.
 
