@@ -23,3 +23,8 @@ A ``CachedGauge``, refreshed on demand at 10 second resolution, indicating the n
 A ``CachedGauge``, refreshed on demand at 10 second resolution, indicating the number of threads awaiting connections from the pool.
 
 As you can see the pool name is used as part of the name in the MetricRegistry.  So you should ensure that you configure a pool name in order to get consistent names in the registry, especially if you have multiple pools in the VM.
+
+---------------------
+### Configuring Dropwizard Metrics in Spring Boot
+
+See this [Stackoverflow](http://stackoverflow.com/questions/28615203/how-do-i-configure-hikaricp-and-dropwizard-coda-hale-metrics-in-spring-boot-appl) solution.
