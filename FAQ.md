@@ -25,3 +25,11 @@ Not to pick on any one pool, but this topic came up in the forums Re: C3P0 vs. H
 ##### Q: How to I properly enable PreparedStatement caching for PostgreSQL?
 
 A: The PostgreSQL JDBC driver from the PostgreSQL project does not support PreparedStatement caching.  We recommend the new (but stable) [pgjdbc-ng driver](https://github.com/impossibl/pgjdbc-ng) for using PostgreSQL.
+
+##### Q: How to I encrypt database passwords with HikariCP?
+
+A: HikarCP does not support built-in decryption/encryption of passwords.  We recommend using the [jasypt](http://www.jasypt.org/spring31.html) library.  It additionally includes many useful Spring components including decrypting versions of:
+
+ * PropertyPlaceholderConfigurer
+ * PropertyOverrideConfigurer
+ * PreferencesPlaceholderConfigurer
