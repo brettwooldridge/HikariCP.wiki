@@ -14,6 +14,6 @@ Welcome to the HikariCP wiki!
 
 [JMX Monitoring](https://github.com/brettwooldridge/HikariCP/wiki/JMX-Monitoring)<br/>
 
-[Dropwizard Metrics](https://github.com/brettwooldridge/HikariCP/wiki/Codahale-Metrics)<br/>
+[Dropwizard Metrics](https://github.com/brettwooldridge/HikariCP/wiki/Dropwizard-Metrics)<br/>
 
 [Dropwizard HealthChecks](https://github.com/brettwooldridge/HikariCP/wiki/Dropwizard-HealthChecks)<br/>
