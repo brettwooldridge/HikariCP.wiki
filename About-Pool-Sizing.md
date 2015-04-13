@@ -55,4 +55,12 @@ If you have 10,000 front-end users, having a connection pool of 10,000 would be 
 
 We never cease to amaze at the in-house web applications we've encountered, with a few dozen front-end users performing periodic activity, and a connection pool of 100 connections.
 
-In the coming months, you can expect some groundbreaking tools in the connection pool space that help you profile, monitor, and tune your HikariCP pool to great effect.
+#### *Caveat Lector*
+
+Pool sizing is ultimately very specific to specific deployments.
+
+For example, systems with a mix of long running transactions and very short transactions are actually the most difficult to tune with any connection pool. In those cases, creating two pool instances can work well.
+
+For systems with primarily long running transactions, there is often an "outside" constraint on the number of connections needed -- such as a job execution queue that only allows a certain number of jobs to run at once.  In these cases, the job queue size should be "right-sized" to match the pool (rather than the other way around). 
+
+The prospect of "pool-locking" has been raised with respect to single actors that acquire many connections.  This is largely an application-level issue.  Yes, increasing the pool size can alleviate lockups in these scenarios, but we would urge you to examine first what can be done at the application level.
