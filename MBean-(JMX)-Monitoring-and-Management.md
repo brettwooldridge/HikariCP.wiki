@@ -24,11 +24,12 @@ com.zaxxer.hikari:type=Pool (``poolName``)
 where ``poolName`` is a name you can set on the HikariConfig using ``setPoolName("foo")``, for example.
 
 Programatic access goes something like this:
-
-       MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
-       ObjectName poolName = new ObjectName("com.zaxxer.hikari:type=Pool (foo)");
-       HikariPoolMBean poolProxy = JMX.newMBeanProxy(mBeanServer, poolName, HikariPoolMBean.class);
-       int idleConnections = poolProxy.getIdleConnections();
+```java
+MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
+ObjectName poolName = new ObjectName("com.zaxxer.hikari:type=Pool (foo)");
+HikariPoolMBean poolProxy = JMX.newMBeanProxy(mBeanServer, poolName, HikariPoolMBean.class);
+int idleConnections = poolProxy.getIdleConnections();
+```
 
 The accessible attributes are ``IdleConnections, ActiveConnections, TotalConnections, ThreadsAwaitingConnection``.  Similarly, the ``softEvictConnections()`` and ``suspendPool()/resumePool()`` methods can be invoked using the MBean proxy.
 
