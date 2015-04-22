@@ -7,6 +7,13 @@ The JMX MBean for HikariCP exposes:
 
 Note these values are extremely ephemeral and reflect a snapshot in time when measured.  As each statistic is time-sensitive and collected independently, it is possible for values to not "add up" over short periods of time.  Do not base any programmatic decisions based on these values, they are for monitoring purposed only.
 
+Additionally, the following actions are invocable against the MBean:
+ * softEvictConnections()
+ * suspendPool()<sup>1</sup>
+ * resumePool()<sup>1</sup>
+
+<sup>1</sup> This methods are only available if the pool has been configured with ``allowPoolSuspension=true``.
+
 These values are visible in a JMX management console such as jconsole.
 
 #### Programmatic access
@@ -20,16 +27,15 @@ Programatic access goes something like this:
 
        MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
        ObjectName poolName = new ObjectName("com.zaxxer.hikari:type=Pool (foo)");
-       Integer idleConnections = (Integer) mBeanServer.getAttribute(poolName, "IdleConnections");
+       HikariPoolMBean poolProxy = JMX.newMBeanProxy(mBeanServer, poolName, HikariPoolMBean.class);
+       int idleConnections = poolProxy.getIdleConnections();
 
-The accessible attributes are: ``IdleConnections, ActiveConnections, TotalConnections, ThreadsAwaitingConnection``.
+The accessible attributes are ``IdleConnections, ActiveConnections, TotalConnections, ThreadsAwaitingConnection``.  Similarly, the ``softEvictConnections()`` and ``suspendPool()/resumePool()`` methods can be invoked using the MBean proxy.
 
-The following properties are also configurable in real-time as the pool is running via a JMX
-management console or the MBean.
+The following properties are also configurable in real-time on the HikariConfig MBean as the pool is running via a JMX management console or programmatically as above:
 
  * ``connectionTimeout``
  * ``idleTimeout``
  * ``maxLifetime``
  * ``minimumIdle``
  * ``maximumPoolSize``
-
