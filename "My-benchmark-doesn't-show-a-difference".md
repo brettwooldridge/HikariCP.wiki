@@ -64,13 +64,18 @@ There is a lot more that HikariCP is doing by default, not covered here ... each
 
 :white_check_mark: Default, :o: Supported, :x: Not Supported
 
-|          |  HikariCP  |  Tomcat DBCP  |  DBCP2  | 
-| -------- |:----------:|:-------------:|:---------:|
-| SQLException State Scanning |  :white_check_mark:  |  :o:  |  :o:  |
-| Reset Catalog               |  :white_check_mark:  |  :o:  |  :x:  |
-| Reset Read-only             |  :white_check_mark:  |  :o:  |  :x:  |
-| Reset Auto-commit           |  :white_check_mark:  |  :o:  |  :x:  |
-| Reset Transaction Isolation |  :white_check_mark:  |  :o:  |  :x:  |
-| Reset Network Timeout       |  :white_check_mark:  |  :x:  |  :x:  |
-| Track/Close Open Statements |  :white_check_mark:  |  :x:  |  :o:  |
+|                                         |  HikariCP            |  Tomcat DBCP  |  DBCP2    | 
+| --------------------------------------- |:--------------------:|:-------------:|:---------:|
+| SQLException State Scanning<sup>1</sup> | :white_check_mark: | :x:<sup>&nbsp;</sup> | :o:<sup>2</sup>         |
+| Reset Catalog                           | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
+| Reset Read-only                         | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
+| Reset Auto-commit                       | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
+| Reset Transaction Isolation             | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
+| Reset Network Timeout                   | :white_check_mark: | :x:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
+| Disposable Proxies<sup>4</sup>          | :white_check_mark: | :o:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
+| Track/Close Open Statements             | :white_check_mark: | :x:<sup>&nbsp;</sup> | :o:<sup>&nbsp;</sup>    |
 
+<sub><sup>1 </sup>Check SQLException for SQL-92 and vendor specific disconnection codes.</sub><br>
+<sub><sup>2 </sup>DBCP2 comes with no defaults, so it is up to the user to specify disconnection codes.</sub><br>
+<sub><sup>3 </sup>*ConnectionState* interceptor unconditionally gets/sets upon every return to the pool.</sub><br>
+<sub><sup>4 </sup>"Disposable Proxies" prevent code from erroneously using a Connection after returning to the pool, which can corrupt unrelated transactions.</sub><br>
