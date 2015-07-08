@@ -10,10 +10,10 @@ Keep in mind, no query is being run here, only ``getConnection()`` followed by `
 
 First, all three pools in default configuration (+ autocommit=false):
 ```
-Benchmark                                             (jdbcUrl)  (pool)   Mode   Score
-ConnectionBench.cycleCnnection  jdbc:mysql://192.168.20.15/test  hikari  thrpt   45289.116  ops/ms
-ConnectionBench.cycleCnnection  jdbc:mysql://192.168.20.15/test  tomcat  thrpt    2329.692  ops/ms
-ConnectionBench.cycleCnnection  jdbc:mysql://192.168.20.15/test  dbcp2   thrpt      21.750  ops/ms
+Benchmark                       (pool)   Mode   Score
+ConnectionBench.cycleCnnection  hikari  thrpt   45289.116  ops/ms
+ConnectionBench.cycleCnnection  tomcat  thrpt    2329.692  ops/ms
+ConnectionBench.cycleCnnection  dbcp2   thrpt      21.750  ops/ms
 ```
 
 #### DBCP2
@@ -28,10 +28,10 @@ Tomcat DBCP is also generating zero traffic to the DB, but for a different reaso
 -----------------------------------------------
 Now, let's try to level the playing field as a little.  For Tomcat and DBCP, we need to enable connection validation.
 ```
-Benchmark                                             (jdbcUrl)  (pool)   Mode   Score
-ConnectionBench.cycleCnnection  jdbc:mysql://192.168.20.15/test  hikari  thrpt   45289.116  ops/ms
-ConnectionBench.cycleCnnection  jdbc:mysql://192.168.20.15/test  tomcat  thrpt    2133.992  ops/ms
-ConnectionBench.cycleCnnection  jdbc:mysql://192.168.20.15/test  dbcp2   thrpt       5.296  ops/ms
+Benchmark                       (pool)   Mode   Score
+ConnectionBench.cycleCnnection  hikari  thrpt   45289.116  ops/ms
+ConnectionBench.cycleCnnection  tomcat  thrpt    2133.992  ops/ms
+ConnectionBench.cycleCnnection  dbcp2   thrpt       5.296  ops/ms
 ```
 
 #### DBCP2
@@ -54,7 +54,7 @@ The result is the above performance of 2133.992 ops/ms.  Still very good, and li
 
 *But we forgot "rollback on return" for Tomcat.*  Turning that on, performance drops dramatically:
 ```
-ConnectionBench.cycleCnnection  jdbc:mysql://192.168.20.15/test  tomcat  thrpt      20.706  ops/ms
+ConnectionBench.cycleCnnection  tomcat  thrpt      20.706  ops/ms
 ```
 Tomcat too is now generating ~3MB/sec of traffic to the DB.  It does not track transaction state and therefore must unconditionally rollback.  I thought maybe enabling "ConnectionState tracking" might help, but it does not.
 
