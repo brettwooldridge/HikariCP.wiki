@@ -75,7 +75,7 @@ There is a lot more that HikariCP is doing by default, not covered here ... each
 | Disposable Proxies<sup>4</sup>          | :white_check_mark: | :o:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
 | Track/Close Open Statements             | :white_check_mark: | :x:<sup>&nbsp;</sup> | :o:<sup>&nbsp;</sup>    |
 
-<sub><sup>1 </sup>Check SQLException for SQL-92 and vendor specific disconnection codes.</sub><br>
-<sub><sup>2 </sup>DBCP2 comes with no defaults, so it is up to the user to specify disconnection codes.</sub><br>
-<sub><sup>3 </sup>*ConnectionState* interceptor unconditionally gets/sets upon every return to the pool.</sub><br>
+<sub><sup>1 </sup>Check SQLExceptions for SQL-92 and vendor-specific disconnection codes.</sub><br>
+<sub><sup>2 </sup>DBCP2 comes with no defaults, so it is up to the user to specify all disconnection codes.</sub><br>
+<sub><sup>3 </sup>*ConnectionState* interceptor unconditionally gets/sets state upon every return to the pool and connection creation.</sub><br>
 <sub><sup>4 </sup>"Disposable Proxies" prevent code from erroneously using a Connection after returning to the pool, which can corrupt unrelated transactions.</sub><br>
