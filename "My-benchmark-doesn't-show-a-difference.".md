@@ -2,7 +2,9 @@
 
 While HikariCP is probably best known for being *fast*, we have actually spent more effort on achieving that speed *within the constraints* of providing the *highest reliability* possible.  We are confident that HikariCP is not *slightly* more reliable, but *substantially* more reliable than currently available pools.
 
-One of the primary reasons users can't measure a difference between HikariCP and other pools is that most available pools default to a mode of operation where performance is prioritized over reliability.  In contrast, HikariCP has no "unsafe" operational modes -- no way to disable "correct" behavior.  As soon as you start turning on the reliability options in other pools to match that of HikariCP, the performance of those pools starts to drop dramatically.
+One of the primary reasons users can't measure a difference between HikariCP and other pools is that most available pools default to a mode of operation where performance is prioritized over reliability.
+
+In contrast, HikariCP has no "unsafe" operational modes -- no way to disable "correct" behavior.  As soon as you start turning on the reliability options in other pools to match that of HikariCP, the performance of those pools starts to drop dramatically.
 
 The [benchmarks](https://raw.githubusercontent.com/wiki/brettwooldridge/HikariCP/Benchmarks.png) cited on our page are probably overly generous to other pools.  In order to measure only the overhead imposed by each pool, the benchmarks are run against a *JDBC stub-driver* in which every operation is an empty method.  When a real driver and DB are put into the loop instead, the difference in results begs believability.  But believe them.
 
