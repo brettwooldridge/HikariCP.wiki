@@ -1,12 +1,14 @@
-While HikariCP is probably best known for being *fast*, we have actually spent more effort on achieving that speed *within the constraints* of providing the *highest reliability* possible.  We are confident that HikariCP is not slightly more reliable, but substantially more reliable than currently available pools.
+"My benchmark doesn't show a difference", is a phrase we have heard before from users looking to switch from an existing pool to HikariCP.
 
-Most available pools default to a mode of operation where performance is prioritized over reliability.  In contrast, HikariCP has no "unsafe" operational modes -- no way to disable "correct" behavior.
+While HikariCP is probably best known for being *fast*, we have actually spent more effort on achieving that speed *within the constraints* of providing the *highest reliability* possible.  We are confident that HikariCP is not *slightly* more reliable, but *substantially* more reliable than currently available pools.
 
-The [benchmark](https://raw.githubusercontent.com/wiki/brettwooldridge/HikariCP/Benchmarks.png) cited on our page is actually extremely generous to other pools.  They are run against a JDBC stub-driver in which every operation is an empty method.  When a real driver and DB is put into the loop instead, the difference in results begs believability -- but believe them.
+One of the primary reasons users can't measure a difference between HikariCP and other pools is that most available pools default to a mode of operation where performance is prioritized over reliability.  In contrast, HikariCP has no "unsafe" operational modes -- no way to disable "correct" behavior.  As soon as you start turning on the reliability options in other pools to match that of HikariCP, the performance of those pools starts to drop dramatically.
 
-So, what is unfair about the typical comparison?  I'm going to talk about HikariCP, Apache DBCP2, and Tomcat DBCP here; talking some about speed, and then bringing in the reliability pieces.  Running HikariCP-benchmark against the three pools against a real database (MySQL) instead of a stub.
+The [benchmarks](https://raw.githubusercontent.com/wiki/brettwooldridge/HikariCP/Benchmarks.png) cited on our page are probably overly generous to other pools.  In order to measure only the overhead imposed by each pool, the benchmarks are run against a *JDBC stub-driver* in which every operation is an empty method.  When a real driver and DB are put into the loop instead, the difference in results begs believability.  But believe them.
 
-Keep in mind, no query is being run here, only ``getConnection()`` followed by ``close()``.
+So, what is unfair about the typical comparison?  I'm going to talk about HikariCP, Apache DBCP2, and Tomcat DBCP here; talking some about speed, and bringing in the reliability pieces.  Here we have run HikariCP-benchmark with the three pools against a real database (MySQL) instead of a stub.
+
+**Keep in mind no query is being run here, only ``getConnection()`` followed by ``close()``.**
 
 First, all three pools in default configuration (+ autocommit=false):
 ```
@@ -66,16 +68,36 @@ There is a lot more that HikariCP is doing by default, not covered here ... each
 
 |                                         |  HikariCP            |  Tomcat DBCP  |  DBCP2    | 
 | --------------------------------------- |:--------------------:|:-------------:|:---------:|
-| SQLException State Scanning<sup>1</sup> | :white_check_mark: | :x:<sup>&nbsp;</sup> | :o:<sup>2</sup>         |
+| Response time Guarantee<sup>1</sup>     | :white_check_mark: | :x:<sup>&nbsp;</sup> | :x:<sup>2</sup>         |
 | Reset Catalog                           | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
 | Reset Read-only                         | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
 | Reset Auto-commit                       | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
 | Reset Transaction Isolation             | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
 | Reset Network Timeout                   | :white_check_mark: | :x:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
+| Rollback-on-return<sup>1</sup>          | :white_check_mark: | :o:<sup>&nbsp;</sup> | :white_check_mark:<sup>2</sup>         |
 | Disposable Proxies<sup>4</sup>          | :white_check_mark: | :o:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
 | Track/Close Open Statements             | :white_check_mark: | :x:<sup>&nbsp;</sup> | :o:<sup>&nbsp;</sup>    |
+| SQLException State Scanning<sup>1</sup> | :white_check_mark: | :x:<sup>&nbsp;</sup> | :o:<sup>2</sup>         |
+| Clear SQL warnings                      | :white_check_mark: | :x:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
 
 <sub><sup>1 </sup>Check SQLExceptions for SQL-92 and vendor-specific disconnection codes.</sub><br>
 <sub><sup>2 </sup>DBCP2 comes with no defaults, so it is up to the user to specify all disconnection codes.</sub><br>
 <sub><sup>3 </sup>*ConnectionState* interceptor unconditionally gets/sets state upon every return to the pool and connection creation.</sub><br>
-<sub><sup>4 </sup>"Disposable Proxies" prevent code from erroneously using a Connection after returning to the pool, which can corrupt unrelated transactions.</sub><br>
+<sub><sup>4 </sup>"Disposable Proxies" prevent code from erroneously using a Connection after returning to the pool. Without them threads can corrupt unrelated transactions.</sub><br>
+
+#### Response time Guarantee
+
+#### Reset Connection State
+
+#### Reset Network Timeout
+
+#### Rollback-on-return
+
+#### Disposable Proxies
+
+#### Track/Close Open Statements
+
+#### SQLException State Scanning
+
+#### Clear SQL warnings
+
