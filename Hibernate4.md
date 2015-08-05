@@ -17,8 +17,8 @@ the standard HikariCP properties with *"hibernate.hikari."*, for example:
 ```ini
 ...
 hibernate.connection.provider_class=com.zaxxer.hikari.hibernate.HikariConnectionProvider
-hibernate.hikari.minimumPoolSize=20
-hibernate.hikari.maximumPoolSize=100
+hibernate.hikari.minimumIdle=5
+hibernate.hikari.maximumPoolSize=10
 hibernate.hikari.idleTimeout=30000
 hibernate.hikari.dataSourceClassName=com.mysql.jdbc.jdbc2.optional.MysqlDataSource
 hibernate.hikari.dataSource.url=jdbc:mysql://localhost/database
