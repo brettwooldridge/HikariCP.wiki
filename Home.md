@@ -12,7 +12,7 @@ Welcome to the HikariCP wiki!
 
 [JNDI-based Configuration (Tomcat, etc.)](https://github.com/brettwooldridge/HikariCP/wiki/JNDI-DataSource-Factory-(Tomcat,-etc.))<br/>
 
-[JMX Monitoring](https://github.com/brettwooldridge/HikariCP/wiki/JMX-Monitoring)<br/>
+[JMX Monitoring](https://github.com/brettwooldridge/HikariCP/wiki/MBean-(JMX)-Monitoring-and-Management)<br/>
 
 [Dropwizard Metrics](https://github.com/brettwooldridge/HikariCP/wiki/Dropwizard-Metrics)<br/>
 
