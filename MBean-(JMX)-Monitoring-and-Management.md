@@ -27,7 +27,7 @@ Programatic access goes something like this:
 ```java
 MBeanServer mBeanServer = ManagementFactory.getPlatformMBeanServer();
 ObjectName poolName = new ObjectName("com.zaxxer.hikari:type=Pool (foo)");
-HikariPoolMBean poolProxy = JMX.newMBeanProxy(mBeanServer, poolName, HikariPoolMBean.class);
+HikariPoolMXBean poolProxy = JMX.newMXBeanProxy(mBeanServer, poolName, HikariPoolMXBean.class);
 int idleConnections = poolProxy.getIdleConnections();
 ```
 
