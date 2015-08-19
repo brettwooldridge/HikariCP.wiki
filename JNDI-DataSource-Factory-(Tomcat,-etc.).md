@@ -30,3 +30,21 @@ Example (Tomcat) configurations:
       dataSource.password="pwd"
       dataSource.url="jdbc:oracle:thin:@orcl_server:1521:orcl"/>
 ```
+A MariaDB example:
+```xml
+<Context>
+    <Resource name="jdbc/myDs" auth="Container"
+        factory="com.zaxxer.hikari.HikariJNDIFactory"
+        type="javax.sql.DataSource"
+        minimumIdle="5" 
+        maximumPoolSize="10"
+        connectionTimeout="300000"
+        dataSourceClassName="org.mariadb.jdbc.MySQLDataSource"
+        dataSource.serverName="localhost"
+        dataSource.port="3306"
+        dataSource.databaseName="myDatabase"
+        dataSource.user="username"
+        dataSource.password="password"
+        />
+</Context>
+```
