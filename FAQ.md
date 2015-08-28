@@ -24,7 +24,9 @@ Not to pick on any one pool, but this topic came up in the forums Re: C3P0 vs. H
 
 ##### Q: How to I properly enable PreparedStatement caching for PostgreSQL?
 
-A: The PostgreSQL JDBC driver from the PostgreSQL project does not support PreparedStatement caching.  We recommend the new (but stable) [pgjdbc-ng driver](https://github.com/impossibl/pgjdbc-ng) for using PostgreSQL.
+A: The PostgreSQL JDBC driver from the PostgreSQL project, starting with version 9.4-1202 supports PreparedStatement caching.  Please see the [documentation provided](https://jdbc.postgresql.org/documentation/head/connect.html#connection-parameters) by the PostgreSQL project.
+
+Another alternative is the new Java NIO-based driver, [pgjdbc-ng driver](https://github.com/impossibl/pgjdbc-ng).
 
 ##### Q: How to I encrypt database passwords with HikariCP?
 
