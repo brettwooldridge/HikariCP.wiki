@@ -50,7 +50,7 @@ ConnectionBench.cycleCnnection  dbcp2   thrpt       5.296  ops/ms
 ```
 
 #### DBCP2
-DBCP2 took a big hit here, because it does not have a validation optization like HikariCP.  It is still generating ~3MB/sec of traffic to the DB.
+DBCP2 took a big hit here.  And, of course, it is still generating ~3MB/sec of traffic to the DB.
 
 At ``~5 ops/ms``, TPS is capped at a maximum of only 5000 TPS.  And 3MB/sec of overhead is generated at that level.
 
