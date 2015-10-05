@@ -29,7 +29,11 @@ DBCP2 does get bonus points for defaulting on the side of safety; ``rollbackOnRe
 Unfortunately, it is not validating connections on borrow.
 
 #### HikariCP
-HikariCP is generating zero traffic to the DB.  HikariCP also defaults to "rollback on return" (it can't be turned off because that is the *correct* behavior for a pool), but it additionally tracks transaction state and does not rollback if the SQL has already been committed or no SQL was run.  HikariCP also defaults to "test on borrow" (it can't be turned off...), but employs an optimization that says, "If a connection had activity within the past 1000ms, bypass connection validation."
+HikariCP is generating zero traffic to the DB.
+
+HikariCP also defaults to "rollback on return" (it can't be turned off because that is the *correct* behavior for a pool), but it additionally tracks transaction state and does not rollback if the SQL has already been committed or no SQL was run.
+
+HikariCP also defaults to "test on borrow" (it can't be turned off...).  HikariCP does employ an optimization that says, "If a connection had activity within the past 1000ms, it must be alive, so bypass connection validation."
 
 #### Tomcat
 Tomcat DBCP is also generating zero traffic to the DB, but for a different reason.
