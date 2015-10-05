@@ -70,36 +70,35 @@ There is a lot more that HikariCP is doing by default, not covered here ... each
 
 |                                         |  HikariCP            |  Tomcat DBCP  |  DBCP2    | 
 | --------------------------------------- |:--------------------:|:-------------:|:---------:|
-| Response time Guarantee<sup>1</sup>     | :white_check_mark: | :x:<sup>&nbsp;</sup> | :x:<sup>2</sup>         |
-| Reset Catalog                           | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
-| Reset Read-only                         | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
-| Reset Auto-commit                       | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
-| Reset Transaction Isolation             | :white_check_mark: | :o:<sup>3</sup>      | :x:<sup>&nbsp;</sup>    |
-| Reset Network Timeout                   | :white_check_mark: | :x:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
-| Rollback-on-return<sup>1</sup>          | :white_check_mark: | :o:<sup>&nbsp;</sup> | :white_check_mark:<sup>2</sup>         |
-| Disposable Proxies<sup>4</sup>          | :white_check_mark: | :o:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
-| Track/Close Open Statements             | :white_check_mark: | :x:<sup>&nbsp;</sup> | :o:<sup>&nbsp;</sup>    |
-| SQLException State Scanning<sup>1</sup> | :white_check_mark: | :x:<sup>&nbsp;</sup> | :o:<sup>2</sup>         |
-| Clear SQL warnings                      | :white_check_mark: | :x:<sup>&nbsp;</sup> | :x:<sup>&nbsp;</sup>    |
+| Response time Guarantee                 | :white_check_mark: | :x: | :x:    |
+| Reset Catalog                           | :white_check_mark: | :o: | :x:    |
+| Reset Read-only                         | :white_check_mark: | :o: | :x:    |
+| Reset Auto-commit                       | :white_check_mark: | :o: | :x:    |
+| Reset Transaction Isolation             | :white_check_mark: | :o: | :x:    |
+| Reset Network Timeout                   | :white_check_mark: | :x: | :x:    |
+| Rollback-on-return                      | :white_check_mark: | :o: | :white_check_mark:         |
+| Disposable Proxies                      | :white_check_mark: | :o: | :x:    |
+| Track/Close Open Statements             | :white_check_mark: | :x: | :o:    |
+| SQLException State Scanning             | :white_check_mark: | :x: | :o:    |
+| Clear SQL warnings                      | :white_check_mark: | :x: | :x:    |
 
-<sub><sup>1 </sup>Check SQLExceptions for SQL-92 and vendor-specific disconnection codes.</sub><br>
-<sub><sup>2 </sup>DBCP2 comes with no defaults, so it is up to the user to specify all disconnection codes.</sub><br>
-<sub><sup>3 </sup>*ConnectionState* interceptor unconditionally gets/sets state upon every return to the pool and connection creation.</sub><br>
-<sub><sup>4 </sup>"Disposable Proxies" prevent code from erroneously using a Connection after returning to the pool. Without them threads can corrupt unrelated transactions.</sub><br>
 
 #### Response time Guarantee
 
 #### Reset Connection State
+ConnectionState* interceptor unconditionally gets/sets state upon every return to the pool and connection creation.
 
 #### Reset Network Timeout
 
 #### Rollback-on-return
 
 #### Disposable Proxies
+"Disposable Proxies" prevent code from erroneously using a Connection after returning to the pool. Without them threads can corrupt unrelated transactions.
 
 #### Track/Close Open Statements
 
 #### SQLException State Scanning
+Check SQLExceptions for SQL-92 and vendor-specific disconnection codes.<br>
+DBCP2 comes with no defaults, so it is up to the user to specify all disconnection codes.<br>
 
 #### Clear SQL warnings
-
