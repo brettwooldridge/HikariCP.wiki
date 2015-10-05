@@ -8,7 +8,8 @@ In contrast, HikariCP has no "unsafe" operational modes -- no way to disable "co
 
 The [benchmarks](https://raw.githubusercontent.com/wiki/brettwooldridge/HikariCP/Benchmarks.png) cited on our page are probably overly generous to other pools.  In order to measure only the overhead imposed by each pool, the benchmarks are run against a *JDBC stub-driver* in which every operation is an empty method.  When a real driver and DB are put into the loop instead, the difference in results begs believability.  But believe them.
 
-So, what is unfair about the typical comparison?  I'm going to talk about HikariCP, Apache DBCP2, and Tomcat DBCP here; talking some about speed, and bringing in the reliability pieces.  Here we have run HikariCP-benchmark with the three pools against a real database (MySQL) instead of a stub.
+#### So, what is unfair about the typical comparison?
+I'm going to talk about HikariCP, Apache DBCP2, and Tomcat DBCP here; talking some about speed, and bringing in the reliability pieces.  Here we have run HikariCP-benchmark with the three pools against a real database (MySQL) instead of a stub.
 
 **Keep in mind no query is being run here, only ``getConnection()`` followed by ``close()``.**
 
