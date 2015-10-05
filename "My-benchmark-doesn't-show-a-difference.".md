@@ -59,7 +59,9 @@ The result is the above performance of 2133.992 ops/ms.  Still very good, and li
 
 *But we forgot "rollback on return" for Tomcat.*  Turning that on, performance drops dramatically:
 ```
+ConnectionBench.cycleCnnection  hikari  thrpt   45289.116  ops/ms
 ConnectionBench.cycleCnnection  tomcat  thrpt      20.706  ops/ms
+ConnectionBench.cycleCnnection  dbcp2   thrpt       5.296  ops/ms
 ```
 Tomcat too is now generating ~3MB/sec of traffic to the DB.  It does not track transaction state and therefore must unconditionally rollback.  I thought maybe enabling "ConnectionState tracking" might help, but it does not.
 
