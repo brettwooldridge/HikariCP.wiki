@@ -79,7 +79,9 @@ There is a lot more that HikariCP is doing by default, including [guarding again
 
 -----------------------------------------------
 #### What does correctness and reliability mean?
-Correctness, in the context of SQL connections and JDBC, means that an *ideal* pool implementation presents a ``Connection`` instance to the application that is indistinguishable from a "fresh" ``Connection`` obtained directly from the driver.  In other words, the pool should be *transparent* to the application, and its presence or absence merely improves or degrades performance, and should not alter the behavior of the application in any way.
+Correctness, in the context of SQL connections and JDBC, means that an *ideal* pool implementation presents a ``Connection`` instance to the application that is indistinguishable from a "fresh" ``Connection`` obtained directly from the driver.
+
+In other words, the pool should be *transparent* to the application, and its presence or absence merely improves or degrades performance, and should not alter the behavior of the application in any way.
 
 
 :white_check_mark: Default, :o: Supported, :x: Not Supported
