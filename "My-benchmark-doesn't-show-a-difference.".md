@@ -22,13 +22,19 @@ ConnectionBench.cycleCnnection  dbcp2   thrpt      21.750  ops/ms
 ```
 
 #### DBCP2
-What is not visible here is that DBCP2 is generating ~3MB/sec of traffic to the DB, because ``rollbackOnReturn`` defaults to ``true`` and it is unconditionally rolling back.  It does get bonus points for defaulting on the side of safety.  Unfortunately, it is not validating connections on borrow.
+DBCP2 does get bonus points for defaulting on the side of safety; ``rollbackOnReturn`` defaults to ``true``.
+
+:point_right: *What is not visible is that DBCP2 is generating ~3MB/sec of traffic to the DB, because it is unconditionally rolling back.*
+
+Unfortunately, it is not validating connections on borrow.
 
 #### HikariCP
 HikariCP is generating zero traffic to the DB.  HikariCP also defaults to "rollback on return" (it can't be turned off because that is the *correct* behavior for a pool), but it additionally tracks transaction state and does not rollback if the SQL has already been committed or no SQL was run.  HikariCP also defaults to "test on borrow" (it can't be turned off...), but employs an optimization that says, "If a connection had activity within the past 1000ms, bypass connection validation."
 
 #### Tomcat
-Tomcat DBCP is also generating zero traffic to the DB, but for a different reason.  It simply is not validating connections at all, nor is it rolling back on return.
+Tomcat DBCP is also generating zero traffic to the DB, but for a different reason.
+
+:point_right: *Tomcat simply is not validating connections at all, nor is it rolling back on return.*
 
 -----------------------------------------------
 Now, let's try to level the playing field as a little.  For Tomcat and DBCP, we need to enable connection validation.
@@ -57,17 +63,20 @@ setValidator( new Validator() {
 ```
 The result is the above performance of 2133.992 ops/ms.  Still very good, and likely difficult to measure in most benchmarks.
 
-*But we forgot "rollback on return" for Tomcat.*  Turning that on, performance drops dramatically:
+:point_right: *But we forgot "rollback on return" for Tomcat.*  Turning that on, performance drops dramatically:
 ```
 ConnectionBench.cycleCnnection  hikari  thrpt   45289.116  ops/ms
 ConnectionBench.cycleCnnection  tomcat  thrpt      20.706  ops/ms
 ConnectionBench.cycleCnnection  dbcp2   thrpt       5.296  ops/ms
 ```
-Tomcat too is now generating ~3MB/sec of traffic to the DB.  It does not track transaction state and therefore must unconditionally rollback.  I thought maybe enabling "ConnectionState tracking" might help, but it does not.
+Tomcat too is now generating ~3MB/sec of traffic to the DB.  It does not track transaction state and therefore must unconditionally rollback.  We thought maybe enabling "ConnectionState tracking" might help, but it does not.
 
-There is a lot more that HikariCP is doing by default, not covered here ... each one chipping away further at the performance of Tomcat DBCP and Apache DBCP2.  These include: [guarding against network partitions](https://github.com/brettwooldridge/HikariCP/wiki/Bad-Behavior:-Handling-Database-Down), checking SQLExceptions for vendor disconnect codes, resetting auto-commit, transaction isolation, catalog, network timeout, tracking open Statements (and closing them), etc.
+There is a lot more that HikariCP is doing by default, including [guarding against network partitions](https://github.com/brettwooldridge/HikariCP/wiki/Bad-Behavior:-Handling-Database-Down).
 
-*work in progress*
+-----------------------------------------------
+#### What does correctness and reliability mean?
+Correctness, in the context of SQL connections and JDBC, means that an *ideal* pool implementation presents a ``Connection`` instance to the application that is indistinguishable from a "fresh" ``Connection`` obtained directly from the driver.  In other words, the pool should be *transparent* to the application, and its presence or absence merely improves or degrades performance, and should not alter the behavior of the application in any way.
+
 
 :white_check_mark: Default, :o: Supported, :x: Not Supported
 
