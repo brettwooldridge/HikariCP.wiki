@@ -65,4 +65,21 @@ We never cease to amaze at the in-house web applications we've encountered, with
 
 <sub>In systems with primarily long running transactions, there is often an "outside" constraint on the number of connections needed -- such as a job execution queue that only allows a certain number of jobs to run at once.  In these cases, the job queue size should be "right-sized" to match the pool (rather than the other way around).</sub>
 
+---------------------------------------
 <sub>The prospect of "pool-locking" has been raised with respect to single actors that acquire many connections.  This is largely an application-level issue.  Yes, increasing the pool size can alleviate lockups in these scenarios, but we would urge you to examine first what can be done at the application level.</sub>
+
+The calculation of pool size in order to avoid deadlock is fairly simple:
+
+pool size = tn x (cm - 1) + 1
+
+Where tn is the maximum number of threads, and cm is the maximum number of simultaneous connections required by a single thread.
+
+For example, imagine three threads (tn=3), each of which requires four connections to perform some task (cm=4). The pool size required to ensure that deadlock is never possible is:
+
+pool size = 3 x (4 - 1) + 1 = 10
+
+If you have a maximum of eight threads (tn=8), each of which requires three connections to perform some task (cm=3). The pool size required to ensure that deadlock is never possible is:
+
+pool size = 8 x (3 - 1) + 1 = 17
+
+:point_right: This is not necessarily and *optimal* pool size, merely the *minimum* required to avoid deadlock.
