@@ -61,15 +61,15 @@ The prospect of "pool-locking" has been raised with respect to single actors tha
 
 The calculation of pool size in order to avoid deadlock is a fairly simple resource allocation formula:
 
-&nbsp;&nbsp; pool size = t<sub>n</sub> x (c<sub>m</sub> - 1) + 1
+&nbsp;&nbsp; pool size = T<sub>n</sub> x (C<sub>m</sub> - 1) + 1
 
-Where t<sub>n</sub> is the maximum number of threads, and c<sub>m</sub> is the maximum number of simultaneous connections required by a single thread.
+Where T<sub>n</sub> is the maximum number of threads, and C<sub>m</sub> is the maximum number of simultaneous connections required by a single thread.
 
-For example, imagine three threads (t<sub>n</sub>=3), each of which requires four connections to perform some task (c<sub>m</sub>=4). The pool size required to ensure that deadlock is never possible is:
+For example, imagine three threads (T<sub>n</sub>=3), each of which requires four connections to perform some task (C<sub>m</sub>=4). The pool size required to ensure that deadlock is never possible is:
 
 &nbsp;&nbsp; pool size = 3 x (4 - 1) + 1 = 10
 
-If you have a maximum of eight threads (t<sub>n</sub>=8), each of which requires three connections to perform some task (c<sub>m</sub>=3). The pool size required to ensure that deadlock is never possible is:
+If you have a maximum of eight threads (T<sub>n</sub>=8), each of which requires three connections to perform some task (C<sub>m</sub>=3). The pool size required to ensure that deadlock is never possible is:
 
 &nbsp;&nbsp; pool size = 8 x (3 - 1) + 1 = 17
 
