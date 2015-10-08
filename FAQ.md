@@ -35,3 +35,23 @@ A: HikarCP does not support built-in decryption/encryption of passwords.  We rec
  * PropertyPlaceholderConfigurer
  * PropertyOverrideConfigurer
  * PreferencesPlaceholderConfigurer
+
+##### Q: What about "pool-locking" (deadlocking)?
+
+A: The prospect of "pool-locking" has been raised with respect to single actors that acquire many connections.  This is largely an application-level issue.  Yes, increasing the pool size can alleviate lockups in these scenarios, but we would urge you to examine first what can be done at the application level.
+
+The calculation of pool size in order to avoid deadlock is a fairly simple resource allocation formula:
+
+&nbsp;&nbsp; pool size = T<sub>n</sub> x (C<sub>m</sub> - 1) + 1
+
+Where T<sub>n</sub> is the maximum number of threads, and C<sub>m</sub> is the maximum number of *simultaneous connections* held by a single thread.
+
+For example, imagine three threads (T<sub>n</sub>=3), each of which requires four connections to perform some task (C<sub>m</sub>=4). The pool size required to ensure that deadlock is never possible is:
+
+&nbsp;&nbsp; pool size = 3 x (4 - 1) + 1 = 10
+
+Another example, you have a maximum of eight threads (T<sub>n</sub>=8), each of which requires three connections to perform some task (C<sub>m</sub>=3). The pool size required to ensure that deadlock is never possible is:
+
+&nbsp;&nbsp; pool size = 8 x (3 - 1) + 1 = 17
+
+:point_right: This is not necessarily the *optimal* pool size, but the *minimum* required to avoid deadlock.
