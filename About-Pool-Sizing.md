@@ -69,7 +69,7 @@ For example, imagine three threads (T<sub>n</sub>=3), each of which requires fou
 
 &nbsp;&nbsp; pool size = 3 x (4 - 1) + 1 = 10
 
-If you have a maximum of eight threads (T<sub>n</sub>=8), each of which requires three connections to perform some task (C<sub>m</sub>=3). The pool size required to ensure that deadlock is never possible is:
+Another example, you have a maximum of eight threads (T<sub>n</sub>=8), each of which requires three connections to perform some task (C<sub>m</sub>=3). The pool size required to ensure that deadlock is never possible is:
 
 &nbsp;&nbsp; pool size = 8 x (3 - 1) + 1 = 17
 
