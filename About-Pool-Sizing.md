@@ -55,17 +55,8 @@ If you have 10,000 front-end users, having a connection pool of 10,000 would be 
 
 We never cease to amaze at the in-house web applications we've encountered, with a few dozen front-end users performing periodic activity, and a connection pool of 100 connections.
 
---------------------
-
-##### *Caveat Lector*
-
-<sub>Pool sizing is ultimately very specific to deployments.</sub>
-
-<sub>For example, systems with a mix of long running transactions and very short transactions are generally the most difficult to tune with any connection pool. In those cases, creating two pool instances can work well (eg. one for long-running jobs, another for "realtime" queries).</sub>
-
-<sub>In systems with primarily long running transactions, there is often an "outside" constraint on the number of connections needed -- such as a job execution queue that only allows a certain number of jobs to run at once.  In these cases, the job queue size should be "right-sized" to match the pool (rather than the other way around).</sub>
-
 ---------------------------------------
+##### *"Pool-locking*
 <sub>The prospect of "pool-locking" has been raised with respect to single actors that acquire many connections.  This is largely an application-level issue.  Yes, increasing the pool size can alleviate lockups in these scenarios, but we would urge you to examine first what can be done at the application level.</sub>
 
 The calculation of pool size in order to avoid deadlock is fairly simple:
@@ -83,3 +74,12 @@ If you have a maximum of eight threads (tn=8), each of which requires three conn
 pool size = 8 x (3 - 1) + 1 = 17
 
 :point_right: This is not necessarily and *optimal* pool size, merely the *minimum* required to avoid deadlock.
+
+--------------------
+##### *Caveat Lector*
+
+<sub>Pool sizing is ultimately very specific to deployments.</sub>
+
+<sub>For example, systems with a mix of long running transactions and very short transactions are generally the most difficult to tune with any connection pool. In those cases, creating two pool instances can work well (eg. one for long-running jobs, another for "realtime" queries).</sub>
+
+<sub>In systems with primarily long running transactions, there is often an "outside" constraint on the number of connections needed -- such as a job execution queue that only allows a certain number of jobs to run at once.  In these cases, the job queue size should be "right-sized" to match the pool (rather than the other way around).</sub>
