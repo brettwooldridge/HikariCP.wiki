@@ -63,7 +63,7 @@ The calculation of pool size in order to avoid deadlock is a fairly simple resou
 
 &nbsp;&nbsp; pool size = T<sub>n</sub> x (C<sub>m</sub> - 1) + 1
 
-Where T<sub>n</sub> is the maximum number of threads, and C<sub>m</sub> is the maximum number of simultaneous connections required by a single thread.
+Where T<sub>n</sub> is the maximum number of threads, and C<sub>m</sub> is the maximum number of *simultaneous connections* held by a single thread.
 
 For example, imagine three threads (T<sub>n</sub>=3), each of which requires four connections to perform some task (C<sub>m</sub>=4). The pool size required to ensure that deadlock is never possible is:
 
