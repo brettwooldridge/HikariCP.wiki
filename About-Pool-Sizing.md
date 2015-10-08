@@ -56,10 +56,10 @@ If you have 10,000 front-end users, having a connection pool of 10,000 would be 
 We never cease to amaze at the in-house web applications we've encountered, with a few dozen front-end users performing periodic activity, and a connection pool of 100 connections.
 
 ---------------------------------------
-##### *"Pool-locking*
-<sub>The prospect of "pool-locking" has been raised with respect to single actors that acquire many connections.  This is largely an application-level issue.  Yes, increasing the pool size can alleviate lockups in these scenarios, but we would urge you to examine first what can be done at the application level.</sub>
+##### "Pool-locking"
+The prospect of "pool-locking" has been raised with respect to single actors that acquire many connections.  This is largely an application-level issue.  Yes, increasing the pool size can alleviate lockups in these scenarios, but we would urge you to examine first what can be done at the application level.
 
-The calculation of pool size in order to avoid deadlock is fairly simple:
+The calculation of pool size in order to avoid deadlock is a fairly simple resource allocation formula:
 
 pool size = tn x (cm - 1) + 1
 
