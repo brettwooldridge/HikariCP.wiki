@@ -9,8 +9,7 @@ This is the maximum length of a prepared SQL statement that the driver will cach
 ``cachePrepStmts``<br/>
 Neither of the above parameters have any effect if the cache is in fact disabled, as it is by default. You must set this parameter to ``true``.
 
-~~``useServerPrepStmts`` : *No longer recommended due to MySQL stability issues*<br/>
-Newer versions of MySQL support server-side prepared statements, this can provide a substantial performance boost.  Set this property to ``true``.~~
+~~``useServerPrepStmts`` : Newer versions of MySQL support server-side prepared statements, this can provide a substantial performance boost.  Set this property to ``true``.
 
 A typical MySQL configuration for HikariCP might look something like this:
 ```ini
