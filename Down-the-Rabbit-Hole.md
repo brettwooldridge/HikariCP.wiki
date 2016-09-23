@@ -7,123 +7,6 @@ out every trick we know to help the JIT help you.  We studied the bytecode outpu
 the assembly output of the JIT to limit key routines to less than the JIT inline-threshold.  We flattened
 inheritance hierarchies, shadowed member variables, eliminated casts.
 
-Sometimes seeing that a routine was surprisingly over the inline-threshold, we would figure out how to squeeze a
-few extra bytecodes out.  Take this simple example:
-
-```java
-    public SQLException checkException(SQLException sqle) {
-        String sqlState = sqle.getSQLState();
-        if (sqlState == null)
-            return sqle;
-
-        if (sqlState.startsWith("08"))
-            _forceClose = true;
-        else if (SQL_ERRORS.contains(sqlState))
-            _forceClose = true;
-        return sqle;
-    }
-```
-Simple enough method, checking if the SQLSTATE of an exception indicates a disconnection error.  Here is the
-bytecode:
-```java
-         0: aload_1
-         1: invokevirtual #148                // Method java/sql/SQLException.getSQLState:()Ljava/lang/String;
-         4: astore_2
-         5: aload_2
-         6: ifnonnull     11
-         9: aload_1
-        10: areturn
-        11: aload_2
-        12: ldc           #154                // String 08
-        14: invokevirtual #156                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
-        17: ifeq          28
-        20: aload_0
-        21: iconst_1
-        22: putfield      #144                // Field _forceClose:Z
-        25: goto          45
-        28: getstatic     #41                 // Field SQL_ERRORS:Ljava/util/Set;
-        31: aload_2
-        32: invokeinterface #162,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
-        37: ifeq          45
-        40: aload_0
-        41: iconst_1
-        42: putfield      #144                // Field _forceClose:Z
-        45: aload_1
-        46: return
-```
-**Smart rabbits know that the default inline threshold for a JVM running the *server* Hotspot compiler is 35
-bytecodes**.  So we gave this routine some love.  That early return is costing us, and maybe those conditionals
-could be combined.  Second attempt was this:
-```java
-    String sqlState = sqle.getSQLState();
-    if (sqlState != null && (sqlState.startsWith("08") || SQL_ERRORS.contains(sqlState)))
-        _forceClose = true;
-    return sqle;
-```
-Close but no cigar, one bytecode over the threshold at 36 bytecodes.  How about:
-```java
-    String sqlState = sqle.getSQLState();
-    _forceClose |= (sqlState != null && (sqlState.startsWith("08") || SQL_ERRORS.contains(sqlState)));
-    return sale;
-```
-Looks simpler right?  It's actually worse, 45 bytecodes.  Final solution:
-```java
-    String sqlState = sqle.getSQLState();
-    if (sqlState != null)
-        _forceClose |= sqlState.startsWith("08") | SQL_ERRORS.contains(sqlState);
-    return sqle;
-```
-Note the *binary* OR (|) operator usage.  A nice hack sacrificing theoretical performance (binary OR is slower in theory, because it does not short-circuit) for concrete performance (the code is inlined, making up for it).
-And the resulting bytecode:
-```java
-         0: aload_1
-         1: invokevirtual #153                // Method java/sql/SQLException.getSQLState:()Ljava/lang/String;
-         4: astore_2
-         5: aload_2
-         6: ifnull        34
-         9: aload_0
-        10: dup
-        11: getfield      #149                // Field forceClose:Z
-        14: aload_2
-        15: ldc           #157                // String 08
-        17: invokevirtual #159                // Method java/lang/String.startsWith:(Ljava/lang/String;)Z
-        20: getstatic     #37                 // Field SQL_ERRORS:Ljava/util/Set;
-        23: aload_2
-        24: invokeinterface #165,  2          // InterfaceMethod java/util/Set.contains:(Ljava/lang/Object;)Z
-        29: ior
-        30: ior
-        31: putfield      #149                // Field forceClose:Z
-        34: return
-```
-Right under the wire at 35 byte codes (zero-based). Small routine, and actually not particularly high-traffic,
-but you get the idea.  Smaller methods not only help the JIT to inline code, but smaller bytecode generally
-predicates smaller machine code, which enables more code to fit into the Level 1 CPU caches and execution
-pipelines.  Multiply that level of effort across the HikariCP library and you start to get an inkling of why it
-is fast.
-
-#### Javassist-generated Delegates ####
-Pretty much every connection pool, dare we say every pool available, has to "wrap" your real ``Connection``,
-``Statement``, ``PreparedStatement``, etc. instances and intercept methods like ``close()`` so that the
-``Connection`` isn't actually closed but instead is returned to the pool.  ``Statement`` and it's subclasses
-must be wrapped, and ``SQLException`` caught and inspected to see if the exception reflects a disconnection
-that warrants ejecting the ``Connection`` from the pool.
-
-What this means is "delegation".  The ``Connection`` wrapper cares about intercepting ``close()`` or
-``execute(sql)`` for example, but for almost all of the other methods of ``Connection`` it simply delegates.  Something like (exception handling omitted):
-
-```java
-public Clob createClob() {
-   return delegate.createClob();
-}
-```
-
-An interface like ``PreparedStatement`` contains some 50+ methods, only 4 of which we are interested in
-intercepting.  Rather than creating a wrapper class that has 50+ "delegate" methods like the above, we use
-*Javassist* to generate all of the delegate methods.  While this provides no inherent performance increase, it
-means that our "proxy" (wrapper) class only need contain the overridden methods.  The ``Statement`` proxy class
-in HikariCP is only [~100 lines](https://github.com/brettwooldridge/HikariCP/blob/master/src/main/java/com/zaxxer/hikari/proxy/StatementProxy.java) of code excluding comments, compared to 1100+ lines of code in [other pools](https://github.com/wwadge/bonecp/blob/master/bonecp/src/main/java/com/jolbox/bonecp/StatementHandle.java).
-This approach is in keeping with our *minimalist* ethos.
-
 #### Micro-optimizations
 HikariCP contains many micro-optimizations that individually are barely measurable, but together combine as a
 boost to overall performance.  Some of these optimizations are measured in fractions of a millisecond amortized
@@ -139,7 +22,7 @@ provide guarantees about our ranges, this check is merely overhead.  Additionall
 implementation performs a scan from head to tail, however a common pattern in JDBC programming is to close
 *Statements* either immediately after use or in reverse order of opening.  For these cases, a scan that starts
 at the tail will perform better.  Therefore, ``ArrayList<Statement>`` was replaced with a custom class
-``FastStatementList`` which eliminates range checking and performs removal scans from tail to head.
+``FastList`` which eliminates range checking and performs removal scans from tail to head.
 
 ##### ConcurrentBag
 HikariCP contains a custom lock-free collection called a *ConcurrentBag*. The idea was borrowed from the C# .NET ConcurrentBag class. The *ConcurrentBag* provides ThreadLocal caching as well as queue-stealing in a lock-free design providing a high degree of concurrency and minimized occurrences of [false-sharing](http://en.wikipedia.org/wiki/False_sharing).
@@ -211,12 +94,9 @@ for the JIT to optimize because the *callsite* is guaranteed not to change.
 -----------------------------------------------------------------
 
 #### Yeah, but still ####
-We're obviously running against a stub implementation, so the JIT is doing a lot of inlining.  However, the same
-inlining at the stub-level is occurring for BoneCP in the benchmark.  So, no inherent advantage to us.
+In our benchmark we are obviously running against a stub driver implementation, so the JIT is doing a lot of inlining.  However, the same inlining at the stub-level is occurring for other pools in the benchmark.  So, no inherent advantage to us.
 
-But inlining is part of the equation, and we will say that BoneCP has at least 10 methods that are flagged as
-"hot" by the JVM that the JIT considers too large to inline.  And at least two of these are critical path.
-Additionally, some of the features in BoneCP require it to do much more work.  Which brings us to another topic...
+But inlining is certainly a big part of the equation even when real drivers are in use, which brings us to another topic...
 
 ##### Scheduler quanta #####
 Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
@@ -226,7 +106,7 @@ you have 400 cores. The operating system, using N cores, switches between your t
 
 But with 400 threads, when your time runs out (as a thread) it may be a "long time" before the scheduler gives
 you a chance to run again. With this many threads, it is crucial that a thread get as much as possible done
-during its time-slice or, well, there is a performance penalty to be paid. And not a small one.
+during its time-slice, and avoid locks that force it to give up that time-slace, otherwise there is a performance penalty to be paid. And not a small one.
 
 Which brings us to...
 
