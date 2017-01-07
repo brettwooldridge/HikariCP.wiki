@@ -102,21 +102,22 @@ In other words, the pool should be *transparent* to the application, and its pre
 
 
 #### Response time Guarantee
-
+TODO
 #### Reset Connection State
 ConnectionState* interceptor unconditionally gets/sets state upon every return to the pool and connection creation.
 
 #### Reset Network Timeout
-
+TODO
 #### Rollback-on-return
-
+TODO
 #### Disposable Proxies
 "Disposable Proxies" prevent code from erroneously using a Connection after returning to the pool. Without them threads can corrupt unrelated transactions.
 
 #### Track/Close Open Statements
-
+TODO
 #### SQLException State Scanning
 Check SQLExceptions for SQL-92 and vendor-specific disconnection codes.<br>
 DBCP2 comes with no defaults, so it is up to the user to specify all disconnection codes.<br>
 
 #### Clear SQL warnings
+TODO
