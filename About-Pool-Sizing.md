@@ -78,7 +78,7 @@ Another example, you have a maximum of eight threads (*T<sub>n</sub>=8*), each o
 👉 In some environments, using a JTA (Java Transaction Manager) can dramatically reduce the number of connections required by returning the same Connection from ``getConnection()`` to a thread that is already holding a Connection in the current transaction.
 
 --------------------
-##### *Caveat Lector*
+#### Caveat Lector
 
 Pool sizing is ultimately very specific to deployments.
 
