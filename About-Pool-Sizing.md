@@ -80,8 +80,8 @@ Another example, you have a maximum of eight threads (*T<sub>n</sub>=8*), each o
 --------------------
 ##### *Caveat Lector*
 
-<sub>Pool sizing is ultimately very specific to deployments.</sub>
+Pool sizing is ultimately very specific to deployments.
 
-<sub>For example, systems with a mix of long running transactions and very short transactions are generally the most difficult to tune with any connection pool. In those cases, creating two pool instances can work well (eg. one for long-running jobs, another for "realtime" queries).</sub>
+For example, systems with a mix of long running transactions and very short transactions are generally the most difficult to tune with any connection pool. In those cases, creating two pool instances can work well (eg. one for long-running jobs, another for "realtime" queries).
 
-<sub>In systems with primarily long running transactions, there is often an "outside" constraint on the number of connections needed -- such as a job execution queue that only allows a certain number of jobs to run at once.  In these cases, the job queue size should be "right-sized" to match the pool (rather than the other way around).</sub>
+In systems with primarily long running transactions, there is often an "outside" constraint on the number of connections needed -- such as a job execution queue that only allows a certain number of jobs to run at once.  In these cases, the job queue size should be "right-sized" to match the pool (rather than the other way around).
