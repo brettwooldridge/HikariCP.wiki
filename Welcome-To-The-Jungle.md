@@ -12,7 +12,7 @@ Generally speaking, for the best performance in response to spike demands, Hikar
 
 In this environment, the application has periods of quiet, periods of sustained activity, as well as sudden spikes of requests.  The combination of high connection setup times, a dynamically sized pool requirement, and spike demands is just about the worst case scenario for a connection pool.
 
-The questions ultimately were this:
+The questions ultimately were these:
 
 > * If the pool is sitting idle with 5 connections, and is suddenly hit with 50 requests, what should happen?
 > * Why is the pool size growing [so much]?
