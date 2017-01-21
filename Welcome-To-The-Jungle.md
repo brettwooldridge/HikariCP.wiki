@@ -7,5 +7,9 @@ HikariCP has hundreds of thousands of users, in applications facing millions of 
 ## The Challenge
 Deployment environments are almost infinite in their variety; here is the challenge posed by one of them.
 
-Generally speaking, for the best performance in response to spike demands HikariCP recommends a fixed-size pool.
+The user has an environment where connection creation is expensive, on the order of 150ms, yet once established, queries typically execute in ~2ms.  Long connection setup times can be the result of various factors: DNS resolution times, encrypted connections with strong encryption (2048/4096 bit), external authentication, etc.
+
+Generally speaking, for the best performance in response to spike demands HikariCP, recommends a fixed-size pool. Unfortunately, the user's application was also in an environment where many applications are connected to the database, and therefore dynamically-sized pools are desirable -- where idle applications are allowed to give up their connections and shrink the pool.
+
+The combination of high connection setup times and a dynamically pool requirement is just about the worst case scenario for a connection pool.
 
