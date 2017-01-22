@@ -42,6 +42,8 @@ HikariCP-benchmark$ ./spiketest.sh 150 <pool> 50
 ```
 Where ``150`` is the connection establishment time, ``<pool>`` is one of *hikari*, *dbcp2*, *vibur*, or *c3p0*, and ``50`` is the number of threads/requests.  Note that *c3p0* was dropped from the analysis here, its runtime was ~120x that of HikariCP.
 
+👉 *Click charts to view unscaled versions.*
+
 #### HikariCP (v2.6.0)
 ![](https://github.com/brettwooldridge/HikariCP/wiki/Hikari-Spike.png)
 
