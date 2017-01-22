@@ -45,7 +45,7 @@ Where ``150`` is the connection establishment time, ``<pool>`` is one of *hikari
 👉 *Click charts to view unscaled versions.*
 
 #### HikariCP (v2.6.0)
-![[](https://github.com/brettwooldridge/HikariCP/wiki/Hikari-Spike.png)](https://github.com/brettwooldridge/HikariCP/wiki/Hikari-Spike.png)
+[![](https://github.com/brettwooldridge/HikariCP/wiki/Hikari-Spike.png)](https://github.com/brettwooldridge/HikariCP/wiki/Hikari-Spike.png)
 
 #### Apache DBCP (v2.1.1)
 ![](https://github.com/brettwooldridge/HikariCP/wiki/DBCP2-Spike.png)
