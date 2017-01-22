@@ -21,17 +21,32 @@ The questions ultimately were these:
 We thought these were interesting questions, and HikariCP was indeed creating more connections than we expected...
 
 ### 3, 2, 1 ... Go!
-In order to explore these questions, we built a simulation and started measuring.  The constraints are fairly simple:
+In order to explore these questions, we built a simulation and started measuring.  The simulation harness [code is here](https://github.com/brettwooldridge/HikariCP-benchmark/blob/master/src/test/java/com/zaxxer/hikari/benchmark/SpikeLoadTest.java).
+
+The constraints are simple:
  * Connection establishment takes 150ms.
  * Query execution takes 2ms.
  * The maximum pool size is 50.
  * The minumum idle connections is 5.
 
 And the simulation is fairly simple:
- * Everything is quiet, and then ... Boom!  50 threads, at once, wanting a connection and to execute a query.
+ * Everything is quiet, and then ... Boom! ... 50 threads, at once, wanting a connection and to execute a query.
  * Take measurements every 250μs (microseconds).
 
 ### Results and Analysis
 After running HikariCP through the simulation, tweaking the code (ultimately a one-line change), and satisfying ourselves that the behavior is as we would wish, we ran a few other pools through the simulation.
 
-#### HikariCP
+The code was run as follows:
+```
+HikariCP-benchmark$ ./spiketest.sh 150 <pool> 50
+```
+Where ``150`` is the connection establishment time, ``<pool>`` is one of *hikari*, *dbcp2*, *vibur*, or *c3p0*, and ``50`` is the number of threads/requests.  Note that *c3p0* was dropped from the analysis here, its runtime was ~120x that of HikariCP.
+
+#### HikariCP (v2.6.0)
+![](https://github.com/brettwooldridge/HikariCP/wiki/Hikari-Spike.png)
+
+#### Apache DBCP (v2.1.1)
+![](https://github.com/brettwooldridge/HikariCP/wiki/DBCP2-Spike.png)
+
+#### Vibur DBCP (v16.1)
+![](https://github.com/brettwooldridge/HikariCP/wiki/Vibur-Spike.png)
