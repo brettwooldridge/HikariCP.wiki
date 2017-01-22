@@ -4,13 +4,11 @@ Microbenchmarks are great at measuring performance "in the small"; for example, 
 HikariCP has hundreds of thousands of users, so from time to time we are approached with challenges encountered "in the wild".  Recently, one such challenge led to a deeper investigation: ***Spike Demand***.
 
 ### The Challenge
-Deployment environments are almost infinite in their variety; here is the challenge posed by one of them.
-
 The user has an environment where connection creation is expensive, on the order of 150ms; and yet queries typically execute in ~2ms.  Long connection setup times can be the result of various factors, alone or in combination: DNS resolution times, encrypted connections with strong encryption (2048/4096 bit), external authentication, database server load, etc.
 
-Generally speaking, for the best performance in response to spike demands, HikariCP recommends a fixed-size pool. Unfortunately, the user's application is also in an environment where many other applications are connected to the same database, and therefore dynamically-sized pools are desirable -- where idle applications are allowed to give some of up their connections and shrink the pool.  The user is running the application with HikariCP configured as ``minimumIdle=5``.
+Generally speaking, for the best performance in response to spike demands, HikariCP recommends a fixed-size pool. Unfortunately, the user's application is also in an environment where many other applications are connected to the same database, and therefore dynamically-sized pools are desirable -- where idle applications are allowed to give some of up their connections.  The user is running the application with HikariCP configured as ``minimumIdle=5``.
 
-In this environment, the application has periods of quiet, as well as sudden spikes of requests, and periods of sustained activity, .  The combination of high connection setup times, a dynamically sized pool requirement, and spike demands is just about the worst case scenario for a connection pool.
+In this environment, the application has periods of quiet, as well as sudden spikes of requests, and periods of sustained activity.  The combination of high connection setup times, a dynamically-sized pool requirement, and spike demands is just about the worst case scenario for a connection pool.
 
 The questions ultimately were these:
 
@@ -33,7 +31,7 @@ And the simulation is fairly simple:
  * Everything is quiet, and then ... Boom! ... 50 threads, at once, wanting a connection and to execute a query.
  * Take measurements every 250μs (microseconds).
 
-### Results and Analysis
+### Results
 After running HikariCP through the simulation, tweaking the code (ultimately a one-line change), and satisfying ourselves that the behavior is as we would wish, we ran a few other pools through the simulation.
 
 The code was run as follows:
@@ -45,16 +43,29 @@ Where ``150`` is the connection establishment time, ``<pool>`` is one of *hikari
 👉 *Click the graphs to view unscaled versions.*
 
 #### HikariCP (v2.6.0)
+
+--------------------
 [![](https://github.com/brettwooldridge/HikariCP/wiki/Hikari-Spike.png)](https://github.com/brettwooldridge/HikariCP/wiki/Hikari-Spike.png)
 
 #### Apache DBCP (v2.1.1)
+
+--------------------
 [![](https://github.com/brettwooldridge/HikariCP/wiki/DBCP2-Spike.png)](https://github.com/brettwooldridge/HikariCP/wiki/DBCP2-Spike.png)
 
 #### Vibur DBCP (v16.1)
+
+--------------------
 [![](https://github.com/brettwooldridge/HikariCP/wiki/Vibur-Spike.png)](https://github.com/brettwooldridge/HikariCP/wiki/Vibur-Spike.png)
 
+--------------------
 #### Apache DBCP vs HikariCP
 In case you missed the time-scale in the graphs above, here is a properly scaled comparable; Apache DBCP on top, HikariCP on the bottom.
 
 [![](https://github.com/brettwooldridge/HikariCP/wiki/Spike-Compare.png)](https://github.com/brettwooldridge/HikariCP/wiki/Spike-Compare.png)
+
+### Analysis
+So much to say, where to start?
+
+We'll start by saying that we are not going to comment on the implementation specifics of Apache or Vibur, but you may be able to draw inferences by our comments regarding HikariCP.
+
 
