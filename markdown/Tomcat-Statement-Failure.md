@@ -1,4 +1,3 @@
-```
 # JMH 1.17.2 (released 54 days ago)
 # VM version: JDK 1.8.0_111, VM 25.111-b14
 # VM invoker: /Library/Java/JavaVirtualMachines/jdk1.8.0_111.jdk/Contents/Home/jre/bin/java
@@ -37,5 +36,4 @@ java.lang.OutOfMemoryError: GC overhead limit exceeded
 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1142)
 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:617)
 	at java.lang.Thread.run(Thread.java:745)
-```
 
