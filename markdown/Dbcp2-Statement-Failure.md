@@ -7,23 +7,6 @@
 # Timeout: 10 min per iteration
 # Threads: 20 threads, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
-# Benchmark: com.zaxxer.hikari.benchmark.ConnectionBench.cycleCnnection
-# Parameters: (jdbcUrl = jdbc:stub, maxPoolSize = 20, pool = dbcp2)
-
-# Run progress: 0.00% complete, ETA 00:00:44
-# Fork: 1 of 2
-# Warmup Iteration   1: Using driver (jdbc:stub): com.zaxxer.hikari.benchmark.stubs.StubDriver@49c46a871253.188 ops/ms
-# Warmup Iteration   2: 1337.664 ops/ms
-# Warmup Iteration   3: ^C%                                                                                                                                      ~/Documents/dev/HikariCP-benchmark   master ● ? ↓3 ⍟2  ./benchmark.sh quick -t 20 -p pool=dbcp2 -p maxPoolSize=20 ".*Statement.*"
-# JMH 1.17.2 (released 55 days ago)
-# VM version: JDK 1.8.0_111, VM 25.111-b14
-# VM invoker: /Library/Java/JavaVirtualMachines/jdk1.8.0_111.jdk/Contents/Home/jre/bin/java
-# VM options: -server -XX:-RestrictContended -XX:+AggressiveOpts -XX:+UseFastAccessorMethods -Xms1096m -Xmx1096m
-# Warmup: 3 iterations, 1 s each
-# Measurement: 8 iterations, 1 s each
-# Timeout: 10 min per iteration
-# Threads: 20 threads, will synchronize iterations
-# Benchmark mode: Throughput, ops/time
 # Benchmark: com.zaxxer.hikari.benchmark.StatementBench.cycleStatement
 # Parameters: (jdbcUrl = jdbc:stub, maxPoolSize = 20, pool = dbcp2)
 
