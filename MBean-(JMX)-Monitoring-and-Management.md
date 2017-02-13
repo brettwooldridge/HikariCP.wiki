@@ -5,6 +5,8 @@ The JMX MBean for HikariCP exposes:
 * Total Connections
 * The number of threads waiting for a connection
 
+👉 In order to use JMX, you must set the pool property ``registerMbeans=true``.
+
 Note these values are extremely ephemeral and reflect a snapshot in time when measured.  As each statistic is time-sensitive and collected independently, it is possible for values to not "add up" over short periods of time.  Do not base any programmatic decisions based on these values, they are for monitoring purposed only.
 
 Additionally, the following actions are invocable against the MBean:
