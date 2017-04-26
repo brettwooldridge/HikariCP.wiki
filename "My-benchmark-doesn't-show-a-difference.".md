@@ -96,7 +96,7 @@ In other words, the pool should be *transparent* to the application, and its pre
 | Reset Network Timeout                   | :white_check_mark: | :x: | :x:    |
 | Rollback-on-return                      | :white_check_mark: | :o: | :white_check_mark:         |
 | Disposable Proxies                      | :white_check_mark: | :o: | :x:    |
-| Track/Close Open Statements             | :white_check_mark: | :x: | :o:    |
+| Track/Close Open Statements             | :white_check_mark: | :o: | :o:    |
 | SQLException State Scanning             | :white_check_mark: | :x: | :o:    |
 | Clear SQL warnings                      | :white_check_mark: | :x: | :x:    |
 
