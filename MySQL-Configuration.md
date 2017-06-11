@@ -9,29 +9,24 @@ This is the maximum length of a prepared SQL statement that the driver will cach
 ``cachePrepStmts``<br/>
 Neither of the above parameters have any effect if the cache is in fact disabled, as it is by default. You must set this parameter to ``true``.
 
-~~``useServerPrepStmts`` : Newer versions of MySQL support server-side prepared statements, this can provide a substantial performance boost.  Set this property to ``true``.
+``useServerPrepStmts`` : Newer versions of MySQL support server-side prepared statements, this can provide a substantial performance boost.  Set this property to ``true``.
 
 A typical MySQL configuration for HikariCP might look something like this:
 ```ini
-dataSourceClassName=com.mysql.jdbc.jdbc2.optional.MysqlDataSource
-dataSource.url=jdbc:mysql://localhost/database
-dataSource.user=test
-dataSource.password=test
+jdbcUrl=jdbc:mysql://localhost:3306/simpsons
+user=test
+password=test
 dataSource.cachePrepStmts=true
 dataSource.prepStmtCacheSize=250
 dataSource.prepStmtCacheSqlLimit=2048
-```
-
-or in Hibernate:
-```xml
-<prop key="hibernate.connection.provider_class">com.zaxxer.hikari.hibernate.HikariConnectionProvider</prop>
-<prop key="hibernate.hikari.dataSourceClassName">com.mysql.jdbc.jdbc2.optional.MysqlDataSource</prop>
-<prop key="hibernate.hikari.dataSource.url">${database.connection}</prop>
-<prop key="hibernate.hikari.dataSource.user">${database.username}</prop>
-<prop key="hibernate.hikari.dataSource.password">${database.password}</prop>
-<prop key="hibernate.hikari.dataSource.cachePrepStmts">true</prop>
-<prop key="hibernate.hikari.dataSource.prepStmtCacheSize">250</prop>
-<prop key="hibernate.hikari.dataSource.prepStmtCacheSqlLimit">2048</prop>
+dataSource.useServerPrepStmts=true
+dataSource.useLocalSessionState=true
+dataSource.useLocalTransactionState=true
+dataSource.rewriteBatchedStatements=true
+dataSource.cacheResultSetMetadata=true
+dataSource.cacheServerConfiguration=true
+dataSource.elideSetAutoCommits=true
+dataSource.maintainTimeStats=false
 ```
 
 #### See Also
