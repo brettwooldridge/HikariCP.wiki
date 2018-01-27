@@ -113,7 +113,7 @@ you have 400 cores. The operating system, using N cores, switches between your t
 
 But with 400 threads, when your time runs out (as a thread) it may be a "long time" before the scheduler gives
 you a chance to run again. With this many threads, it is crucial that a thread get as much as possible done
-during its time-slice, and avoid locks that force it to give up that time-slace, otherwise there is a performance penalty to be paid. And not a small one.
+during its time-slice, and avoid locks that force it to give up that time-slice, otherwise there is a performance penalty to be paid. And not a small one.
 
 Which brings us to...
 
