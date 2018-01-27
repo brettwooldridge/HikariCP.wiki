@@ -1,18 +1,18 @@
 This is where we give away the recipe to the secret sauce. When you come in with benchmarks like ours there
 is a certain amount of skepticism that must be addressed.  If you think of performance, and of connection pools, you might be tempted into thinking that the *pool* is the most important part of the performance equation.  Not so clearly so.  The number of ``getConnection()`` operations in comparison to other JDBC operations is small.  A large amount of performance gains come in the optimization of the "delegates" that wrap ``Connection``, ``Statement``, etc.
 
-#### We're in your bytecodez ####
+### We're in your bytecodez
 In order to make HikariCP as fast as it is, we went down to bytecode-level engineering, and beyond.  We pulled
 out every trick we know to help the JIT help you.  We studied the bytecode output of the compiler, and even
 the assembly output of the JIT to limit key routines to less than the JIT inline-threshold.  We flattened
 inheritance hierarchies, shadowed member variables, eliminated casts.
 
-#### Micro-optimizations
+### Micro-optimizations
 HikariCP contains many micro-optimizations that individually are barely measurable, but together combine as a
 boost to overall performance.  Some of these optimizations are measured in fractions of a millisecond amortized
 over millions of invocations.
 
-##### ArrayList
+#### ArrayList
 One non-trivial (performance-wise) optimization was eliminating the use of an ``ArrayList<Statement>`` instance
 in the ``ConnectionProxy`` used to track open ``Statement`` instances.  When a ``Statement`` is closed, it must
 be removed from this collection, and when the ``Connection`` is closed it must iterate the collection and close
@@ -24,10 +24,16 @@ implementation performs a scan from head to tail, however a common pattern in JD
 at the tail will perform better.  Therefore, ``ArrayList<Statement>`` was replaced with a custom class
 ``FastList`` which eliminates range checking and performs removal scans from tail to head.
 
-##### ConcurrentBag
-HikariCP contains a custom lock-free collection called a *ConcurrentBag*. The idea was borrowed from the C# .NET ConcurrentBag class. The *ConcurrentBag* provides ThreadLocal caching as well as queue-stealing in a lock-free design providing a high degree of concurrency and minimized occurrences of [false-sharing](http://en.wikipedia.org/wiki/False_sharing).
+#### ConcurrentBag
+HikariCP contains a custom lock-free collection called a *ConcurrentBag*. The idea was borrowed from the C# .NET ConcurrentBag class. The *ConcurrentBag* provides...
+ * A lock-free design
+ * ThreadLocal caching
+ * Queue-stealing
+ * Direct hand-off optimizations
 
-##### Invocation: ``invokevirtual`` vs ``invokestatic``
+...resulting in a high degree of concurrency and minimized occurrences of [false-sharing](http://en.wikipedia.org/wiki/False_sharing).
+
+#### Invocation: ``invokevirtual`` vs ``invokestatic``
 In order to generate proxies for *Connection*, *Statement*, and *ResultSet* instances HikariCP was initially
 using a singleton factory, held in the case of ``ConnectionProxy`` in a *static* field (*PROXY_FACTORY*).
 
@@ -93,12 +99,12 @@ for the JIT to optimize because the *callsite* is guaranteed not to change.
 
 -----------------------------------------------------------------
 
-#### Yeah, but still ####
+### Yeah, but still...
 In our benchmark we are obviously running against a stub driver implementation, so the JIT is doing a lot of inlining.  However, the same inlining at the stub-level is occurring for other pools in the benchmark.  So, no inherent advantage to us.
 
 But inlining is certainly a big part of the equation even when real drivers are in use, which brings us to another topic...
 
-##### Scheduler quanta #####
+#### Scheduler quanta
 Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
 **TL;DR** Obviously, when you're running 400 threads "at once", you aren't really running them "at once" unless
 you have 400 cores. The operating system, using N cores, switches between your threads giving each a small
@@ -110,7 +116,7 @@ during its time-slice, and avoid locks that force it to give up that time-slace,
 
 Which brings us to...
 
-##### CPU Cache-line Invalidation #####
+#### CPU Cache-line Invalidation
 Another big hit incurred when you can't get your work done in a quanta is CPU cache-line invalidation.  If your
 thread is preempted by the scheduler, when it does get a chance to run again all of the data it *was*
 frequently accessing is likely no longer in the core's L1 or core-pair L2 cache.  Even more likely because you
