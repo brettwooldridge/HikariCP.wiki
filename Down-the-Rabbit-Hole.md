@@ -106,6 +106,7 @@ But inlining is certainly a big part of the equation even when real drivers are 
 
 #### Scheduler quanta
 Some [light reading](http://www.cs.uic.edu/~jbell/CourseNotes/OperatingSystems/5_CPU_Scheduling.html).
+
 **TL;DR** Obviously, when you're running 400 threads "at once", you aren't really running them "at once" unless
 you have 400 cores. The operating system, using N cores, switches between your threads giving each a small
 "slice" of time to run called a *quantum*.
