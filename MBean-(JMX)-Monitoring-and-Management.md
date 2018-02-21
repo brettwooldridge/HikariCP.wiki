@@ -39,7 +39,11 @@ The accessible attributes are ``IdleConnections, ActiveConnections, TotalConnect
 The following properties are also configurable in real-time on the HikariConfig MBean as the pool is running via a JMX management console or programmatically as above:
 
  * ``connectionTimeout``
+ * ``validationTimeout``
  * ``idleTimeout``
  * ``maxLifetime``
  * ``minimumIdle``
  * ``maximumPoolSize``
+ * ``leakDetectionThreshold``
+ * ``username``
+ * ``password``
