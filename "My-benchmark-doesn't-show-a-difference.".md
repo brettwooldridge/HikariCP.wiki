@@ -45,7 +45,7 @@ Tomcat DBCP is also generating zero traffic to the DB, but for a different reaso
 :point_right: *Tomcat simply is not validating connections at all, nor is it rolling back on return.*
 
 -----------------------------------------------
-Now, let's try to level the playing field as a little.  For Tomcat and DBCP, we need to enable connection validation.
+Now, let's try to level the playing field a little.  For Tomcat and DBCP, we need to enable connection validation.
 ```
 Benchmark                       (pool)   Mode   Score
 ConnectionBench.cycleCnnection  tomcat  thrpt    2133.992  ops/ms
