@@ -1,8 +1,12 @@
-"My benchmark doesn't show a difference", is a phrase we have heard before from users looking to switch from an existing pool to HikariCP.
+> "My benchmark doesn't show a difference"
+
+...is a phrase we have heard before from users looking to switch from an existing pool to HikariCP.
 
 While HikariCP is probably best known for being *fast*, we have actually spent more effort on achieving that speed *within the constraints* of providing the *highest reliability* possible.  We are confident that HikariCP is not *slightly* more reliable, but *substantially* more reliable than currently available pools.
 
-One of the primary reasons users can't measure a difference between HikariCP and other pools is that most available pools default to a mode of operation where performance is prioritized over reliability.
+One of the primary reasons users can't measure a difference between HikariCP and other pools, is that most available pools default to a mode of operation where performance is prioritized over reliability.
+
+> It's kind of like making your car faster by taking out the seat belts, airbags, anti-lock brakes, and removing the bumpers.
 
 In contrast, HikariCP has no "unsafe" operational modes -- no way to disable "correct" behavior.  As soon as you start turning on the reliability options in other pools to match that of HikariCP, the performance of those pools starts to drop dramatically.
 
