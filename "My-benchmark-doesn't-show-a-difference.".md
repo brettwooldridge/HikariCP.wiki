@@ -117,7 +117,7 @@ Resetting connection state is essential to providing reliable connections to the
 Only HikariCP tracks and properly resets ``connection.setNetworkTimeout()``.
 
 #### Rollback-on-return
-Without rollback-on-return capability, a pool with allow transactions to "leak" across threads, potentially causing inconsistent DB state and nearly impossible to locate bugs.  DBCP2 enables it by default.  Tomcat can *optionally* enable it.
+Without rollback-on-return capability, a pool will allow transactions to "leak" across threads, potentially causing inconsistent DB state and nearly impossible to locate bugs.  DBCP2 enables it by default.  Tomcat can *optionally* enable it.
 
 ⚠️ Unfortunately, neither *tracks* transaction state, and therefore *unconditionally* rollback, which generates megabytes of performance killing unnecessary traffic to the database when enabled.
 
