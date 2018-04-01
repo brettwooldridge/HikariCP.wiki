@@ -139,4 +139,4 @@ Check SQLExceptions for SQL-92 and vendor-specific disconnection codes.
 Tomcat does not support it.  DBCP2 does, *but comes with no defaults*.  So, it is up to the user to track down and specify all the various esoteric SQLState codes.
 
 #### Clear SQL warnings
-Only HikariCP clears SQL warnings because connection usage.
+Only HikariCP clears SQL warnings between connection usage.
