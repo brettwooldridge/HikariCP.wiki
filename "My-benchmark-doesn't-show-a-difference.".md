@@ -113,17 +113,19 @@ Resetting connection state is essential to providing reliable connections to the
 Only HikariCP tracks and properly resets ``connection.setNetworkTimeout()``.
 
 #### Rollback-on-return
-Without rollback-on-return capability, a pool with allow transactions to "leak" across threads, potentially causing inconsistent DB state and nearly impossible to locate bugs.
+Without rollback-on-return capability, a pool with allow transactions to "leak" across threads, potentially causing inconsistent DB state and nearly impossible to locate bugs.  DBCP2 enables it by default.  Tomcat can *optionally* enable it.
 
-⚠️ DBCP2 enables it by default.  Tomcat can *optionally* enable it.  Unfortunately, neither tracks transaction state, and therefore generate megabytes of performance killing unnecessary traffic to the database when enabled.
+⚠️ Unfortunately, neither *tracks* transaction state, and therefore *unconditionally* rollback, which generates megabytes of performance killing unnecessary traffic to the database when enabled.
 
 #### Disposable Proxies
 "Disposable Proxies" prevent code from erroneously using a Connection after returning to the pool.  Without them threads can corrupt unrelated transactions.
 
+Tomcat supports it, *optionally*.
+
 #### Track/Close Open Statements
 The JDBC specification requires that ``Statement`` amd ``ResultSet`` instances be closed automatically when a Connection is closed.
 
-DBCP2 and Tomcat *can* track ``Statement`` objects, but *do not by default*.  Neither tracks ``ResultSet`` instances.
+DBCP2 and Tomcat *can* track ``Statement`` objects, but *do not by default*.  *Neither* tracks ``ResultSet`` instances.
 
 ⚠️ When ``Statement`` tracking *is* enabled, the implementation based on WeakReferences can loose track of and/or generate OutOfMemoryErrors under heavy load.
 
