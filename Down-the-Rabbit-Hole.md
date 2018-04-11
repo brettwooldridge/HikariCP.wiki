@@ -114,7 +114,7 @@ With a lot of threads running, as in many applications, when your time-slice run
 
 Which brings us to...
 
-#### CPU Cache-line Invalidation
+#### 🐌 CPU Cache-line Invalidation
 Another big hit incurred when you can't get your work done in a quanta is CPU cache-line invalidation.  If your
 thread is preempted by the scheduler, when it does get a chance to run again all of the data it *was*
 frequently accessing is likely no longer in the core's L1 or core-pair L2 cache.  Even more likely because you
