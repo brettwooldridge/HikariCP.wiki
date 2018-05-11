@@ -21,7 +21,6 @@ dataSource.prepStmtCacheSize=250
 dataSource.prepStmtCacheSqlLimit=2048
 dataSource.useServerPrepStmts=true
 dataSource.useLocalSessionState=true
-dataSource.useLocalTransactionState=true
 dataSource.rewriteBatchedStatements=true
 dataSource.cacheResultSetMetadata=true
 dataSource.cacheServerConfiguration=true
