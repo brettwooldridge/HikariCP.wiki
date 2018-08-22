@@ -19,11 +19,17 @@ Additionally, the following actions are invocable against the MBean:
 These values are visible in a JMX management console such as jconsole.
 
 #### Programmatic access
-The MBean is registered with the name:
+The Pool MBean is registered with the name:
 
 com.zaxxer.hikari:type=Pool (``poolName``)
 
-where ``poolName`` is a name you can set on the HikariConfig using ``setPoolName("foo")``, for example.
+where ``poolName`` is a name you can set on the HikariConfig using ``setPoolName("foo")``, or the auto-generated name (e.g. ``HikariPool-1``).
+
+The Pool Config MBean is registered with the name:
+
+com.zaxxer.hikari:type=PoolConfig (``poolName``)
+
+where ``poolName`` is a name you can set on the HikariConfig using ``setPoolName("foo")``, or the auto-generated name (e.g. ``HikariPool-1``).
 
 Programatic access goes something like this:
 ```java
