@@ -14,7 +14,7 @@ Neither of the above parameters have any effect if the cache is in fact disabled
 A typical MySQL configuration for HikariCP might look something like this:
 ```ini
 jdbcUrl=jdbc:mysql://localhost:3306/simpsons
-user=test
+username=test
 password=test
 dataSource.cachePrepStmts=true
 dataSource.prepStmtCacheSize=250
