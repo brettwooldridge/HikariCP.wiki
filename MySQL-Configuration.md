@@ -29,4 +29,4 @@ dataSource.maintainTimeStats=false
 ```
 
 #### See Also
-If you are using MySQL, you really need to read [this slide-stack](http://assets.en.oreilly.com/1/event/21/Connector_J%20Performance%20Gems%20Presentation.pdf)
+If you are using MySQL, you really need to read [this slide-stack](https://cdn.oreillystatic.com/en/assets/1/event/21/Connector_J%20Performance%20Gems%20Presentation.pdf)
