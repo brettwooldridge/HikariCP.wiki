@@ -5,7 +5,7 @@ Imagine that you have a website that while maybe not Facebook-scale still often 
 
 Watch this short video from the Oracle Real-World Performance group for an eye-opening demonstration (~10 min.):
 
-<a href="https://www.youtube.com/watch?v=xNDnVOCdvQ0"><img width="640" src="https://github.com/brettwooldridge/HikariCP/wiki/Oracle_Youtube.png"></a>
+<a href="https://www.youtube.com/watch?v=_C77sBcAtSQ"><img width="640" src="https://github.com/brettwooldridge/HikariCP/wiki/Oracle_Youtube.png"></a>
 
 {Spoiler Alert} if you didn't watch the video.  Oh come on!  Watch it then come back here.
 
