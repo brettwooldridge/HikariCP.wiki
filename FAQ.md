@@ -17,7 +17,7 @@ A: Don't use the ``connectionTestQuery``, instead allow HikariCP to use the ``Co
 #### <a name="q2"/>Q: I am getting a *"com.mysql.jdbc.exceptions.jdbc4.CommunicationsException: Communications link failure"* exception logged in the ``isConnectionAlive()`` method of ``HikariPool`` in my logs, what is happening?
 
 A: Configure your HikariCP ``idleTimeout`` and ``maxLifeTime`` settings to be one minute less than the
-``wait_timeout`` of MySQL.  See [this article](http://www.rackspace.com/knowledge_center/article/how-to-change-the-mysql-timeout-on-a-server) about setting MySQL timeout values.
+``wait_timeout`` of MySQL.  See [this article](https://docs.rackspace.com/docs/how-to-change-the-mysql-timeout-on-a-server) about setting MySQL timeout values.
 
 #### <a name="q3"/>Q: I am getting strange transaction isolation behavior after changing it, what is happening?
 
