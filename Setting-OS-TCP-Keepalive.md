@@ -49,6 +49,6 @@ Change the TCP keepalive settings by adding these registry keys:
 HKEY_LOCAL_MACHINE/System/CurrentControlSet/Services/Tcpip/Parameters/KeepAliveTime
 HKEY_LOCAL_MACHINE/System/CurrentControlSet/Services/Tcpip/Parameters/KeepAliveInterval
 ```
-The registry keys must be of type `DWORD`, and the values are in milliseconds rather than in seconds.
+The registry keys must be of type `DWORD` and the values are in *milliseconds* rather than in seconds.
 
 After changing these keys, restart Windows to activate them.
