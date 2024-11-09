@@ -14,7 +14,7 @@ over millions of invocations.
 
 #### ArrayList
 One non-trivial (performance-wise) optimization was eliminating the use of an ``ArrayList<Statement>`` instance
-in the ``ConnectionProxy`` used to track open ``Statement`` instances.  When a ``Statement`` is closed, it must
+in the ``ProxyConnection`` used to track open ``Statement`` instances.  When a ``Statement`` is closed, it must
 be removed from this collection, and when the ``Connection`` is closed it must iterate the collection and close
 any open ``Statement`` instances, and finally must clear the collection.  The Java ``ArrayList``, wisely for
 general purpose use, performs a *range check* upon every ``get(int index)`` call.  However, because we can
