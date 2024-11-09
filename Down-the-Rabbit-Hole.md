@@ -119,3 +119,6 @@ Another big hit incurred when you can't get your work done in a quanta is CPU ca
 thread is preempted by the scheduler, when it does get a chance to run again all of the data it *was*
 frequently accessing is likely no longer in the core's L1 or core-pair L2 cache.  Even more likely because you
 have no control over which core you will be scheduled on next.
+
+#### 💡And so...
+All that is to say that HikariCP has done its best to slim down the number of instructions in all critical paths of the code so that each method under our control fits within the execution ``quanta`` of the OS scheduler and in so doing additionally avoids the hit taken by cache-line invalidation. The result, we hope, is the fastest JDBC connection pool available.
