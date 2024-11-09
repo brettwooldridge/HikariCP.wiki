@@ -34,7 +34,7 @@ HikariCP contains a custom lock-free collection called a *ConcurrentBag*. The id
 
 #### Invocation: ``invokevirtual`` vs ``invokestatic``
 In order to generate proxies for *Connection*, *Statement*, and *ResultSet* instances HikariCP was initially
-using a singleton factory, held in the case of ``ConnectionProxy`` in a *static* field (*PROXY_FACTORY*).
+using a singleton factory, held in the case of ``ProxyConnection`` in a *static* field (*PROXY_FACTORY*).
 
 There was a dozen or so methods resembling the following:
 ```java
