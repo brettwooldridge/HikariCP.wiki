@@ -1,4 +1,7 @@
-In order to maintain a healthy/reliable pool it is important that TCP *keepalive* is configured, on the driver, database, and at the operating system level (where possible). We recommend configuring *all of them*, ensuring it is enabled in the driver, ensuring that the database has resonable *idle* and *interval* values, and ensuring that the OS has *keepalive* enabled with resonable defaults.
+> [!IMPORTANT]
+> In order to maintain a healthy/reliable pool it is important that TCP *keepalive* is configured, on the driver, database, and at the operating system level (where access is availalbe).
+
+We recommend configuring *all of them*, ensuring it is enabled in the driver, ensuring that the database has resonable *idle* and *interval* values, and ensuring that the OS has *keepalive* enabled with resonable defaults.
 
 ## Driver Support
 
