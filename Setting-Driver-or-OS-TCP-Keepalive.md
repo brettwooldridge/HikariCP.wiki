@@ -1,3 +1,15 @@
+In order to maintain a healthy/reliable pool it is important that TCP *keepalive* is configured, on the driver, database, and at the operating system level (where possible). We recommend configuring *all of them*, ensuring it is enabled in the driver, ensuring that the database has resonable *idle* and *interval* values, and ensuring that the OS has *keepalive* enabled with resonable defaults.
+
+## Driver Support
+
+| Driver         | Property       |
+|----------------|----------------|
+| PostgreSQL     | ``tcpKeepAlive=true`` |
+| MySQL          | ``tcpKeepAlive=true`` |
+| MSSQL          | See [Connection recovery](https://learn.microsoft.com/en-us/sql/connect/jdbc/connection-resiliency?view=sql-server-ver16#connection-recovery) documentation. |
+| Oracle         | ``oracle.net.keepAlive=true`` |
+
+
 ## On Linux
 This is done by editing the `/etc/sysctl.conf` file:
 ```
